@@ -386,31 +386,38 @@ describe('ChatAnalystPanel simplified UI', () => {
     expect(root.querySelectorAll('.chat-locked-caps li')).toHaveLength(3);
 
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.chat-locked-tab'));
-    const tabPanel = root.querySelector<HTMLElement>('.chat-locked-card')!;
+    // Every sample is laid out and one is shown, so the window keeps one height across tabs.
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('.chat-locked-card'));
+    const shownCards = () => cards.filter((card) => !card.classList.contains('chat-locked-card--inactive'));
+    const textsOf = (selector: string) => Array.from(shownCards()[0]!.querySelectorAll(selector), (el) => el.textContent);
     expect(tabs).toHaveLength(3);
-    expect(tabPanel.id).toMatch(/^wm-analyst-preview-panel-\d+$/);
-    expect(tabPanel.tabIndex).toBe(0);
+    expect(cards).toHaveLength(3);
+    expect(shownCards()).toEqual([cards[0]]);
+    cards.forEach((card, index) => {
+      expect(card.id).toMatch(/^wm-analyst-preview-panel-\d+-\w+$/);
+      expect(card.getAttribute('role')).toBe('tabpanel');
+      expect(card.tabIndex).toBe(0);
+      expect(tabs[index]?.getAttribute('aria-controls')).toBe(card.id);
+      expect(card.getAttribute('aria-labelledby')).toBe(tabs[index]?.id);
+    });
     expect(tabs[0]?.getAttribute('aria-selected')).toBe('true');
-    expect(tabs[0]?.getAttribute('aria-controls')).toBe(tabPanel.id);
-    expect(tabPanel.getAttribute('aria-labelledby')).toBe(tabs[0]?.id);
-    const firstQuestion = root.querySelector('.chat-locked-question')?.textContent ?? '';
+    const [firstQuestion] = textsOf('.chat-locked-question');
 
     // The first sample is an analysis: report headers and source chips, no action chips.
-    const textsOf = (selector: string) => Array.from(root.querySelectorAll(selector), (el) => el.textContent);
     expect(textsOf('.chat-locked-section-label')).toEqual(['SITUATION', 'ANALYSIS', 'WATCH']);
     expect(textsOf('.chat-locked-source').length).toBeGreaterThan(0);
-    expect(root.querySelector('.chat-locked-actions')).toBeNull();
+    expect(textsOf('.chat-locked-actions')).toEqual([]);
+    expect(textsOf('.chat-locked-note')).toEqual([]);
 
     // The gate keeps its translated description.
     expect(root.querySelector('.panel-locked-desc')?.textContent).toBe(t('premium.signInToUnlock'));
 
-    // Switching tabs updates the sample question, aria-selected, and aria-labelledby.
+    // Switching tabs shows the other sample and updates aria-selected.
     tabs[1]!.click();
     expect(tabs[0]?.getAttribute('aria-selected')).toBe('false');
     expect(tabs[1]?.getAttribute('aria-selected')).toBe('true');
-    expect(tabPanel.getAttribute('aria-labelledby')).toBe(tabs[1]?.id);
-    const secondQuestion = root.querySelector('.chat-locked-question')?.textContent ?? '';
-    expect(secondQuestion).not.toBe(firstQuestion);
+    expect(shownCards()).toEqual([cards[1]]);
+    expect(textsOf('.chat-locked-question')[0]).not.toBe(firstQuestion);
 
     // Repeat showGatedCta with the same reason must not reset the selected preview tab.
     panel.showGatedCta(PanelGateReason.ANONYMOUS, onSignIn);
@@ -425,8 +432,12 @@ describe('ChatAnalystPanel simplified UI', () => {
       '\u2197 Focus map on Ukraine',
       '\u2197 Show the Conflict Zones layer',
     ]);
-    expect(root.querySelector('.chat-locked-section-label')).toBeNull();
-    expect(root.querySelector('.chat-locked-sources')).toBeNull();
+    expect(shownCards()).toEqual([cards[2]]);
+    expect(textsOf('.chat-locked-note')).toEqual([
+      'Map and panel changes apply at once and can be undone. Layer changes wait for one click.',
+    ]);
+    expect(textsOf('.chat-locked-section-label')).toEqual([]);
+    expect(textsOf('.chat-locked-sources')).toEqual([]);
 
     // Original CTA button keeps its analytics + action wiring.
     const signInBtn = root.querySelector<HTMLButtonElement>('.panel-locked-cta')!;

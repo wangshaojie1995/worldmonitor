@@ -16,6 +16,8 @@ export interface AnalystPreviewSample {
   readonly sections: readonly AnalystPreviewSection[];
   /** The chip labels the server emits for `question`. Empty for analysis. */
   readonly actions: readonly string[];
+  /** How a command's changes apply. Shown under the chips, outside the reply. */
+  readonly note?: string;
 }
 
 export interface AnalystLockedPreviewContent {
@@ -25,9 +27,8 @@ export interface AnalystLockedPreviewContent {
   readonly samples: readonly AnalystPreviewSample[];
 }
 
-const MAP_THEN_LAYER = 'The map moves straight away, with Undo. The layer change waits for one click.';
-const PANEL_THEN_LAYER = 'The panel opens straight away, with Undo. The layer change waits for one click.';
-const PANEL_AND_MAP = 'The panel opens and the map moves straight away. Each change has Undo.';
+const APPLIES_AT_ONCE = 'Map and panel changes apply at once and can be undone.';
+const LAYER_WAITS = `${APPLIES_AT_ONCE} Layer changes wait for one click.`;
 
 const FULL_PREVIEW: AnalystLockedPreviewContent = {
   headline: 'Ask live questions across World Monitor feeds',
@@ -36,7 +37,7 @@ const FULL_PREVIEW: AnalystLockedPreviewContent = {
   capabilities: [
     'Answers draw on live dashboard feeds and show which ones they used',
     'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
-    'Moves the map, opens panels and switches layers on command, with Undo',
+    'Moves the map, opens panels and switches map layers on command',
   ],
   samples: [
     {
@@ -86,8 +87,9 @@ const FULL_PREVIEW: AnalystLockedPreviewContent = {
       tabLabel: 'Map command',
       question: 'Zoom the map to Ukraine and turn on the Conflict Zones layer.',
       sources: [],
-      sections: [{ body: MAP_THEN_LAYER }],
+      sections: [{ body: 'The map is moving to Ukraine. Use the button below to turn on the Conflict Zones layer.' }],
       actions: ['Focus map on Ukraine', 'Show the Conflict Zones layer'],
+      note: LAYER_WAITS,
     },
   ],
 };
@@ -99,7 +101,7 @@ const FINANCE_PREVIEW: AnalystLockedPreviewContent = {
   capabilities: [
     'Answers draw on live market, macro and commodity feeds and show which ones they used',
     'Structured SIGNAL / THESIS / RISK briefs with Markdown export',
-    'Opens panels, moves the map and switches layers on command, with Undo',
+    'Opens panels, moves the map and switches map layers on command',
   ],
   samples: [
     {
@@ -149,8 +151,9 @@ const FINANCE_PREVIEW: AnalystLockedPreviewContent = {
       tabLabel: 'Panel command',
       question: 'Open Yield Curve and turn on the Central Banks layer.',
       sources: [],
-      sections: [{ body: PANEL_THEN_LAYER }],
+      sections: [{ body: 'Yield Curve is opening. Use the button below to turn on the Central Banks layer.' }],
       actions: ['Open Yield Curve', 'Show the Central Banks layer'],
+      note: LAYER_WAITS,
     },
   ],
 };
@@ -162,7 +165,7 @@ const ENERGY_PREVIEW: AnalystLockedPreviewContent = {
   capabilities: [
     'Answers draw on live energy, chokepoint and price feeds and show which ones they used',
     'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
-    'Moves the map, opens energy panels and switches layers on command, with Undo',
+    'Moves the map, opens energy panels and switches map layers on command',
   ],
   samples: [
     {
@@ -212,8 +215,9 @@ const ENERGY_PREVIEW: AnalystLockedPreviewContent = {
       tabLabel: 'Map command',
       question: 'Zoom the map to Saudi Arabia and turn on the Pipelines layer.',
       sources: [],
-      sections: [{ body: MAP_THEN_LAYER }],
+      sections: [{ body: 'The map is moving to Saudi Arabia. Use the button below to turn on the Pipelines layer.' }],
       actions: ['Focus map on Saudi Arabia', 'Show the Pipelines layer'],
+      note: LAYER_WAITS,
     },
   ],
 };
@@ -225,7 +229,7 @@ const COMMODITY_PREVIEW: AnalystLockedPreviewContent = {
   capabilities: [
     'Answers draw on live commodity, port and macro feeds and show which ones they used',
     'Structured SIGNAL / THESIS / RISK briefs with Markdown export',
-    'Moves the map, opens supply panels and switches layers on command, with Undo',
+    'Moves the map, opens supply panels and switches map layers on command',
   ],
   samples: [
     {
@@ -275,8 +279,9 @@ const COMMODITY_PREVIEW: AnalystLockedPreviewContent = {
       tabLabel: 'Map command',
       question: 'Zoom the map to Chile and turn on the Mining Sites layer.',
       sources: [],
-      sections: [{ body: MAP_THEN_LAYER }],
+      sections: [{ body: 'The map is moving to Chile. Use the button below to turn on the Mining Sites layer.' }],
       actions: ['Focus map on Chile', 'Show the Mining Sites layer'],
+      note: LAYER_WAITS,
     },
   ],
 };
@@ -288,7 +293,7 @@ const TECH_PREVIEW: AnalystLockedPreviewContent = {
   capabilities: [
     'Answers draw on live tech, cyber and market feeds and show which ones they used',
     'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
-    'Moves the map, opens panels and switches layers on command, with Undo',
+    'Moves the map, opens panels and switches map layers on command',
   ],
   samples: [
     {
@@ -338,8 +343,9 @@ const TECH_PREVIEW: AnalystLockedPreviewContent = {
       tabLabel: 'Map command',
       question: 'Zoom the map to Taiwan and open Semiconductors & Hardware.',
       sources: [],
-      sections: [{ body: PANEL_AND_MAP }],
+      sections: [{ body: 'Semiconductors & Hardware is opening and the map is moving to Taiwan.' }],
       actions: ['Open Semiconductors & Hardware', 'Focus map on Taiwan'],
+      note: APPLIES_AT_ONCE,
     },
   ],
 };
@@ -351,7 +357,7 @@ const HAPPY_PREVIEW: AnalystLockedPreviewContent = {
   capabilities: [
     'Answers draw on live science and progress feeds and show which ones they used',
     'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
-    'Moves the map, opens panels and switches layers on command, with Undo',
+    'Moves the map, opens panels and switches map layers on command',
   ],
   samples: [
     {
@@ -401,8 +407,9 @@ const HAPPY_PREVIEW: AnalystLockedPreviewContent = {
       tabLabel: 'Map command',
       question: 'Zoom the map to Europe and open Renewable Energy.',
       sources: [],
-      sections: [{ body: PANEL_AND_MAP }],
+      sections: [{ body: 'Renewable Energy is opening and the map is moving to Europe.' }],
       actions: ['Open Renewable Energy', 'Show Europe'],
+      note: APPLIES_AT_ONCE,
     },
   ],
 };

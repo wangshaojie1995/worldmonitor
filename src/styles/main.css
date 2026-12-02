@@ -28076,7 +28076,12 @@ body.map-width-resizing {
   outline-offset: 2px;
 }
 
+.chat-locked-cards {
+  display: grid;
+}
+
 .chat-locked-card {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -28085,6 +28090,10 @@ body.map-width-resizing {
   border-left: 2px solid var(--analyst-accent-line, var(--accent));
   border-radius: var(--radius-sm);
   background: var(--overlay-subtle);
+}
+
+.chat-locked-card--inactive {
+  visibility: hidden;
 }
 
 .chat-locked-meta {
@@ -28200,6 +28209,14 @@ body.map-width-resizing {
   font-size: calc(var(--fs-xs) * var(--wm-panel-effective-scale, 1));
   font-weight: var(--fw-strong);
   line-height: 1.35;
+}
+
+.chat-locked-note {
+  margin: 0;
+  font-size: calc(var(--fs-xs) * var(--wm-panel-effective-scale, 1));
+  line-height: 1.35;
+  color: var(--text-dim);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 }
 
 .chat-locked-caps {

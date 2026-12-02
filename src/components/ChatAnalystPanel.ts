@@ -1198,6 +1198,7 @@ export class ChatAnalystPanel extends Panel {
       }
       rows.push(actionsRow);
     }
+    if (sample.note) rows.push(h('p', { className: 'chat-locked-note' }, sample.note));
 
     replaceChildren(container, ...rows);
   }
@@ -1211,8 +1212,7 @@ export class ChatAnalystPanel extends Panel {
     if (!ctaBtn || !gateDesc) return;
 
     const preview = getAnalystLockedPreview(SITE_VARIANT);
-    const defaultSample = preview.samples[0];
-    if (!defaultSample) return;
+    if (preview.samples.length === 0) return;
 
     lockedState.classList.add('chat-analyst-locked');
     lockedState.dataset.previewReason = reason;
@@ -1227,28 +1227,36 @@ export class ChatAnalystPanel extends Panel {
     tabList.setAttribute('role', 'tablist');
     tabList.setAttribute('aria-label', 'WM Analyst example briefs');
 
+    // Every sample card sits in one grid cell and one is visible, so the
+    // window keeps the height of the tallest card and the tabs do not move
+    // under the pointer when the sample changes.
+    const cardStack = h('div', { className: 'chat-locked-cards' });
     const previewPanelId = `wm-analyst-preview-panel-${++nextPreviewPanelId}`;
-    const sampleCard = h('div', { className: 'chat-locked-card', id: previewPanelId });
-    sampleCard.setAttribute('role', 'tabpanel');
-    sampleCard.tabIndex = 0;
-
     const tabButtons: HTMLButtonElement[] = [];
+    const sampleCards: HTMLElement[] = [];
     const selectSample = (index: number): void => {
-      const chosen = preview.samples[index];
-      if (!chosen) return;
       tabButtons.forEach((btn, i) => {
         const active = i === index;
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-selected', String(active));
         btn.tabIndex = active ? 0 : -1;
+        sampleCards[i]?.classList.toggle('chat-locked-card--inactive', !active);
       });
-      const activeTabId = tabButtons[index]?.id;
-      if (activeTabId) sampleCard.setAttribute('aria-labelledby', activeTabId);
-      this.renderLockedSampleCard(sampleCard, chosen);
     };
 
     preview.samples.forEach((sample, index) => {
       const tabId = `${previewPanelId}-tab-${sample.id}`;
+      const cardId = `${previewPanelId}-${sample.id}`;
+      const sampleCard = h('div', {
+        className: `chat-locked-card${index === 0 ? '' : ' chat-locked-card--inactive'}`,
+        id: cardId,
+      });
+      sampleCard.setAttribute('role', 'tabpanel');
+      sampleCard.setAttribute('aria-labelledby', tabId);
+      sampleCard.tabIndex = 0;
+      this.renderLockedSampleCard(sampleCard, sample);
+      sampleCards.push(sampleCard);
+      cardStack.appendChild(sampleCard);
       const tabBtn = h('button', {
         className: `chat-locked-tab${index === 0 ? ' active' : ''}`,
         id: tabId,
@@ -1257,7 +1265,7 @@ export class ChatAnalystPanel extends Panel {
       }, sample.tabLabel) as HTMLButtonElement;
       tabBtn.setAttribute('role', 'tab');
       tabBtn.setAttribute('aria-selected', String(index === 0));
-      tabBtn.setAttribute('aria-controls', previewPanelId);
+      tabBtn.setAttribute('aria-controls', cardId);
       tabBtn.tabIndex = index === 0 ? 0 : -1;
       tabBtn.addEventListener('click', () => selectSample(index));
       tabBtn.addEventListener('keydown', (e) => {
@@ -1272,9 +1280,7 @@ export class ChatAnalystPanel extends Panel {
       tabList.appendChild(tabBtn);
     });
 
-    if (tabButtons[0]?.id) sampleCard.setAttribute('aria-labelledby', tabButtons[0].id);
-    this.renderLockedSampleCard(sampleCard, defaultSample);
-    previewBox.append(tabList, sampleCard);
+    previewBox.append(tabList, cardStack);
 
     const capList = h('ul', { className: 'chat-locked-caps' });
     for (const cap of preview.capabilities) {

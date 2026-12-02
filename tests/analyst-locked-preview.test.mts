@@ -5,6 +5,7 @@ import { SITE_VARIANTS } from '../src/config/variant.ts';
 import { getAnalystLockedPreview } from '../src/components/analyst-locked-preview.ts';
 import { buildActionEvents } from '../server/worldmonitor/intelligence/v1/chat-analyst-actions.ts';
 import { SOURCE_LABELS } from '../server/worldmonitor/intelligence/v1/chat-analyst-context.ts';
+import { getAnalystActionExecutionTier } from '../shared/agent-bus-actions.ts';
 
 const REPLY_FORMATS = [
   ['SITUATION', 'ANALYSIS', 'WATCH'],
@@ -63,6 +64,23 @@ describe('analyst-locked-preview', () => {
       const [command] = commands;
       assert.deepEqual(command!.sections.map((s) => s.heading), [undefined], `${variant}/${command!.id}`);
       assert.deepEqual([...command!.sources], [], `${variant}/${command!.id}`);
+    }
+  });
+
+  it('tells the visitor how each command applies, matching the tier of the actions it emits', () => {
+    for (const variant of SITE_VARIANTS) {
+      const { commands, analyses } = samplesByKind(variant);
+      for (const sample of analyses) assert.equal(sample.note, undefined, `${variant}/${sample.id}`);
+      for (const sample of commands) {
+        const tiers = new Set(buildActionEvents(sample.question).map(getAnalystActionExecutionTier));
+        assert.ok(tiers.has('auto_undo'), `${variant}/${sample.id}: expected a change that applies at once`);
+        assert.equal(
+          /wait for one click/.test(sample.note ?? ''),
+          tiers.has('confirm'),
+          `${variant}/${sample.id}: note "${sample.note}" against tiers ${[...tiers].join(', ')}`,
+        );
+        assert.match(sample.note ?? '', /apply at once and can be undone/, `${variant}/${sample.id}`);
+      }
     }
   });
 
