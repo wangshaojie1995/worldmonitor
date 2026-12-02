@@ -20,22 +20,59 @@ export interface AnalystPreviewSample {
   readonly note?: string;
 }
 
+/** One kind of data the analyst reads, with the server evidence a test checks. */
+export interface AnalystFeed {
+  /** How the summary names it. */
+  readonly phrase: string;
+  /** The source label a reply shows when it used this data. */
+  readonly label: string;
+  /** News categories the phrase names. The analyst reads the full digest on every variant. */
+  readonly digestCategories?: readonly string[];
+  /** Headline topic the phrase names. */
+  readonly headlineTopic?: string;
+}
+
 export interface AnalystLockedPreviewContent {
   readonly headline: string;
+  /** The data the summary names. */
+  readonly feeds: readonly AnalystFeed[];
   readonly summary: string;
   readonly capabilities: readonly string[];
   readonly samples: readonly AnalystPreviewSample[];
 }
 
+const FEEDS = {
+  news: { phrase: 'news', label: 'Articles' },
+  techNews: { phrase: 'tech and AI news', label: 'Articles', digestCategories: ['tech', 'ai'] },
+  financeNews: { phrase: 'finance news', label: 'Articles', digestCategories: ['finance'] },
+  commodityNews: { phrase: 'commodity news', label: 'Articles', digestCategories: ['commodities'] },
+  energyNews: { phrase: 'energy news', label: 'Articles', digestCategories: ['energy'] },
+  scienceNews: { phrase: 'science news', label: 'Articles', digestCategories: ['science'] },
+  cyberHeadlines: { phrase: 'cyber headlines', label: 'Live', headlineTopic: 'cyber' },
+  risk: { phrase: 'risk scores', label: 'Risk' },
+  markets: { phrase: 'market prices', label: 'Markets' },
+  macro: { phrase: 'macro signals', label: 'Macro' },
+  forecasts: { phrase: 'forecasts', label: 'Forecasts' },
+  gasStorage: { phrase: 'gas storage', label: 'GasStorage' },
+  powerPrices: { phrase: 'power prices', label: 'Electricity' },
+} as const satisfies Record<string, AnalystFeed>;
+
+const USED_FEEDS = 'Answers show which live dashboard feeds they used';
 const APPLIES_AT_ONCE = 'Map and panel changes apply at once and can be undone.';
 const LAYER_WAITS = `${APPLIES_AT_ONCE} Layer changes wait for one click.`;
 
-const FULL_PREVIEW: AnalystLockedPreviewContent = {
+/** The summary names the feeds and nothing else, so it cannot claim data the analyst lacks. */
+function withSummary(content: Omit<AnalystLockedPreviewContent, 'summary'>): AnalystLockedPreviewContent {
+  const phrases = content.feeds.map((feed) => feed.phrase);
+  const named = `${phrases.slice(0, -1).join(', ')} and ${phrases[phrases.length - 1]}`;
+  return { ...content, summary: `Structured briefs from live ${named}, plus map and panel commands you can undo.` };
+}
+
+const FULL_PREVIEW = withSummary({
   headline: 'Ask live questions across World Monitor feeds',
-  summary:
-    'Structured briefs from live conflict, market and risk feeds, plus map and panel commands you can undo.',
+  feeds: [FEEDS.news, FEEDS.risk, FEEDS.markets, FEEDS.forecasts],
   capabilities: [
-    'Answers show which live dashboard feeds they used',
+    USED_FEEDS,
     'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
     'Moves the map, opens panels and switches map layers on command',
   ],
@@ -92,14 +129,13 @@ const FULL_PREVIEW: AnalystLockedPreviewContent = {
       note: LAYER_WAITS,
     },
   ],
-};
+});
 
-const FINANCE_PREVIEW: AnalystLockedPreviewContent = {
+const FINANCE_PREVIEW = withSummary({
   headline: 'Ask live questions across markets, macro, and risk',
-  summary:
-    'Structured briefs from live market, central bank, commodity and geopolitical feeds, plus map and panel commands you can undo.',
+  feeds: [FEEDS.financeNews, FEEDS.markets, FEEDS.macro],
   capabilities: [
-    'Answers show which live market and macro feeds they used',
+    USED_FEEDS,
     'Structured SIGNAL / THESIS / RISK briefs with Markdown export',
     'Opens panels, moves the map and switches map layers on command',
   ],
@@ -156,14 +192,13 @@ const FINANCE_PREVIEW: AnalystLockedPreviewContent = {
       note: LAYER_WAITS,
     },
   ],
-};
+});
 
-const ENERGY_PREVIEW: AnalystLockedPreviewContent = {
-  headline: 'Ask live questions across energy supply and chokepoints',
-  summary:
-    'Structured briefs from live oil, gas, pipeline, storage and chokepoint feeds, plus map commands you can undo.',
+const ENERGY_PREVIEW = withSummary({
+  headline: 'Ask live questions across energy supply and prices',
+  feeds: [FEEDS.energyNews, FEEDS.gasStorage, FEEDS.powerPrices],
   capabilities: [
-    'Answers show which live energy and chokepoint feeds they used',
+    USED_FEEDS,
     'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
     'Moves the map, opens panels and switches map layers on command',
   ],
@@ -220,14 +255,13 @@ const ENERGY_PREVIEW: AnalystLockedPreviewContent = {
       note: LAYER_WAITS,
     },
   ],
-};
+});
 
-const COMMODITY_PREVIEW: AnalystLockedPreviewContent = {
-  headline: 'Ask live questions across commodities and supply chains',
-  summary:
-    'Structured briefs from live metals, energy, port and supply-chain feeds, plus map and panel commands you can undo.',
+const COMMODITY_PREVIEW = withSummary({
+  headline: 'Ask live questions across commodities and markets',
+  feeds: [FEEDS.commodityNews, FEEDS.markets, FEEDS.macro],
   capabilities: [
-    'Answers show which live commodity and port feeds they used',
+    USED_FEEDS,
     'Structured SIGNAL / THESIS / RISK briefs with Markdown export',
     'Moves the map, opens panels and switches map layers on command',
   ],
@@ -284,14 +318,13 @@ const COMMODITY_PREVIEW: AnalystLockedPreviewContent = {
       note: LAYER_WAITS,
     },
   ],
-};
+});
 
-const TECH_PREVIEW: AnalystLockedPreviewContent = {
+const TECH_PREVIEW = withSummary({
   headline: 'Ask live questions across AI, cyber, and tech signals',
-  summary:
-    'Structured briefs from live AI, semiconductor, cloud, cyber and tech market feeds, plus map and panel commands you can undo.',
+  feeds: [FEEDS.techNews, FEEDS.cyberHeadlines, FEEDS.markets],
   capabilities: [
-    'Answers show which live tech, cyber and market feeds they used',
+    USED_FEEDS,
     'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
     'Moves the map, opens panels and switches map layers on command',
   ],
@@ -348,14 +381,13 @@ const TECH_PREVIEW: AnalystLockedPreviewContent = {
       note: APPLIES_AT_ONCE,
     },
   ],
-};
+});
 
-const HAPPY_PREVIEW: AnalystLockedPreviewContent = {
+const HAPPY_PREVIEW = withSummary({
   headline: 'Ask live questions across global progress and breakthroughs',
-  summary:
-    'Structured briefs from live science, clean energy and conservation feeds, plus map and panel commands you can undo.',
+  feeds: [FEEDS.scienceNews, FEEDS.energyNews, FEEDS.forecasts],
   capabilities: [
-    'Answers show which live science and progress feeds they used',
+    USED_FEEDS,
     'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
     'Moves the map, opens panels and switches map layers on command',
   ],
@@ -412,7 +444,7 @@ const HAPPY_PREVIEW: AnalystLockedPreviewContent = {
       note: APPLIES_AT_ONCE,
     },
   ],
-};
+});
 
 const VARIANT_PREVIEWS: Readonly<Record<string, AnalystLockedPreviewContent>> = {
   full: FULL_PREVIEW,

@@ -1269,10 +1269,15 @@ export class ChatAnalystPanel extends Panel {
       tabBtn.tabIndex = index === 0 ? 0 : -1;
       tabBtn.addEventListener('click', () => selectSample(index));
       tabBtn.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const last = tabButtons.length - 1;
+        const next = new Map([
+          ['ArrowRight', index === last ? 0 : index + 1],
+          ['ArrowLeft', index === 0 ? last : index - 1],
+          ['Home', 0],
+          ['End', last],
+        ]).get(e.key);
+        if (next === undefined) return;
         e.preventDefault();
-        const delta = e.key === 'ArrowRight' ? 1 : -1;
-        const next = (index + delta + tabButtons.length) % tabButtons.length;
         selectSample(next);
         tabButtons[next]?.focus();
       });

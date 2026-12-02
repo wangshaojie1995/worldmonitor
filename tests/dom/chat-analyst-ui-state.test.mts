@@ -439,6 +439,14 @@ describe('ChatAnalystPanel simplified UI', () => {
     tabs[1]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
     expect(tabs[2]?.getAttribute('aria-selected')).toBe('true');
 
+    // Home and End jump to the first and last sample.
+    tabs[2]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    expect(tabs[0]?.getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(tabs[0]);
+    tabs[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+    expect(tabs[2]?.getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(tabs[2]);
+
     // The third sample is a dashboard command: action chips, no report headers, no source chips.
     expect(textsOf('.chat-locked-action-pill')).toEqual([
       '\u2197 Focus map on Ukraine',

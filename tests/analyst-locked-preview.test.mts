@@ -4,7 +4,8 @@ import { describe, it } from 'node:test';
 import { SITE_VARIANTS } from '../src/config/variant.ts';
 import { getAnalystLockedPreview } from '../src/components/analyst-locked-preview.ts';
 import { buildActionEvents } from '../server/worldmonitor/intelligence/v1/chat-analyst-actions.ts';
-import { SOURCE_LABELS } from '../server/worldmonitor/intelligence/v1/chat-analyst-context.ts';
+import { ALL_TOPIC_IDS, SOURCE_LABELS } from '../server/worldmonitor/intelligence/v1/chat-analyst-context.ts';
+import { VARIANT_FEEDS } from '../server/worldmonitor/news/v1/_feeds.ts';
 import { getAnalystActionExecutionTier } from '../shared/agent-bus-actions.ts';
 
 const REPLY_FORMATS = [
@@ -114,6 +115,38 @@ describe('analyst-locked-preview', () => {
       const preview = getAnalystLockedPreview(variant);
       const copy = [preview.headline, preview.summary, ...preview.capabilities].join(' ');
       assert.doesNotMatch(copy, /citation|\bcite[sd]?\b/i, variant);
+    }
+  });
+
+  // The analyst reads one context for every variant: the full news digest, the
+  // materialized headline topics and the sources in SOURCE_LABELS.
+  it('names only feeds the analyst reads', () => {
+    const digestCategories = new Set(Object.keys(VARIANT_FEEDS.full ?? {}));
+    const headlineTopics = new Set<string>(ALL_TOPIC_IDS);
+    for (const variant of SITE_VARIANTS) {
+      const preview = getAnalystLockedPreview(variant);
+      assert.ok(preview.feeds.length >= 2, `${variant}: expected at least two feeds`);
+      for (const feed of preview.feeds) {
+        const where = `${variant}: "${feed.phrase}"`;
+        assert.ok(REAL_SOURCE_LABELS.has(feed.label), `${where} rests on unknown source label ${feed.label}`);
+        for (const category of feed.digestCategories ?? []) {
+          assert.ok(digestCategories.has(category), `${where} rests on digest category ${category}, which the full digest lacks`);
+        }
+        if (feed.headlineTopic) {
+          assert.ok(headlineTopics.has(feed.headlineTopic), `${where} rests on unknown headline topic ${feed.headlineTopic}`);
+        }
+        assert.ok(preview.summary.includes(feed.phrase), `${where} is missing from the summary`);
+      }
+      assert.equal(preview.capabilities[0], 'Answers show which live dashboard feeds they used', variant);
+    }
+  });
+
+  // The summary is two lines of the floating window. A third line pushes the preview past the cap.
+  it('keeps every summary to two lines of the floating window', () => {
+    const TWO_LINES = 124;
+    for (const variant of SITE_VARIANTS) {
+      const { summary } = getAnalystLockedPreview(variant);
+      assert.ok(summary.length <= TWO_LINES, `${variant}: summary is ${summary.length} characters`);
     }
   });
 
