@@ -28070,7 +28070,8 @@ body.map-width-resizing {
   color: var(--analyst-accent-text, var(--accent));
 }
 
-.chat-locked-tab:focus-visible {
+.chat-locked-tab:focus-visible,
+.chat-locked-card:focus-visible {
   outline: 2px solid var(--analyst-accent-text, var(--accent));
   outline-offset: 2px;
 }

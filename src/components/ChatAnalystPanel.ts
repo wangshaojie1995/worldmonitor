@@ -47,6 +47,7 @@ import {
 const API_URL = '/api/chat-analyst';
 const MAX_HISTORY = 20;
 let nextOptionsDrawerId = 0;
+let nextPreviewPanelId = 0;
 
 interface QuickAction {
   label: string;
@@ -1223,8 +1224,10 @@ export class ChatAnalystPanel extends Panel {
     tabList.setAttribute('role', 'tablist');
     tabList.setAttribute('aria-label', 'WM Analyst example briefs');
 
-    const sampleCard = h('div', { className: 'chat-locked-card' });
+    const previewPanelId = `wm-analyst-preview-panel-${++nextPreviewPanelId}`;
+    const sampleCard = h('div', { className: 'chat-locked-card', id: previewPanelId });
     sampleCard.setAttribute('role', 'tabpanel');
+    sampleCard.tabIndex = 0;
 
     const tabButtons: HTMLButtonElement[] = [];
     const selectSample = (index: number): void => {
@@ -1236,17 +1239,22 @@ export class ChatAnalystPanel extends Panel {
         btn.setAttribute('aria-selected', String(active));
         btn.tabIndex = active ? 0 : -1;
       });
+      const activeTabId = tabButtons[index]?.id;
+      if (activeTabId) sampleCard.setAttribute('aria-labelledby', activeTabId);
       this.renderLockedSampleCard(sampleCard, chosen);
     };
 
     preview.samples.forEach((sample, index) => {
+      const tabId = `${previewPanelId}-tab-${sample.id}`;
       const tabBtn = h('button', {
         className: `chat-locked-tab${index === 0 ? ' active' : ''}`,
+        id: tabId,
         type: 'button',
         dataset: { previewSample: sample.id },
       }, sample.tabLabel) as HTMLButtonElement;
       tabBtn.setAttribute('role', 'tab');
       tabBtn.setAttribute('aria-selected', String(index === 0));
+      tabBtn.setAttribute('aria-controls', previewPanelId);
       tabBtn.tabIndex = index === 0 ? 0 : -1;
       tabBtn.addEventListener('click', () => selectSample(index));
       tabBtn.addEventListener('keydown', (e) => {
@@ -1261,6 +1269,7 @@ export class ChatAnalystPanel extends Panel {
       tabList.appendChild(tabBtn);
     });
 
+    if (tabButtons[0]?.id) sampleCard.setAttribute('aria-labelledby', tabButtons[0].id);
     this.renderLockedSampleCard(sampleCard, defaultSample);
     previewBox.append(tabList, sampleCard);
 

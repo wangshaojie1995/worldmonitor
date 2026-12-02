@@ -86,7 +86,7 @@ const FINANCE_PREVIEW: AnalystLockedPreviewContent = {
   capabilities: [
     'Grounded in live market, macro, commodity, and geopolitical feeds',
     'Structured SIGNAL / WATCH briefs with Markdown export',
-    'Opens panels, shifts map focus, and drafts chart widgets with Undo',
+    'Opens panels and shifts map focus with Undo; also drafts chart widgets',
   ],
   samples: [
     {

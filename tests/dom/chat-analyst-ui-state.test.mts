@@ -347,14 +347,20 @@ describe('ChatAnalystPanel simplified UI', () => {
     expect(root.querySelectorAll('.chat-locked-caps li')).toHaveLength(3);
 
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.chat-locked-tab'));
+    const tabPanel = root.querySelector<HTMLElement>('.chat-locked-card')!;
     expect(tabs).toHaveLength(3);
+    expect(tabPanel.id).toMatch(/^wm-analyst-preview-panel-\d+$/);
+    expect(tabPanel.tabIndex).toBe(0);
     expect(tabs[0]?.getAttribute('aria-selected')).toBe('true');
+    expect(tabs[0]?.getAttribute('aria-controls')).toBe(tabPanel.id);
+    expect(tabPanel.getAttribute('aria-labelledby')).toBe(tabs[0]?.id);
     const firstQuestion = root.querySelector('.chat-locked-question')?.textContent ?? '';
 
-    // Switching tabs updates the sample question and aria-selected state.
+    // Switching tabs updates the sample question, aria-selected, and aria-labelledby.
     tabs[1]!.click();
     expect(tabs[0]?.getAttribute('aria-selected')).toBe('false');
     expect(tabs[1]?.getAttribute('aria-selected')).toBe('true');
+    expect(tabPanel.getAttribute('aria-labelledby')).toBe(tabs[1]?.id);
     const secondQuestion = root.querySelector('.chat-locked-question')?.textContent ?? '';
     expect(secondQuestion).not.toBe(firstQuestion);
 
