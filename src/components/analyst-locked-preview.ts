@@ -35,7 +35,7 @@ const FULL_PREVIEW: AnalystLockedPreviewContent = {
   summary:
     'Structured briefs from live conflict, market and risk feeds, plus map and panel commands you can undo.',
   capabilities: [
-    'Answers draw on live dashboard feeds and show which ones they used',
+    'Answers show which live dashboard feeds they used',
     'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
     'Moves the map, opens panels and switches map layers on command',
   ],
@@ -99,7 +99,7 @@ const FINANCE_PREVIEW: AnalystLockedPreviewContent = {
   summary:
     'Structured briefs from live market, central bank, commodity and geopolitical feeds, plus map and panel commands you can undo.',
   capabilities: [
-    'Answers draw on live market, macro and commodity feeds and show which ones they used',
+    'Answers show which live market and macro feeds they used',
     'Structured SIGNAL / THESIS / RISK briefs with Markdown export',
     'Opens panels, moves the map and switches map layers on command',
   ],
@@ -163,9 +163,9 @@ const ENERGY_PREVIEW: AnalystLockedPreviewContent = {
   summary:
     'Structured briefs from live oil, gas, pipeline, storage and chokepoint feeds, plus map commands you can undo.',
   capabilities: [
-    'Answers draw on live energy, chokepoint and price feeds and show which ones they used',
+    'Answers show which live energy and chokepoint feeds they used',
     'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
-    'Moves the map, opens energy panels and switches map layers on command',
+    'Moves the map, opens panels and switches map layers on command',
   ],
   samples: [
     {
@@ -227,9 +227,9 @@ const COMMODITY_PREVIEW: AnalystLockedPreviewContent = {
   summary:
     'Structured briefs from live metals, energy, port and supply-chain feeds, plus map and panel commands you can undo.',
   capabilities: [
-    'Answers draw on live commodity, port and macro feeds and show which ones they used',
+    'Answers show which live commodity and port feeds they used',
     'Structured SIGNAL / THESIS / RISK briefs with Markdown export',
-    'Moves the map, opens supply panels and switches map layers on command',
+    'Moves the map, opens panels and switches map layers on command',
   ],
   samples: [
     {
@@ -291,7 +291,7 @@ const TECH_PREVIEW: AnalystLockedPreviewContent = {
   summary:
     'Structured briefs from live AI, semiconductor, cloud, cyber and tech market feeds, plus map and panel commands you can undo.',
   capabilities: [
-    'Answers draw on live tech, cyber and market feeds and show which ones they used',
+    'Answers show which live tech, cyber and market feeds they used',
     'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
     'Moves the map, opens panels and switches map layers on command',
   ],
@@ -355,7 +355,7 @@ const HAPPY_PREVIEW: AnalystLockedPreviewContent = {
   summary:
     'Structured briefs from live science, clean energy and conservation feeds, plus map and panel commands you can undo.',
   capabilities: [
-    'Answers draw on live science and progress feeds and show which ones they used',
+    'Answers show which live science and progress feeds they used',
     'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
     'Moves the map, opens panels and switches map layers on command',
   ],

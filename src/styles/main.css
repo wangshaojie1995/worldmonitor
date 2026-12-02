@@ -28001,12 +28001,35 @@ body.map-width-resizing {
   background: none;
   box-sizing: border-box;
   width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* The locked preview fills the panel body and scrolls inside itself, so the
+   sign-in button stays in view in a short panel. */
+.panel-content:has(> .chat-analyst-locked) {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-locked-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-locked-body > * {
+  flex: none;
 }
 
 .panel.analyst-panel-docked .panel-locked-state.chat-analyst-locked {
   flex: 1 1 auto;
   justify-content: flex-start;
-  padding: 10px 14px 0;
+  padding: 8px 14px 0;
 }
 
 .chat-locked-intro {
@@ -28239,12 +28262,9 @@ body.map-width-resizing {
 }
 
 .chat-locked-footer {
-  margin-top: auto;
-  padding: 8px 0 12px;
+  flex: none;
+  padding: 6px 0;
   border-top: 1px solid var(--border);
-  background: var(--analyst-surface, var(--surface));
-  position: sticky;
-  bottom: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;

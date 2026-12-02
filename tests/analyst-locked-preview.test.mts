@@ -117,6 +117,17 @@ describe('analyst-locked-preview', () => {
     }
   });
 
+  // The floating window is 394px wide inside and capped at 560px tall. A
+  // capability line longer than this wraps and pushes the preview past the cap.
+  it('keeps every capability on one line of the floating window', () => {
+    const ONE_LINE = 67;
+    for (const variant of SITE_VARIANTS) {
+      for (const capability of getAnalystLockedPreview(variant).capabilities) {
+        assert.ok(capability.length <= ONE_LINE, `${variant}: "${capability}" is ${capability.length} characters`);
+      }
+    }
+  });
+
   it('falls back to the full variant preview for unknown variants', () => {
     assert.deepEqual(getAnalystLockedPreview('unknown-variant'), getAnalystLockedPreview('full'));
   });

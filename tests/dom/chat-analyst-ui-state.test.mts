@@ -412,6 +412,18 @@ describe('ChatAnalystPanel simplified UI', () => {
     // The gate keeps its translated description.
     expect(root.querySelector('.panel-locked-desc')?.textContent).toBe(t('premium.signInToUnlock'));
 
+    // The samples scroll in their own region and the gate sits outside it, so
+    // nothing scrolls beneath the button in a short panel.
+    const [previewBody, gateFooter] = Array.from(lockedState!.children);
+    expect(lockedState!.children).toHaveLength(2);
+    expect(previewBody?.className).toBe('chat-locked-body');
+    expect(gateFooter?.className).toBe('chat-locked-footer');
+    expect(previewBody?.contains(root.querySelector('.chat-locked-headline'))).toBe(true);
+    expect(previewBody?.contains(root.querySelector('.chat-locked-cards'))).toBe(true);
+    expect(previewBody?.contains(root.querySelector('.chat-locked-caps'))).toBe(true);
+    expect(gateFooter?.contains(root.querySelector('.panel-locked-desc'))).toBe(true);
+    expect(gateFooter?.contains(root.querySelector('.panel-locked-cta'))).toBe(true);
+
     // Switching tabs shows the other sample and updates aria-selected.
     tabs[1]!.click();
     expect(tabs[0]?.getAttribute('aria-selected')).toBe('false');

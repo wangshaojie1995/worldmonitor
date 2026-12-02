@@ -1287,9 +1287,12 @@ export class ChatAnalystPanel extends Panel {
       capList.appendChild(h('li', {}, cap));
     }
 
+    // The samples scroll in their own region. The gate sits below it, so the
+    // button stays in view in a short panel and nothing scrolls beneath it.
+    const body = h('div', { className: 'chat-locked-body' }, intro, previewBox, capList);
     const footer = h('div', { className: 'chat-locked-footer' }, gateDesc, ctaBtn);
 
-    replaceChildren(lockedState, intro, previewBox, capList, footer);
+    replaceChildren(lockedState, body, footer);
   }
 
   // Panel.unlockPanel() does `replaceChildren(this.content)` (empties it)
