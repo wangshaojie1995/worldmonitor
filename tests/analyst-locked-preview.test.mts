@@ -3,6 +3,26 @@ import { describe, it } from 'node:test';
 
 import { SITE_VARIANTS } from '../src/config/variant.ts';
 import { getAnalystLockedPreview } from '../src/components/analyst-locked-preview.ts';
+import { buildActionEvents } from '../server/worldmonitor/intelligence/v1/chat-analyst-actions.ts';
+import { SOURCE_LABELS } from '../server/worldmonitor/intelligence/v1/chat-analyst-context.ts';
+
+const REPLY_FORMATS = [
+  ['SITUATION', 'ANALYSIS', 'WATCH'],
+  ['SIGNAL', 'THESIS', 'RISK'],
+];
+const REAL_SOURCE_LABELS = new Set(SOURCE_LABELS.map(([, label]) => label));
+
+const emittedLabels = (question: string): string[] =>
+  buildActionEvents(question).map((action) => action.label ?? '');
+
+/** A sample is a command when the server acts on its question, whatever the preview claims. */
+function samplesByKind(variant: string) {
+  const samples = getAnalystLockedPreview(variant).samples;
+  return {
+    commands: samples.filter((s) => emittedLabels(s.question).length > 0),
+    analyses: samples.filter((s) => emittedLabels(s.question).length === 0),
+  };
+}
 
 describe('analyst-locked-preview', () => {
   it('provides a complete preview with 3 distinct samples for every variant', () => {
@@ -19,10 +39,63 @@ describe('analyst-locked-preview', () => {
       for (const sample of preview.samples) {
         assert.ok(sample.tabLabel.trim().length > 0, `${variant}/${sample.id}: tabLabel required`);
         assert.ok(sample.question.trim().length > 0, `${variant}/${sample.id}: question required`);
-        assert.ok(sample.sources.length >= 2, `${variant}/${sample.id}: at least 2 sources`);
         assert.ok(sample.sections.length >= 1, `${variant}/${sample.id}: at least 1 section`);
-        assert.ok(sample.actions.length >= 1, `${variant}/${sample.id}: at least 1 action preview`);
       }
+    }
+  });
+
+  it('shows the dashboard actions the server emits for each sample question, and no others', () => {
+    for (const variant of SITE_VARIANTS) {
+      for (const sample of getAnalystLockedPreview(variant).samples) {
+        assert.deepEqual(
+          [...sample.actions],
+          emittedLabels(sample.question),
+          `${variant}/${sample.id}: "${sample.question}"`,
+        );
+      }
+    }
+  });
+
+  it('shows one dashboard command per variant, with no report headers and no source chips', () => {
+    for (const variant of SITE_VARIANTS) {
+      const { commands } = samplesByKind(variant);
+      assert.equal(commands.length, 1, `${variant}: expected one command sample`);
+      const [command] = commands;
+      assert.deepEqual(command!.sections.map((s) => s.heading), [undefined], `${variant}/${command!.id}`);
+      assert.deepEqual([...command!.sources], [], `${variant}/${command!.id}`);
+    }
+  });
+
+  it('lays out each analysis sample in a format the analyst prompt asks for', () => {
+    for (const variant of SITE_VARIANTS) {
+      const { analyses } = samplesByKind(variant);
+      assert.equal(analyses.length, 2, `${variant}: expected two analysis samples`);
+      for (const sample of analyses) {
+        const headings = sample.sections.map((s) => s.heading);
+        assert.ok(
+          REPLY_FORMATS.some((format) => format.join() === headings.join()),
+          `${variant}/${sample.id}: headings ${headings.join(' / ')}`,
+        );
+      }
+    }
+  });
+
+  it('labels analysis samples only with source chips the server can send', () => {
+    for (const variant of SITE_VARIANTS) {
+      for (const sample of samplesByKind(variant).analyses) {
+        assert.ok(sample.sources.length >= 2, `${variant}/${sample.id}: at least 2 sources`);
+        for (const source of sample.sources) {
+          assert.ok(REAL_SOURCE_LABELS.has(source), `${variant}/${sample.id}: "${source}" is not a real source label`);
+        }
+      }
+    }
+  });
+
+  it('does not promise source citations, which the analyst prompt forbids', () => {
+    for (const variant of SITE_VARIANTS) {
+      const preview = getAnalystLockedPreview(variant);
+      const copy = [preview.headline, preview.summary, ...preview.capabilities].join(' ');
+      assert.doesNotMatch(copy, /citation|\bcite[sd]?\b/i, variant);
     }
   });
 

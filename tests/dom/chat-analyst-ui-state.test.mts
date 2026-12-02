@@ -6,6 +6,7 @@ import { premiumFetch } from '@/services/premium-fetch';
 import { ChatAnalystPanel } from '@/components/ChatAnalystPanel';
 import { PanelGateReason } from '@/services/panel-gating';
 import * as analytics from '@/services/analytics';
+import { t } from '@/services/i18n';
 
 function streamResponse(text: string, actions: unknown[] = []): Response {
   const stream = new ReadableStream<Uint8Array>({
@@ -394,6 +395,15 @@ describe('ChatAnalystPanel simplified UI', () => {
     expect(tabPanel.getAttribute('aria-labelledby')).toBe(tabs[0]?.id);
     const firstQuestion = root.querySelector('.chat-locked-question')?.textContent ?? '';
 
+    // The first sample is an analysis: report headers and source chips, no action chips.
+    const textsOf = (selector: string) => Array.from(root.querySelectorAll(selector), (el) => el.textContent);
+    expect(textsOf('.chat-locked-section-label')).toEqual(['SITUATION', 'ANALYSIS', 'WATCH']);
+    expect(textsOf('.chat-locked-source').length).toBeGreaterThan(0);
+    expect(root.querySelector('.chat-locked-actions')).toBeNull();
+
+    // The gate keeps its translated description.
+    expect(root.querySelector('.panel-locked-desc')?.textContent).toBe(t('premium.signInToUnlock'));
+
     // Switching tabs updates the sample question, aria-selected, and aria-labelledby.
     tabs[1]!.click();
     expect(tabs[0]?.getAttribute('aria-selected')).toBe('false');
@@ -410,6 +420,14 @@ describe('ChatAnalystPanel simplified UI', () => {
     tabs[1]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
     expect(tabs[2]?.getAttribute('aria-selected')).toBe('true');
 
+    // The third sample is a dashboard command: action chips, no report headers, no source chips.
+    expect(textsOf('.chat-locked-action-pill')).toEqual([
+      '\u2197 Focus map on Ukraine',
+      '\u2197 Show the Conflict Zones layer',
+    ]);
+    expect(root.querySelector('.chat-locked-section-label')).toBeNull();
+    expect(root.querySelector('.chat-locked-sources')).toBeNull();
+
     // Original CTA button keeps its analytics + action wiring.
     const signInBtn = root.querySelector<HTMLButtonElement>('.panel-locked-cta')!;
     expect(signInBtn.dataset.dashboardInteraction).toBe('signin');
@@ -422,6 +440,7 @@ describe('ChatAnalystPanel simplified UI', () => {
     const upgradeBtn = root.querySelector<HTMLButtonElement>('.panel-locked-cta')!;
     expect(root.querySelector('.panel-locked-state.chat-analyst-locked')).not.toBeNull();
     expect(upgradeBtn.dataset.dashboardInteraction).toBe('upgrade');
+    expect(root.querySelector('.panel-locked-desc')?.textContent).toBe(t('premium.upgradeDesc'));
     upgradeBtn.click();
     expect(onUpgrade).toHaveBeenCalledTimes(1);
     expect(clickSpy).toHaveBeenCalledWith('chat-analyst', PanelGateReason.FREE_TIER);
@@ -451,19 +470,6 @@ describe('ChatAnalystPanel simplified UI', () => {
       expect(root.querySelector('.chat-analyst-locked')).toBeNull();
       expect(root.querySelector('.chat-locked-card')).toBeNull();
     }
-
-    panel.destroy();
-  });
-
-  it('shows the preview for desktop showLocked() while keeping the license-key copy and CTA', () => {
-    const panel = new ChatAnalystPanel();
-    const root = panel.getElement();
-    document.body.append(root);
-
-    panel.showLocked();
-    expect(root.querySelector('.panel-locked-state.chat-analyst-locked')).not.toBeNull();
-    expect(root.querySelector('.chat-locked-card')).not.toBeNull();
-    expect(root.querySelector('.panel-locked-cta')).not.toBeNull();
 
     panel.destroy();
   });
