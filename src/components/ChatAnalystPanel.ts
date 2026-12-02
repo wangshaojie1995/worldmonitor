@@ -1,5 +1,6 @@
 import { Panel } from './Panel';
 import { t } from '@/services/i18n';
+import { SITE_VARIANT } from '@/config/variant';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import { balanceStreamingMarkdown, postProcessAnalystHtml } from '@/utils/analyst-markdown';
@@ -8,7 +9,15 @@ import { LatestRequestGuard } from '@/utils/latest-request-guard';
 import { premiumFetch } from '@/services/premium-fetch';
 import { getAuthState } from '@/services/auth-state';
 import { getEntitlementState, isEntitlementActive } from '@/services/entitlements';
-import { readClientEntitlementBelief, readPremiumAccessGrant } from '@/services/panel-gating';
+import {
+  PanelGateReason,
+  readClientEntitlementBelief,
+  readPremiumAccessGrant,
+} from '@/services/panel-gating';
+import {
+  getAnalystLockedPreview,
+  type AnalystPreviewSample,
+} from './analyst-locked-preview';
 import {
   analystDenialMessage,
   isBillingVerificationDenial,
@@ -1144,6 +1153,134 @@ export class ChatAnalystPanel extends Panel {
     a.download = `wm-analyst-session-${Date.now()}.md`;
     a.click();
     URL.revokeObjectURL(url);
+  }
+
+  public override showGatedCta(reason: PanelGateReason, onAction: () => void): void {
+    super.showGatedCta(reason, onAction);
+    if (reason === PanelGateReason.ANONYMOUS || reason === PanelGateReason.FREE_TIER) {
+      this.decorateLockedPreview(reason);
+    }
+  }
+
+  public override showLocked(features: string[] = []): void {
+    super.showLocked(features);
+    this.decorateLockedPreview('desktop');
+  }
+
+  private renderLockedSampleCard(container: HTMLElement, sample: AnalystPreviewSample): void {
+    const metaRow = h('div', { className: 'chat-locked-meta' },
+      h('span', { className: 'chat-locked-badge' }, 'Example output'),
+    );
+    const sourceRow = h('div', { className: 'chat-locked-sources' });
+    for (const src of sample.sources) {
+      sourceRow.appendChild(h('span', { className: 'chat-locked-source' }, src));
+    }
+    metaRow.appendChild(sourceRow);
+
+    const promptRow = h('div', { className: 'chat-locked-prompt' },
+      h('span', { className: 'chat-locked-role' }, 'You'),
+      h('p', { className: 'chat-locked-question' }, sample.question),
+    );
+
+    const replyBox = h('div', { className: 'chat-locked-reply' });
+    for (const section of sample.sections) {
+      replyBox.appendChild(h('div', { className: 'chat-locked-section-label' }, section.heading));
+      replyBox.appendChild(h('p', { className: 'chat-locked-text' }, section.body));
+    }
+
+    const actionsRow = h('div', { className: 'chat-locked-actions' });
+    for (const action of sample.actions) {
+      actionsRow.appendChild(
+        h('span', { className: 'chat-locked-action-pill' }, `\u2197 ${action}`),
+      );
+    }
+
+    replaceChildren(container, metaRow, promptRow, replyBox, actionsRow);
+  }
+
+  private decorateLockedPreview(reason: PanelGateReason.ANONYMOUS | PanelGateReason.FREE_TIER | 'desktop'): void {
+    const lockedState = this.content.querySelector<HTMLElement>('.panel-locked-state');
+    if (!lockedState || lockedState.dataset.previewReason === reason) return;
+
+    const ctaBtn = lockedState.querySelector<HTMLButtonElement>('.panel-locked-cta');
+    const existingDesc = lockedState.querySelector<HTMLElement>('.panel-locked-desc');
+    if (!ctaBtn) return;
+
+    const preview = getAnalystLockedPreview(SITE_VARIANT);
+    const defaultSample = preview.samples[0];
+    if (!defaultSample) return;
+
+    lockedState.classList.add('chat-analyst-locked');
+    lockedState.dataset.previewReason = reason;
+
+    const intro = h('div', { className: 'chat-locked-intro' },
+      h('div', { className: 'chat-locked-headline' }, preview.headline),
+      h('p', { className: 'chat-locked-summary' }, preview.summary),
+    );
+
+    const previewBox = h('div', { className: 'chat-locked-preview' });
+    const tabList = h('div', { className: 'chat-locked-tabs' });
+    tabList.setAttribute('role', 'tablist');
+    tabList.setAttribute('aria-label', 'WM Analyst example briefs');
+
+    const sampleCard = h('div', { className: 'chat-locked-card' });
+    sampleCard.setAttribute('role', 'tabpanel');
+
+    const tabButtons: HTMLButtonElement[] = [];
+    const selectSample = (index: number): void => {
+      const chosen = preview.samples[index];
+      if (!chosen) return;
+      tabButtons.forEach((btn, i) => {
+        const active = i === index;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+        btn.tabIndex = active ? 0 : -1;
+      });
+      this.renderLockedSampleCard(sampleCard, chosen);
+    };
+
+    preview.samples.forEach((sample, index) => {
+      const tabBtn = h('button', {
+        className: `chat-locked-tab${index === 0 ? ' active' : ''}`,
+        type: 'button',
+        dataset: { previewSample: sample.id },
+      }, sample.tabLabel) as HTMLButtonElement;
+      tabBtn.setAttribute('role', 'tab');
+      tabBtn.setAttribute('aria-selected', String(index === 0));
+      tabBtn.tabIndex = index === 0 ? 0 : -1;
+      tabBtn.addEventListener('click', () => selectSample(index));
+      tabBtn.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const delta = e.key === 'ArrowRight' ? 1 : -1;
+        const next = (index + delta + tabButtons.length) % tabButtons.length;
+        selectSample(next);
+        tabButtons[next]?.focus();
+      });
+      tabButtons.push(tabBtn);
+      tabList.appendChild(tabBtn);
+    });
+
+    this.renderLockedSampleCard(sampleCard, defaultSample);
+    previewBox.append(tabList, sampleCard);
+
+    const capList = h('ul', { className: 'chat-locked-caps' });
+    for (const cap of preview.capabilities) {
+      capList.appendChild(h('li', {}, cap));
+    }
+
+    const footerDescText = reason === PanelGateReason.ANONYMOUS
+      ? 'Included with Pro. Sign in to check access or upgrade.'
+      : reason === PanelGateReason.FREE_TIER
+        ? 'Upgrade to Pro for live questions, citations, and dashboard control.'
+        : (existingDesc?.textContent || 'Requires a World Monitor license key.');
+
+    const footerDesc = existingDesc ?? h('div', { className: 'panel-locked-desc' });
+    footerDesc.textContent = footerDescText;
+
+    const footer = h('div', { className: 'chat-locked-footer' }, footerDesc, ctaBtn);
+
+    replaceChildren(lockedState, intro, previewBox, capList, footer);
   }
 
   // Panel.unlockPanel() does `replaceChildren(this.content)` (empties it)

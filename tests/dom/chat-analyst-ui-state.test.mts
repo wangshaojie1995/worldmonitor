@@ -4,6 +4,8 @@ import { initTestI18n } from './helpers/i18n.mts';
 vi.mock('@/services/premium-fetch', () => ({ premiumFetch: vi.fn() }));
 import { premiumFetch } from '@/services/premium-fetch';
 import { ChatAnalystPanel } from '@/components/ChatAnalystPanel';
+import { PanelGateReason } from '@/services/panel-gating';
+import * as analytics from '@/services/analytics';
 
 function streamResponse(text: string, actions: unknown[] = []): Response {
   const stream = new ReadableStream<Uint8Array>({
@@ -323,6 +325,101 @@ describe('ChatAnalystPanel simplified UI', () => {
     // Adjusts only messagesEl.scrollTop (+24px to expose bottom 384 inside container bottom 360), never outer ancestors or bottom 1200.
     expect(messagesEl.scrollTop).toBe(204);
     expect(rowScrollSpy).not.toHaveBeenCalled();
+
+    panel.destroy();
+  });
+
+  it('renders an interactive example preview for anonymous and free-tier users while preserving gate CTA and analytics', () => {
+    const clickSpy = vi.spyOn(analytics, 'trackPanelGateClick');
+    const onSignIn = vi.fn();
+    const onUpgrade = vi.fn();
+
+    const panel = new ChatAnalystPanel();
+    const root = panel.getElement();
+    document.body.append(root);
+
+    panel.showGatedCta(PanelGateReason.ANONYMOUS, onSignIn);
+
+    const lockedState = root.querySelector<HTMLElement>('.panel-locked-state.chat-analyst-locked');
+    expect(lockedState).not.toBeNull();
+    expect(root.querySelector('.chat-locked-headline')?.textContent).toMatch(/ask live questions/i);
+    expect(root.querySelector('.chat-locked-badge')?.textContent).toMatch(/example output/i);
+    expect(root.querySelectorAll('.chat-locked-caps li')).toHaveLength(3);
+
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.chat-locked-tab'));
+    expect(tabs).toHaveLength(3);
+    expect(tabs[0]?.getAttribute('aria-selected')).toBe('true');
+    const firstQuestion = root.querySelector('.chat-locked-question')?.textContent ?? '';
+
+    // Switching tabs updates the sample question and aria-selected state.
+    tabs[1]!.click();
+    expect(tabs[0]?.getAttribute('aria-selected')).toBe('false');
+    expect(tabs[1]?.getAttribute('aria-selected')).toBe('true');
+    const secondQuestion = root.querySelector('.chat-locked-question')?.textContent ?? '';
+    expect(secondQuestion).not.toBe(firstQuestion);
+
+    // Repeat showGatedCta with the same reason must not reset the selected preview tab.
+    panel.showGatedCta(PanelGateReason.ANONYMOUS, onSignIn);
+    expect(root.querySelectorAll<HTMLButtonElement>('.chat-locked-tab')[1]?.getAttribute('aria-selected')).toBe('true');
+
+    // Keyboard ArrowRight advances to the third sample tab.
+    tabs[1]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(tabs[2]?.getAttribute('aria-selected')).toBe('true');
+
+    // Original CTA button keeps its analytics + action wiring.
+    const signInBtn = root.querySelector<HTMLButtonElement>('.panel-locked-cta')!;
+    expect(signInBtn.dataset.dashboardInteraction).toBe('signin');
+    signInBtn.click();
+    expect(onSignIn).toHaveBeenCalledTimes(1);
+    expect(clickSpy).toHaveBeenCalledWith('chat-analyst', PanelGateReason.ANONYMOUS);
+
+    // Transitioning ANONYMOUS -> FREE_TIER updates the CTA and keeps the preview.
+    panel.showGatedCta(PanelGateReason.FREE_TIER, onUpgrade);
+    const upgradeBtn = root.querySelector<HTMLButtonElement>('.panel-locked-cta')!;
+    expect(root.querySelector('.panel-locked-state.chat-analyst-locked')).not.toBeNull();
+    expect(upgradeBtn.dataset.dashboardInteraction).toBe('upgrade');
+    upgradeBtn.click();
+    expect(onUpgrade).toHaveBeenCalledTimes(1);
+    expect(clickSpy).toHaveBeenCalledWith('chat-analyst', PanelGateReason.FREE_TIER);
+
+    // Unlocking removes the preview and restores the real chat composer.
+    panel.unlockPanel();
+    expect(root.querySelector('.chat-analyst-locked')).toBeNull();
+    expect(root.querySelector('.chat-analyst-input')).not.toBeNull();
+
+    clickSpy.mockRestore();
+    panel.destroy();
+  });
+
+  it('keeps billing-recovery gates uncluttered without acquisition preview chrome', () => {
+    const panel = new ChatAnalystPanel();
+    const root = panel.getElement();
+    document.body.append(root);
+
+    for (const reason of [
+      PanelGateReason.PAYMENT_ON_HOLD,
+      PanelGateReason.RENEWAL_PENDING,
+      PanelGateReason.RENEWAL_FAILED,
+      PanelGateReason.LAPSED,
+    ]) {
+      panel.showGatedCta(reason, () => {});
+      expect(root.querySelector('.panel-locked-state')).not.toBeNull();
+      expect(root.querySelector('.chat-analyst-locked')).toBeNull();
+      expect(root.querySelector('.chat-locked-card')).toBeNull();
+    }
+
+    panel.destroy();
+  });
+
+  it('shows the preview for desktop showLocked() while keeping the license-key copy and CTA', () => {
+    const panel = new ChatAnalystPanel();
+    const root = panel.getElement();
+    document.body.append(root);
+
+    panel.showLocked();
+    expect(root.querySelector('.panel-locked-state.chat-analyst-locked')).not.toBeNull();
+    expect(root.querySelector('.chat-locked-card')).not.toBeNull();
+    expect(root.querySelector('.panel-locked-cta')).not.toBeNull();
 
     panel.destroy();
   });
