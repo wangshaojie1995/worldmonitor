@@ -97,10 +97,10 @@ const COMMAND_VERB_SOURCE =
 const COMMAND_START_RE = new RegExp(`^\\s*${COMMAND_LEAD_SOURCE}${COMMAND_VERB_SOURCE}\\b`, 'i');
 const MAP_MOVE_START_RE = new RegExp(`^\\s*${COMMAND_LEAD_SOURCE}${MAP_MOVE_VERB_SOURCE}\\b`, 'i');
 
-// Where a second command may begin: "…, then zoom", "… and open", "…; hide".
-// A bare comma is not one, so "Open markets, open borders" stays one clause.
+// Where a second command may begin: "…, then zoom", "… and open", "…; hide",
+// "… — pan", "…, turn on".
 const CHAIN_POINT_RE = new RegExp(
-  `(?:\\s*[;—–]\\s*|\\s+-\\s+|\\s*,\\s*(?:and\\s+)?then\\s+|,?\\s+and(?:\\s+then)?\\s+|\\s+then\\s+)(?=${COMMAND_LEAD_SOURCE}${COMMAND_VERB_SOURCE}\\b)`,
+  `(?:\\s*[;—–]\\s*|\\s+-\\s+|\\s*,\\s*(?:and\\s+)?then\\s+|,?\\s+and(?:\\s+then)?\\s+|\\s+then\\s+|\\s*,\\s*)(?=${COMMAND_LEAD_SOURCE}${COMMAND_VERB_SOURCE}\\b)`,
   'gi',
 );
 
@@ -147,8 +147,9 @@ function parsePanelClause(clause: string): PanelCommand | null {
   const named = PANEL_NOUN_RE.exec(object)?.groups?.name;
   if (!named && FOCUS_PANEL_VERB_RE.test(verb)) return null;
   const bare = lookupWithDeterminer(object) ? object : REQUEST_AFTER_NAME_RE.exec(object)?.groups?.name ?? object;
-  // "Show Europe" could ask for the map or for the Europe panel, so it opens neither.
-  if (!named && SHOW_VERB_RE.test(verb) && isRegionName(bare)) return null;
+  // "Show Europe" and "Display the Middle East" could ask for the map or for
+  // the panel, so they open neither.
+  if (!named && SHOW_VERB_RE.test(verb) && isRegionName(bare.replace(LEADING_DETERMINER_RE, ''))) return null;
   const panel = named
     ? lookupWithDeterminer(`${named} panel`) ?? lookupWithDeterminer(named)
     : lookupWithDeterminer(bare);
@@ -210,28 +211,45 @@ function parseLayerClause(clause: string): LayerCommand | null {
 }
 
 // A chain point splits only when what follows is itself a command, so "Open
-// markets and open borders are under pressure" stays one clause of analysis.
+// markets, open borders" and "Open markets and open borders are under
+// pressure" each stay one clause of analysis.
 function isChainedCommand(clause: string): boolean {
   if (MAP_MOVE_START_RE.test(clause) || parsePanelClause(clause) || parseLayerClause(clause)) return true;
   return COMMAND_START_RE.test(clause)
     && (isMapCommand(clause) || OPEN_SETTINGS_COMMAND_RE.test(clause) || INVESTIGATION_ID_IN_TEXT_RE.test(clause));
 }
 
-function commandClauses(sentence: string): string[] {
-  const points = [...sentence.matchAll(CHAIN_POINT_RE)];
-  const clauses: string[] = [];
+interface ClauseSpan {
+  start: number;
+  end: number;
+}
+
+function commandClauseSpans(sentence: string): ClauseSpan[] {
+  const spans: ClauseSpan[] = [];
   let end = sentence.length;
-  for (let i = points.length - 1; i >= 0; i -= 1) {
-    const point = points[i]!;
+  for (const point of [...sentence.matchAll(CHAIN_POINT_RE)].reverse()) {
     const start = point.index + point[0].length;
-    const rest = sentence.slice(start, end);
-    if (isChainedCommand(rest)) {
-      clauses.unshift(rest);
-      end = point.index;
-    }
+    if (!isChainedCommand(sentence.slice(start, end))) continue;
+    spans.unshift({ start, end });
+    end = point.index;
   }
-  clauses.unshift(sentence.slice(0, end));
-  return clauses;
+  spans.unshift({ start: 0, end });
+  return spans;
+}
+
+function commandClauses(sentence: string): string[] {
+  return commandClauseSpans(sentence).map(({ start, end }) => sentence.slice(start, end));
+}
+
+// The panel and layer grammars already act on a message that opens this way,
+// so the map gate must not read it as analysis because it ends in a question
+// mark or a question follows: "Hide the Fires layer and zoom the map to
+// Ukraine?" asks for both changes.
+function opensWithParsedCommand(text: string): boolean {
+  const sentence = stripLeadingInterjection(splitSentences(stripLeadingInterjection(text))[0] ?? '');
+  if (!COMMAND_START_RE.test(sentence) || ANALYTICAL_SHOW_CLAUSE_RE.test(sentence)) return false;
+  const first = commandClauses(sentence)[0] ?? '';
+  return parsePanelClause(first) !== null || parseLayerClause(first) !== null;
 }
 
 // Sentences that open with a command, split into their chained commands. A
@@ -486,7 +504,10 @@ function buildPanelAction(query: string): AgentBusAction | null {
   for (const clauses of commandSentenceClauses(query)) {
     for (const clause of clauses) {
       const command = parsePanelClause(clause);
-      if (!command || (command.oneBareWord && besideQuestion)) continue;
+      if (!command) continue;
+      // "Open markets. What do they mean for trade?" may not be a command. A
+      // second command in its sentence settles that it is one.
+      if (command.oneBareWord && besideQuestion && clauses.length === 1) continue;
       const { panelId, name } = command.panel;
       return command.kind === 'enable'
         ? validatedAction({
@@ -507,36 +528,45 @@ function buildPanelAction(query: string): AgentBusAction | null {
   return null;
 }
 
-// "Show Middle East Strikes on the map" switches a layer; it does not move the
-// map to the Middle East. The rest of a layer command still counts, so "Show
-// the Fires layer on the map and zoom to Ukraine" keeps its map noun.
-function withoutLayerNames(sentence: string): string {
+function overwrite(text: string, start: number, end: number, fill: string): string {
+  return text.slice(0, start) + fill.padEnd(end - start) + text.slice(end);
+}
+
+// The sentence as the map grammar reads it, at the same length.
+// Layer names are blanked: "Show Middle East Strikes on the map" switches a
+// layer and does not move the map to the Middle East. The rest of a layer
+// command still counts, so "Show the Fires layer on the map and zoom to
+// Ukraine" keeps its map noun.
+// A chain separator the map grammar does not read becomes ";", so the
+// destination in "Zoom the map to Ukraine — turn on the Fires layer" ends at
+// Ukraine.
+function forMapGrammar(sentence: string): string {
   const command = stripLeadingInterjection(sentence);
   if (!COMMAND_START_RE.test(command)) return sentence;
-  let masked = command;
-  let from = 0;
-  for (const clause of commandClauses(command)) {
-    const start = command.indexOf(clause, from);
-    from = start + clause.length;
-    const layer = parseLayerClause(clause);
-    if (!layer) continue;
-    masked = masked.slice(0, start + layer.namesStart)
-      + ' '.repeat(layer.namesEnd - layer.namesStart)
-      + masked.slice(start + layer.namesEnd);
+  let text = command;
+  let previousEnd = 0;
+  for (const { start, end } of commandClauseSpans(command)) {
+    if (start > previousEnd && !CLAUSE_BREAK_RE.test(command.slice(previousEnd, start))) {
+      text = overwrite(text, previousEnd, start, ';');
+    }
+    previousEnd = end;
+    const layer = parseLayerClause(command.slice(start, end));
+    if (layer) text = overwrite(text, start + layer.namesStart, start + layer.namesEnd, '');
   }
-  return masked;
+  return text;
 }
 
 function buildMapMoveAction(query: string): AgentBusAction | null {
-  if (isAnalyticalQuestion(query)) return null;
+  if (isAnalyticalQuestion(query) && !opensWithParsedCommand(query)) return null;
   // The command lives in one sentence; a map verb inside a question
   // ("Does the dashboard zoom the map to Asia?") is not a command.
   // Take the first map sentence that names a destination ("Show the map. Pan
   // the map to Europe"), skipping sentences that are questions.
   let target: MapTarget | undefined;
   for (const sentence of splitSentences(stripLeadingInterjection(query))) {
-    const command = withoutLayerNames(sentence);
-    if (!isMapCommand(command) || isAnalyticalQuestion(command)) continue;
+    const command = forMapGrammar(sentence);
+    if (!isMapCommand(command)) continue;
+    if (isAnalyticalQuestion(command) && !opensWithParsedCommand(sentence)) continue;
     target = mapTarget(mapCommandClause(command));
     if (target) break;
   }

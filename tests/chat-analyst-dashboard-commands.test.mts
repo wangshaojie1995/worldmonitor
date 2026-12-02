@@ -391,6 +391,52 @@ describe('WM Analyst dashboard commands — precedence and adversarial phrasing'
     ]), []);
   });
 
+  it('runs both commands of a chain across every separator, in either order', () => {
+    const SEPARATORS = [' and ', ', and ', ', then ', ' then ', '; ', ', ', ' — ', ' – ', ' - '];
+    const PAIRS: ReadonlyArray<readonly [string, string, string[]]> = [
+      ['Zoom the map to Ukraine', 'Turn on the Fires layer', ['focus_country:UA', 'set_layers:fires=true']],
+      ['Zoom the map to Europe', 'Hide the Fires layer', ['set_view:eu', 'set_layers:fires=false']],
+      ['Open the Markets panel', 'Zoom the map to Ukraine', ['open_panel:markets', 'focus_country:UA']],
+      ['Open Markets', 'Pan the map to Saudi Arabia', ['open_panel:markets', 'focus_country:SA']],
+      ['Open Market Implications', 'Turn on the Fires layer', ['open_panel:market-implications', 'set_layers:fires=true']],
+    ];
+    const lowerFirst = (text: string): string => text[0]!.toLowerCase() + text.slice(1);
+    assert.deepEqual(mismatches(SEPARATORS.flatMap((separator) =>
+      PAIRS.flatMap(([first, second, expected]): Array<[string, string[]]> => [
+        [`${first}${separator}${lowerFirst(second)}`, expected],
+        [`${second}${separator}${lowerFirst(first)}`, expected],
+      ]))), []);
+  });
+
+  it('splits a chain only where a whole command follows the separator', () => {
+    assert.deepEqual(mismatches([
+      ['Open markets, open borders', []],
+      ['Open markets — open borders — are under pressure', []],
+      ['Zoom the map to Ukraine — Russia border', []],
+      ['Zoom the map to Guinea-Bissau', ['focus_country:GW']],
+      ['Zoom the map to Ukraine — what changed?', ['focus_country:UA']],
+      ['Open Markets, open Commodities', ['open_panel:markets']],
+    ]), []);
+  });
+
+  it('keeps the map move of a chain that opens with a panel or layer command and ends in a question mark', () => {
+    assert.deepEqual(mismatches([
+      ['Hide the Fires layer and zoom the map to Ukraine?', ['focus_country:UA', 'set_layers:fires=false']],
+      ['Show the Fires layer and zoom the map to Ukraine?', ['focus_country:UA', 'set_layers:fires=true']],
+      ['Can you hide the Fires layer and zoom the map to Ukraine?', ['focus_country:UA', 'set_layers:fires=false']],
+      ['Open Markets and zoom the map to Ukraine?', ['open_panel:markets', 'focus_country:UA']],
+      ['Hide the Fires layer and zoom the map to Ukraine. Why is it burning?', ['focus_country:UA', 'set_layers:fires=false']],
+      // A chained command settles that "Open Markets" is a command, not a noun phrase.
+      ['Open Markets and zoom the map to Ukraine. Why is it burning?', ['open_panel:markets', 'focus_country:UA']],
+      ['Open markets and open borders. What do they mean for trade?', []],
+      ['How do I hide the Fires layer and zoom the map to Ukraine?', []],
+      ['Should I hide the Fires layer and zoom the map to Ukraine?', []],
+      ['Open markets. What does the map of Europe show?', []],
+      ['Open Markets. How do I open settings?', []],
+      ['What changed in Ukraine? Zoom the map to Ukraine.', []],
+    ]), []);
+  });
+
   it('opens a bare panel name when a request for analysis follows it', () => {
     assert.deepEqual(mismatches([
       ['Open Markets, then tell me what moved', ['open_panel:markets']],
@@ -409,7 +455,11 @@ describe('WM Analyst dashboard commands — precedence and adversarial phrasing'
       ['Show Europe', []],
       ['Show me Africa', []],
       ['Show Asia-Pacific', []],
+      ['Show me the Europe', []],
+      ['Display the Middle East', []],
+      ['Show the Asia-Pacific', []],
       ['Open Europe', ['open_panel:europe']],
+      ['Open the Europe', ['open_panel:europe']],
       ['Show the Europe panel', ['open_panel:europe']],
       ['Show Europe on the map', ['set_view:eu']],
       ['Show me Markets', ['open_panel:markets']],
