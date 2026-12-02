@@ -1,5 +1,9 @@
+/** The section headers WM Analyst uses: one triad for geopolitics, one for markets. */
+export type AnalystPreviewHeading = 'SITUATION' | 'ANALYSIS' | 'WATCH' | 'SIGNAL' | 'THESIS' | 'RISK';
+
 export interface AnalystPreviewSection {
-  readonly heading: string;
+  /** Absent on a dashboard command, whose reply carries no headers. */
+  readonly heading?: AnalystPreviewHeading;
   readonly body: string;
 }
 
@@ -7,8 +11,10 @@ export interface AnalystPreviewSample {
   readonly id: string;
   readonly tabLabel: string;
   readonly question: string;
+  /** Feed labels a reply shows above its text. Empty on a dashboard command. */
   readonly sources: readonly string[];
   readonly sections: readonly AnalystPreviewSection[];
+  /** The chip labels the server emits for `question`. Empty for analysis. */
   readonly actions: readonly string[];
 }
 
@@ -19,62 +25,69 @@ export interface AnalystLockedPreviewContent {
   readonly samples: readonly AnalystPreviewSample[];
 }
 
+const MAP_THEN_LAYER = 'The map moves straight away, with Undo. The layer change waits for one click.';
+const PANEL_THEN_LAYER = 'The panel opens straight away, with Undo. The layer change waits for one click.';
+const PANEL_AND_MAP = 'The panel opens and the map moves straight away. Each change has Undo.';
+
 const FULL_PREVIEW: AnalystLockedPreviewContent = {
   headline: 'Ask live questions across World Monitor feeds',
   summary:
-    'Source-cited briefs from active conflict, market, and risk feeds — plus 1-click map and panel actions.',
+    'Structured briefs from live conflict, market and risk feeds, plus map and panel commands you can undo.',
   capabilities: [
-    'Grounded in live dashboard feeds with source citations',
-    'Structured SIGNAL / WATCH briefs & Markdown export',
-    'Focuses the map, opens panels, and toggles layers with Undo',
+    'Answers draw on live dashboard feeds and show which ones they used',
+    'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
+    'Moves the map, opens panels and switches layers on command, with Undo',
   ],
   samples: [
     {
       id: 'situation',
       tabLabel: 'Situation',
       question: 'Which chokepoints and regions show the highest escalation risk today?',
-      sources: ['CII', 'Conflicts', 'Chokepoints', 'Markets'],
+      sources: ['Brief', 'Risk', 'Forecasts', 'Live'],
       sections: [
         {
-          heading: 'SIGNAL',
-          body: 'Maritime advisories and conflict alerts cluster along key shipping corridors while crude volatility rises.',
+          heading: 'SITUATION',
+          body: 'Maritime advisories and conflict alerts are clustering along the main shipping corridors.',
+        },
+        {
+          heading: 'ANALYSIS',
+          body: 'Higher transit risk is adding a premium to crude, and insurers are repricing the affected routes.',
         },
         {
           heading: 'WATCH',
-          body: 'Track vessel transit density, airspace notices, and front-month energy spreads for spillover.',
+          body: 'Vessel transit counts, new airspace notices and front-month energy spreads.',
         },
       ],
-      actions: ['Focus Middle East', 'Open Energy Disruptions'],
+      actions: [],
     },
     {
       id: 'markets',
       tabLabel: 'Markets',
       question: 'How are geopolitical risk signals feeding into commodities and macro markets?',
-      sources: ['Markets', 'Macro', 'Commodities', 'Forecasts'],
+      sources: ['Markets', 'Macro', 'Signals', 'Forecasts'],
       sections: [
         {
           heading: 'SIGNAL',
-          body: 'Energy and safe-haven metals diverge from rate-sensitive equities as supply-route risk premiums reprice.',
+          body: 'Energy and safe-haven metals are rising while rate-sensitive equities lag.',
         },
         {
-          heading: 'WATCH',
-          body: 'Monitor sovereign spreads, shipping-exposed sectors, and prediction market odds for escalation.',
+          heading: 'THESIS',
+          body: 'Markets are pricing a supply-route risk premium, not a broad growth scare.',
+        },
+        {
+          heading: 'RISK',
+          body: 'A de-escalation headline would unwind that premium quickly.',
         },
       ],
-      actions: ['Open Markets', 'Create chart widget'],
+      actions: [],
     },
     {
       id: 'dashboard',
-      tabLabel: 'Map Action',
-      question: 'Focus the map on Eastern Europe and open Country Instability and Conflicts.',
-      sources: ['Dashboard Control', 'CII', 'Conflicts'],
-      sections: [
-        {
-          heading: 'SIGNAL',
-          body: 'Centers the live map on the requested theater and surfaces matching panels — every change includes 1-click Undo.',
-        },
-      ],
-      actions: ['Move map to Europe · Undo', 'Open CII'],
+      tabLabel: 'Map command',
+      question: 'Zoom the map to Ukraine and turn on the Conflict Zones layer.',
+      sources: [],
+      sections: [{ body: MAP_THEN_LAYER }],
+      actions: ['Focus map on Ukraine', 'Show the Conflict Zones layer'],
     },
   ],
 };
@@ -82,55 +95,62 @@ const FULL_PREVIEW: AnalystLockedPreviewContent = {
 const FINANCE_PREVIEW: AnalystLockedPreviewContent = {
   headline: 'Ask live questions across markets, macro, and risk',
   summary:
-    'Synthesize live market moves, central bank signals, commodities, and geopolitical catalysts — with citations and 1-click dashboard actions.',
+    'Structured briefs from live market, central bank, commodity and geopolitical feeds, plus map and panel commands you can undo.',
   capabilities: [
-    'Grounded in live market, macro, commodity, and geopolitical feeds',
-    'Structured SIGNAL / WATCH briefs with Markdown export',
-    'Opens panels and shifts map focus with Undo; also drafts chart widgets',
+    'Answers draw on live market, macro and commodity feeds and show which ones they used',
+    'Structured SIGNAL / THESIS / RISK briefs with Markdown export',
+    'Opens panels, moves the map and switches layers on command, with Undo',
   ],
   samples: [
     {
       id: 'markets',
       tabLabel: 'Markets',
       question: 'What macro signals and geopolitical risks are driving commodities today?',
-      sources: ['Markets', 'Macro', 'Commodities', 'Forecasts'],
+      sources: ['Markets', 'Macro', 'Signals', 'Forecasts'],
       sections: [
         {
           heading: 'SIGNAL',
-          body: 'Cross-asset pricing connects yield-curve shifts, FX pressure, and chokepoint alerts into one cited market brief.',
+          body: 'Crude and gold are bid while the yield curve flattens and the dollar firms.',
         },
         {
-          heading: 'WATCH',
-          body: 'Track front-month energy spreads, safe-haven flows, and upcoming policy catalysts.',
+          heading: 'THESIS',
+          body: 'Chokepoint alerts are adding a supply premium on top of a cautious rates backdrop.',
+        },
+        {
+          heading: 'RISK',
+          body: 'A softer inflation print would move the driver from supply back to demand.',
         },
       ],
-      actions: ['Open Markets', 'Create chart widget'],
+      actions: [],
     },
     {
       id: 'macro',
       tabLabel: 'Macro',
-      question: 'Summarize central bank divergence, yields, and systemic stress indicators.',
-      sources: ['Macro', 'Yields', 'FX', 'Risk'],
+      question: 'Where do central bank divergence, yields and stress indicators point this week?',
+      sources: ['Macro', 'Markets', 'Risk'],
       sections: [
         {
           heading: 'SIGNAL',
-          body: 'Highlights rate-expectation shifts, liquidity stress, and sovereign debt pressure across tracked economies.',
+          body: 'Rate expectations are diverging across the major central banks, and front-end yields show it.',
+        },
+        {
+          heading: 'THESIS',
+          body: 'Liquidity stress is contained, with pressure concentrated in a few sovereign curves.',
+        },
+        {
+          heading: 'RISK',
+          body: 'A disorderly move in one of those curves would spread through funding markets.',
         },
       ],
-      actions: ['Open Macro Signals', 'Open Yield Curve'],
+      actions: [],
     },
     {
       id: 'dashboard',
-      tabLabel: 'Map Action',
-      question: 'Show key financial hubs and open Market Implications.',
-      sources: ['Dashboard Control', 'Markets'],
-      sections: [
-        {
-          heading: 'SIGNAL',
-          body: 'Pans the map and opens the relevant market panels in place with 1-click Undo.',
-        },
-      ],
-      actions: ['Open Market Implications · Undo'],
+      tabLabel: 'Panel command',
+      question: 'Open Yield Curve and turn on the Central Banks layer.',
+      sources: [],
+      sections: [{ body: PANEL_THEN_LAYER }],
+      actions: ['Open Yield Curve', 'Show the Central Banks layer'],
     },
   ],
 };
@@ -138,55 +158,62 @@ const FINANCE_PREVIEW: AnalystLockedPreviewContent = {
 const ENERGY_PREVIEW: AnalystLockedPreviewContent = {
   headline: 'Ask live questions across energy supply and chokepoints',
   summary:
-    'Analyze live oil, gas, pipeline, storage, and maritime chokepoint feeds — with source citations and 1-click map actions.',
+    'Structured briefs from live oil, gas, pipeline, storage and chokepoint feeds, plus map commands you can undo.',
   capabilities: [
-    'Grounded in live energy disruption, chokepoint, and price feeds',
-    'Structured SIGNAL / WATCH briefs with Markdown export',
-    'Focuses chokepoints and opens energy panels with Undo',
+    'Answers draw on live energy, chokepoint and price feeds and show which ones they used',
+    'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
+    'Moves the map, opens energy panels and switches layers on command, with Undo',
   ],
   samples: [
     {
       id: 'supply',
       tabLabel: 'Supply',
       question: 'Which pipelines, refineries, or chokepoints face disruption risk today?',
-      sources: ['Energy', 'Chokepoints', 'Markets', 'Risk'],
+      sources: ['Brief', 'Risk', 'Markets', 'Live'],
       sections: [
         {
-          heading: 'SIGNAL',
-          body: 'Correlates active maritime advisories, infrastructure incidents, and regional inventory tightness across live energy feeds.',
+          heading: 'SITUATION',
+          body: 'Disruption reports are concentrated at two export chokepoints and one pipeline corridor.',
+        },
+        {
+          heading: 'ANALYSIS',
+          body: 'Storage cover softens the first weeks of an outage, so the exposure sits in longer closures.',
         },
         {
           heading: 'WATCH',
-          body: 'Track Strait of Hormuz transit flow, European gas storage draws, and refined-product spreads.',
+          body: 'Tanker transit counts, refinery outage notices and regional gas storage draws.',
         },
       ],
-      actions: ['Focus Strait of Hormuz', 'Open Energy Disruptions'],
+      actions: [],
     },
     {
       id: 'prices',
       tabLabel: 'Prices',
       question: 'What supply-demand drivers are moving crude, LNG, and diesel benchmarks?',
-      sources: ['Commodities', 'Storage', 'Macro'],
+      sources: ['Markets', 'Macro', 'Signals'],
       sections: [
         {
           heading: 'SIGNAL',
-          body: 'Connects physical supply shocks and inventory changes to wholesale benchmark moves.',
+          body: 'Diesel cracks are widening faster than crude, and LNG spreads between basins are opening.',
+        },
+        {
+          heading: 'THESIS',
+          body: 'Refining and shipping constraints are doing more of the work than crude supply.',
+        },
+        {
+          heading: 'RISK',
+          body: 'A weak demand print would close those spreads before supply changes.',
         },
       ],
-      actions: ['Open Energy Complex', 'Create chart widget'],
+      actions: [],
     },
     {
       id: 'dashboard',
-      tabLabel: 'Map Action',
-      question: 'Focus the map on the Persian Gulf and show pipeline overlays.',
-      sources: ['Dashboard Control', 'Energy'],
-      sections: [
-        {
-          heading: 'SIGNAL',
-          body: 'Moves the map directly to the chokepoint and enables matching energy layers with 1-click Undo.',
-        },
-      ],
-      actions: ['Move map to Middle East · Undo', 'Toggle Pipelines'],
+      tabLabel: 'Map command',
+      question: 'Zoom the map to Saudi Arabia and turn on the Pipelines layer.',
+      sources: [],
+      sections: [{ body: MAP_THEN_LAYER }],
+      actions: ['Focus map on Saudi Arabia', 'Show the Pipelines layer'],
     },
   ],
 };
@@ -194,55 +221,62 @@ const ENERGY_PREVIEW: AnalystLockedPreviewContent = {
 const COMMODITY_PREVIEW: AnalystLockedPreviewContent = {
   headline: 'Ask live questions across commodities and supply chains',
   summary:
-    'Trace live metals, energy, agriculture, port, and supply-chain signals — with source citations and 1-click dashboard actions.',
+    'Structured briefs from live metals, energy, port and supply-chain feeds, plus map and panel commands you can undo.',
   capabilities: [
-    'Grounded in live commodity, port, logistics, and macro feeds',
-    'Structured SIGNAL / WATCH briefs with Markdown export',
-    'Focuses producing regions and opens supply panels with Undo',
+    'Answers draw on live commodity, port and macro feeds and show which ones they used',
+    'Structured SIGNAL / THESIS / RISK briefs with Markdown export',
+    'Moves the map, opens supply panels and switches layers on command, with Undo',
   ],
   samples: [
     {
       id: 'metals',
-      tabLabel: 'Metals & Ag',
+      tabLabel: 'Metals',
       question: 'Where are physical tightness and logistics bottlenecks pushing prices today?',
-      sources: ['Commodities', 'Ports', 'Supply Chain', 'Macro'],
+      sources: ['Markets', 'Macro', 'Signals', 'Live'],
       sections: [
         {
           heading: 'SIGNAL',
-          body: 'Links port congestion, export restrictions, and physical-futures divergence into a single cited brief.',
+          body: 'Copper and aluminium premiums are rising at ports where queues have lengthened.',
         },
         {
-          heading: 'WATCH',
-          body: 'Monitor mine output disruptions, freight rates, and currency pressure in major exporters.',
+          heading: 'THESIS',
+          body: 'The move is about delivery, not ore: inventories exist but sit in the wrong place.',
+        },
+        {
+          heading: 'RISK',
+          body: 'Cleared port backlogs would release that metal and pull premiums back.',
         },
       ],
-      actions: ['Open Supply Chain', 'Create chart widget'],
+      actions: [],
     },
     {
       id: 'supply',
       tabLabel: 'Bottlenecks',
-      question: 'Summarize active chokepoint and shipping risks for bulk commodities.',
-      sources: ['Chokepoints', 'Maritime', 'Risk'],
+      question: 'Which chokepoint and shipping risks matter most for bulk commodities right now?',
+      sources: ['Brief', 'Risk', 'Live'],
       sections: [
         {
-          heading: 'SIGNAL',
-          body: 'Flags corridor delays and rerouting pressure impacting metals, grain, and energy cargos.',
+          heading: 'SITUATION',
+          body: 'Bulk carriers are rerouting around two contested straits, adding days to key routes.',
+        },
+        {
+          heading: 'ANALYSIS',
+          body: 'Longer voyages tie up tonnage, so freight rates rise even where cargo volumes are flat.',
+        },
+        {
+          heading: 'WATCH',
+          body: 'Transit counts at the straits, war-risk insurance notices and port waiting times.',
         },
       ],
-      actions: ['Focus Red Sea', 'Open Maritime'],
+      actions: [],
     },
     {
       id: 'dashboard',
-      tabLabel: 'Map Action',
-      question: 'Focus on South America mining hubs and open Commodities.',
-      sources: ['Dashboard Control', 'Commodities'],
-      sections: [
-        {
-          heading: 'SIGNAL',
-          body: 'Shifts map focus to key producing corridors and opens matching panels with 1-click Undo.',
-        },
-      ],
-      actions: ['Move map to South America · Undo'],
+      tabLabel: 'Map command',
+      question: 'Zoom the map to Chile and turn on the Mining Sites layer.',
+      sources: [],
+      sections: [{ body: MAP_THEN_LAYER }],
+      actions: ['Focus map on Chile', 'Show the Mining Sites layer'],
     },
   ],
 };
@@ -250,55 +284,62 @@ const COMMODITY_PREVIEW: AnalystLockedPreviewContent = {
 const TECH_PREVIEW: AnalystLockedPreviewContent = {
   headline: 'Ask live questions across AI, cyber, and tech signals',
   summary:
-    'Synthesize live AI, semiconductor, cloud, cyber threat, and tech market feeds — with source citations and 1-click dashboard actions.',
+    'Structured briefs from live AI, semiconductor, cloud, cyber and tech market feeds, plus map and panel commands you can undo.',
   capabilities: [
-    'Grounded in live tech, cyber, semiconductor, and market feeds',
-    'Structured SIGNAL / WATCH briefs with Markdown export',
-    'Focuses global tech hubs and opens panels with Undo',
+    'Answers draw on live tech, cyber and market feeds and show which ones they used',
+    'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
+    'Moves the map, opens panels and switches layers on command, with Undo',
   ],
   samples: [
     {
       id: 'tech',
-      tabLabel: 'Tech Signals',
+      tabLabel: 'Tech signals',
       question: 'What are the biggest AI, semiconductor, and cyber developments today?',
-      sources: ['Tech', 'Cyber', 'Markets', 'Supply Chain'],
+      sources: ['Articles', 'Brief', 'Live'],
       sections: [
         {
-          heading: 'SIGNAL',
-          body: 'Combines live chip-supply news, cloud outage alerts, and cyber incident telemetry into a concise brief.',
+          heading: 'SITUATION',
+          body: 'Export-control updates and a large cloud outage lead today’s tech coverage.',
+        },
+        {
+          heading: 'ANALYSIS',
+          body: 'Both raise the same question for buyers: how concentrated their chip and compute supply is.',
         },
         {
           heading: 'WATCH',
-          body: 'Track export-control updates, hyperscaler capex signals, and active vulnerability advisories.',
+          body: 'Licensing guidance, outage post-mortems and any new advisory on actively exploited flaws.',
         },
       ],
-      actions: ['Open Cyber Threats', 'Focus East Asia'],
+      actions: [],
     },
     {
       id: 'markets',
       tabLabel: 'Markets',
       question: 'Which macro catalysts are moving semiconductor and cloud equities?',
-      sources: ['Markets', 'Tech', 'Macro'],
+      sources: ['Markets', 'Macro', 'Signals'],
       sections: [
         {
           heading: 'SIGNAL',
-          body: 'Connects live sector moves with supply-chain alerts and policy announcements.',
+          body: 'Chip equities are tracking rate expectations more closely than earnings revisions.',
+        },
+        {
+          heading: 'THESIS',
+          body: 'Long-duration growth names are trading as a rates position until guidance resets.',
+        },
+        {
+          heading: 'RISK',
+          body: 'A capex cut from one large cloud buyer would break that link.',
         },
       ],
-      actions: ['Open Markets', 'Create chart widget'],
+      actions: [],
     },
     {
       id: 'dashboard',
-      tabLabel: 'Map Action',
-      question: 'Focus on East Asia tech hubs and open Cyber Threats.',
-      sources: ['Dashboard Control', 'Cyber'],
-      sections: [
-        {
-          heading: 'SIGNAL',
-          body: 'Pans the map to semiconductor hubs and brings cyber telemetry into focus with 1-click Undo.',
-        },
-      ],
-      actions: ['Move map to Asia · Undo', 'Open Cyber Threats'],
+      tabLabel: 'Map command',
+      question: 'Zoom the map to Taiwan and open Semiconductors & Hardware.',
+      sources: [],
+      sections: [{ body: PANEL_AND_MAP }],
+      actions: ['Open Semiconductors & Hardware', 'Focus map on Taiwan'],
     },
   ],
 };
@@ -306,55 +347,62 @@ const TECH_PREVIEW: AnalystLockedPreviewContent = {
 const HAPPY_PREVIEW: AnalystLockedPreviewContent = {
   headline: 'Ask live questions across global progress and breakthroughs',
   summary:
-    'Synthesize live science, clean energy, conservation, and global progress feeds — with source citations and 1-click map actions.',
+    'Structured briefs from live science, clean energy and conservation feeds, plus map and panel commands you can undo.',
   capabilities: [
-    'Grounded in live science, climate progress, and global feeds',
-    'Structured SIGNAL / WATCH briefs with Markdown export',
-    'Focuses the map and opens matching panels with Undo',
+    'Answers draw on live science and progress feeds and show which ones they used',
+    'Structured SITUATION / ANALYSIS / WATCH briefs with Markdown export',
+    'Moves the map, opens panels and switches layers on command, with Undo',
   ],
   samples: [
     {
       id: 'breakthroughs',
       tabLabel: 'Breakthroughs',
-      question: 'Summarize today’s biggest scientific and clean-energy breakthroughs.',
-      sources: ['Science', 'Renewables', 'Progress'],
+      question: 'What are today’s biggest scientific and clean-energy breakthroughs?',
+      sources: ['Articles', 'Brief', 'Live'],
       sections: [
         {
-          heading: 'SIGNAL',
-          body: 'Synthesizes peer-reviewed milestones, clean-grid deployments, and conservation wins from active dashboard feeds.',
+          heading: 'SITUATION',
+          body: 'A battery chemistry result and a malaria vaccine rollout lead today’s good news.',
+        },
+        {
+          heading: 'ANALYSIS',
+          body: 'Both moved from trial to deployment, which is where most promising results stall.',
         },
         {
           heading: 'WATCH',
-          body: 'Track upcoming deployment milestones and regional adoption trends.',
+          body: 'Manufacturing scale-up dates and the first country-level uptake figures.',
         },
       ],
-      actions: ['Open Science', 'Open Renewable Energy'],
+      actions: [],
     },
     {
       id: 'progress',
       tabLabel: 'Progress',
       question: 'Where are renewable capacity and conservation metrics improving fastest?',
-      sources: ['Renewables', 'Conservation', 'Global'],
+      sources: ['Articles', 'Brief'],
       sections: [
         {
-          heading: 'SIGNAL',
-          body: 'Highlights regions accelerating grid decarbonization and habitat recovery across tracked indicators.',
+          heading: 'SITUATION',
+          body: 'Solar additions are outpacing forecasts in several emerging markets this year.',
+        },
+        {
+          heading: 'ANALYSIS',
+          body: 'Cheaper panels and faster permitting explain more of the gain than new subsidies.',
+        },
+        {
+          heading: 'WATCH',
+          body: 'Grid connection queues, which now limit growth more than panel supply.',
         },
       ],
-      actions: ['Open Progress', 'Create chart widget'],
+      actions: [],
     },
     {
       id: 'dashboard',
-      tabLabel: 'Map Action',
-      question: 'Focus the map on Europe and open Renewable Energy.',
-      sources: ['Dashboard Control', 'Renewables'],
-      sections: [
-        {
-          heading: 'SIGNAL',
-          body: 'Centers the map and opens the matching panel directly with 1-click Undo.',
-        },
-      ],
-      actions: ['Move map to Europe · Undo'],
+      tabLabel: 'Map command',
+      question: 'Zoom the map to Europe and open Renewable Energy.',
+      sources: [],
+      sections: [{ body: PANEL_AND_MAP }],
+      actions: ['Open Renewable Energy', 'Show Europe'],
     },
   ],
 };
