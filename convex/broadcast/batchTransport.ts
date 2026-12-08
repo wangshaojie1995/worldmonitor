@@ -40,6 +40,7 @@ export type BroadcastBatchSendOptions = {
   idempotencyKey: string;
   stillWanted?: () => Promise<boolean>;
   onHttpAttempt?: () => Promise<boolean | void>;
+  onFetchStart?: () => void;
 };
 
 export type BroadcastBatchSendOutcome =
@@ -67,6 +68,16 @@ export function resolveBroadcastFrom(override?: string): string {
 export function sanitizeResendTagValue(raw: string): string {
   const cleaned = raw.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 256);
   return cleaned.length > 0 ? cleaned : "unknown";
+}
+
+export const BATCH_WAVE_METRIC_PREFIX = "batch_wave:";
+
+/** Namespace self-managed `/emails/batch` wave metrics separately from legacy Resend `broadcast_id`s. */
+export function batchWaveMetricId(waveId: string): string {
+  const raw = waveId.startsWith(BATCH_WAVE_METRIC_PREFIX)
+    ? waveId.slice(BATCH_WAVE_METRIC_PREFIX.length)
+    : waveId;
+  return `${BATCH_WAVE_METRIC_PREFIX}${sanitizeResendTagValue(raw)}`;
 }
 
 export function buildChunkIdempotencyKey(runId: string, chunkIndex: number): string {
@@ -217,6 +228,7 @@ export class ResendBatchTransport implements BroadcastBatchTransport {
         }
       }
       attempt++;
+      options.onFetchStart?.();
       return await this.fetchImpl(RESEND_EMAILS_BATCH_URL, {
         method: "POST",
         headers,
@@ -302,6 +314,11 @@ export class BatchPacer {
     }
     this.lastCallAt = this.now();
     return waited;
+  }
+
+  /** Record the actual moment an HTTP send begins (e.g. after a slow dispatch claim). */
+  recordSendStart(): void {
+    this.lastCallAt = this.now();
   }
 }
 
@@ -429,6 +446,9 @@ export async function sendChunkWithBisect(args: {
       }
     }
 
+    // Anchor the spacing window to the actual POST start (after any slow dispatch
+    // claim mutation) so consecutive POST starts always stay >= intervalMs apart.
+    pacer?.recordSendStart();
     attempts++;
 
     try {
@@ -438,6 +458,7 @@ export async function sendChunkWithBisect(args: {
           ? async () => (await checkStillWanted(slice)) === "active"
           : undefined,
         onHttpAttempt: pacer ? () => pacer.waitTurn() : undefined,
+        onFetchStart: pacer ? () => pacer.recordSendStart() : undefined,
       });
       if (outcome.status === "withdrawn") {
         withdrawn = true;
