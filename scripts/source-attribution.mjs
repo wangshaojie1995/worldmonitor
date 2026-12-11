@@ -1043,6 +1043,24 @@ const PROVIDER_OVERRIDES = {
     attribution: 'Global Affairs Canada, Consolidated Canadian Autonomous Sanctions List; link to https://www.international.gc.ca/world-monde/international_relations-relations_internationales/sanctions/consolidated-consolide.aspx?lang=eng',
     status: 'terms-review',
   },
+  'webgate.ec.europa.eu': {
+    provider: 'European Commission (EU FSF sanctions)',
+    license: 'EU reuse notice (2011/833/EU); public EU FSF XML.',
+    attribution: 'European Commission EU FSF; https://webgate.ec.europa.eu/fsd/fsf',
+    status: 'terms-review',
+  },
+  'sanctionslist.fcdo.gov.uk': {
+    provider: 'UK FCDO (UK Sanctions List)',
+    license: 'UK Crown copyright / OGL v3.0; verify before redistribution.',
+    attribution: 'UK FCDO Sanctions List; https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml',
+    status: 'terms-review',
+  },
+  'scsanctions.un.org': {
+    provider: 'UN Security Council (Consolidated Sanctions)',
+    license: 'UN website terms of use; public SC consolidated XML.',
+    attribution: 'UN Security Council Consolidated List; https://scsanctions.un.org/resources/xml/en/consolidated.xml',
+    status: 'terms-review',
+  },
   'data.trade.gov': {
     provider: 'International Trade Administration (US Consolidated Screening List)',
     license: 'US government work. The ITA Data API terms of service (developer.trade.gov/terms-of-service) require the notice: This product uses the International Trade Administration\'s Data API but is not endorsed or certified by the International Trade Administration.',
@@ -1412,8 +1430,10 @@ export const PROVIDER_IDENTITY_REVIEW = Object.freeze({
   // Data Centers layer: identify QLever (OpenStreetMap, ODbL) and the PNNL data-center dataset on Zenodo (451 Research by S&P Global, CC BY 4.0, free tier only).
   // PR #12165: add NOAA Space Weather Prediction Center (SWPC) for curated planetary K-index investigation discovery sensor.
   // PR #10998: identify the restricted-party feed on its release asset host.
-  sha256: 'fd81f8e1534d09ba188332c8ce174aeb47a580941379bd3a6aeece6b159d6339',
+  // 2026-12-11 (#12352): add EU FSF (webgate.ec.europa.eu), UK FCDO (sanctionslist.fcdo.gov.uk),
+  // and UN Security Council (scsanctions.un.org) consolidated sanctions list hosts under terms-review.
   // #12060: identify Insee as the publisher of the French monthly retail food prices.
+  sha256: '05311dc4f29f25d6e73c76ecc9a36fba0fca3f9c2ba5780537f364b3e0f8d65f',
   // 2026-11-30 (#11558): add GASTAT (www.stats.gov.sa) as the Saudi food-price
   // publisher; its Use Policy allows reuse with attribution.
   // 2026-11-26 (#10837): group the IBGE SIDRA table page and its API host as
