@@ -1412,7 +1412,7 @@ export const PROVIDER_IDENTITY_REVIEW = Object.freeze({
   // Data Centers layer: identify QLever (OpenStreetMap, ODbL) and the PNNL data-center dataset on Zenodo (451 Research by S&P Global, CC BY 4.0, free tier only).
   // PR #12165: add NOAA Space Weather Prediction Center (SWPC) for curated planetary K-index investigation discovery sensor.
   // PR #10998: identify the restricted-party feed on its release asset host.
-  sha256: 'fea1e553ebd1208d004c3009380cfee07f28c4a8489aefcd04adba5c20e4c070',
+  sha256: 'fd81f8e1534d09ba188332c8ce174aeb47a580941379bd3a6aeece6b159d6339',
   // #12060: identify Insee as the publisher of the French monthly retail food prices.
   // 2026-11-30 (#11558): add GASTAT (www.stats.gov.sa) as the Saudi food-price
   // publisher; its Use Policy allows reuse with attribution.

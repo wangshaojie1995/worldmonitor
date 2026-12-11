@@ -1268,7 +1268,7 @@
         "techHQs": "Технологични централи",
         "accelerators": "Ускорители",
         "cloudRegions": "Облачни региони",
-        "aiDataCenters": "AI центрове за данни",
+        "aiDataCenters": "Центрове за данни",
         "underseaCables": "Подводни кабели",
         "internetOutages": "Прекъсвания в интернета",
         "cyberThreats": "Киберугрози",
@@ -1329,8 +1329,7 @@
         "fuelShortages": "Липса на гориво",
         "liveTankers": "Позиции на танкери на живо",
         "hormuzBypass": "Обход на Ормуз (STS)",
-        "aiLabs": "AI изследователски лаборатории",
-        "allDataCenters": "Центрове за данни"
+        "aiLabs": "AI изследователски лаборатории"
       },
       "tooltip": {
         "earthquake": "Земетресение",
@@ -1343,7 +1342,6 @@
         "protestsCount": "{{count}} протеста",
         "techHQsCount": "{{count}} технологични централи",
         "techEventsCount": "{{count}} технологични събития",
-        "dataCentersCount": "{{count}} центъра за данни",
         "underseaCable": "Подводен кабел",
         "pipeline": "Тръбопровод",
         "conflictZone": "Конфликтна зона",
@@ -1474,7 +1472,7 @@
           "techHQs": "Централи на водещи технологични компании",
           "techAccelerators": "Локации на Y Combinator, Techstars, 500 Startups",
           "infraCables": "Основни подводни оптични кабели (гръбнак на интернет)",
-          "infraDatacenters": "Клъстери за AI изчисления >=10 000 GPU",
+          "infraDatacenters": "AI кампуси с поне 10 000 GPU, показани като лилави кръгове, мащабирани по мощност. WebGL картата показва и всеки друг дата център, за който имаме информация за местоположението",
           "infraOutages": "Прекъсвания на интернет и сривове на услуги",
           "naturalEventsTech": "Земетресения, бури, пожари (могат да засегнат центрове за данни)",
           "weatherAlerts": "Официални предупреждения за опасно време от националните метеорологични служби (NWS, ECCC, WMO SWIC)",
@@ -1503,7 +1501,6 @@
           "militaryActivity": "Проследяване на военни самолети и кораби в реално време",
           "infraCablesFull": "Основни подводни оптични кабели (20 магистрални маршрута)",
           "infraPipelinesFull": "Нефто/газопроводи (Северен поток, TAPI и др.)",
-          "infraDatacentersFull": "Клъстери за AI изчисления само >=10 000 GPU",
           "transportShipping": "Живи позиции на кораби от морски трансподери",
           "transportDelays": "Забавяния и спирания на полети (FAA)",
           "naturalEventsFull": "Земетресения (USGS) + бури, пожари, вулкани, наводнения (NASA EONET)",
@@ -1529,7 +1526,7 @@
           "no2Activity": "Посока на NO2 активността от Sentinel-5P за 167 държави и 32 промишлени клъстера: последният 56-дневен прозорец спрямо същите дати в предходни години, след мъртва зона от 10%. Съдържа модифицирани данни на Copernicus Sentinel.",
           "reservoirLevels": "Ниво на водната повърхност в стратегически язовири и езера по данни от сателитния лидар NASA ICESat-2 спрямо обичайното ниво за месеца. NASA публикува всяко преминаване около два месеца след измерването.",
           "techAILabs": "Корпоративни, университетски, държавни и непрофитни AI изследователски лаборатории",
-          "allDataCenters": "Всеки дата център, за който имаме местоположение, не само AI сайтове: карта на доброволците на OpenStreetMap плюс PNNL 2026 датасет (местоположения и IT мощност от 451 Research на S&P Global). По-големи точки означават повече IT мощност, където 451 Research го докладва. Покритието е неравномерно по страни"
+          "dataCenters": "Всеки дата център, за който имаме информация за местоположението. Лилавите кръгове са AI кампуси от Epoch AI и CNAS; сините точки идват от картата на доброволците на OpenStreetMap и набора данни PNNL 2026 (местоположения и IT мощност от 451 Research от S&P Global). По-големите кръгове показват повече IT мощност; AI кампус без докладвана мощност е мащабиран от броя му GPU. Информацията варира по държави"
         },
         "notes": {
           "timeAffects": "Засяга: Земетресения, Метеорология, Протести, Прекъсвания"
@@ -3825,15 +3822,6 @@
       "sector": "СЕКТОР",
       "attribution": "Данни: Epoch AI GPU клъстери",
       "chips": "чипове",
-      "cluster": {
-        "title": "{{count}} центрове за данни",
-        "totalChips": "ОБЩО ЧИПОВЕ",
-        "totalPower": "ОБЩА МОЩНОСТ",
-        "operational": "ОПЕРАТИВЕН",
-        "planned": "ПЛАНИРАНО",
-        "moreDataCenters": "+ {{count}} повече центрове за данни",
-        "sampledSites": "Показване на вземана проба списък на {{count}} сайтове."
-      },
       "sectors": {
         "private": "Частен",
         "public": "Публичен",
@@ -3842,11 +3830,8 @@
       "attributionSovereign": "Данни: CNAS Sovereign AI Index",
       "attributionBoth": "Данни: Epoch AI GPU клъстери, CNAS Sovereign AI Index",
       "attributionFrontier": "Данни: Epoch AI Frontier Data Centers",
-      "attributionFrontierClusters": "Данни: Epoch AI Frontier Data Centers, Epoch AI GPU клъстери",
       "attributionFrontierSovereign": "Данни: Epoch AI Frontier Data Centers, CNAS Sovereign AI Index",
-      "attributionAll": "Данни: Epoch AI Frontier Data Centers, Epoch AI GPU клъстери, CNAS Sovereign AI Index",
-      "h100Equivalent": "H100 ЕКВИВАЛЕНТИ (ОСТ.)",
-      "h100EquivalentShort": "H100e"
+      "h100Equivalent": "H100 ЕКВИВАЛЕНТИ (ОСТ.)"
     },
     "startupHub": {
       "tiers": {

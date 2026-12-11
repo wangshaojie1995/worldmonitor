@@ -504,7 +504,7 @@
         "techHQs": "Sedes tecnológicas",
         "accelerators": "Aceleradores",
         "cloudRegions": "Regiões de nuvem",
-        "aiDataCenters": "Centros de dados de IA",
+        "aiDataCenters": "Centros de Dados",
         "underseaCables": "Cabos Submarinos",
         "internetOutages": "Interrupções na Internet",
         "cyberThreats": "Ameaças cibernéticas",
@@ -565,8 +565,7 @@
         "fuelShortages": "Escassez de combustível",
         "liveTankers": "Posições de navios-tanque em tempo real",
         "hormuzBypass": "Desvio de Ormuz STS",
-        "aiLabs": "Laboratórios de Pesquisa em IA",
-        "allDataCenters": "Centros de Dados"
+        "aiLabs": "Laboratórios de Pesquisa em IA"
       },
       "layersTitle": "Camadas",
       "layerSearch": "Pesquisar camadas...",
@@ -586,7 +585,6 @@
         "protestsCount": "{{count}} protestos",
         "techHQsCount": "{{count}} sedes técnicas",
         "techEventsCount": "{{count}} eventos de tecnologia",
-        "dataCentersCount": "Centros de dados {{count}}",
         "underseaCable": "Cabo Submarino",
         "pipeline": "Gasoduto",
         "conflictZone": "Zona de Conflito",
@@ -723,7 +721,7 @@
           "techHQs": "Sedes de grandes empresas de tecnologia",
           "techAccelerators": "Y Combinator, Techstars, 500 locais de startups",
           "infraCables": "Principais cabos submarinos de fibra óptica (backbone de internet)",
-          "infraDatacenters": "Clusters de computação de IA >=10.000 GPUs",
+          "infraDatacenters": "Campuses de IA com pelo menos 10.000 GPUs, mostrados como círculos roxos dimensionados pela potência. O mapa WebGL também mostra todos os outros data centers para os quais temos localização",
           "infraOutages": "Apagões de Internet e interrupções de serviço",
           "naturalEventsTech": "Terremotos, tempestades, incêndios (podem afetar data centers)",
           "weatherAlerts": "Alertas oficiais de tempo severo dos serviços meteorológicos nacionais (NWS, ECCC, WMO SWIC)",
@@ -752,7 +750,6 @@
           "militaryActivity": "Rastreamento de aeronaves militares e embarcações ao vivo",
           "infraCablesFull": "Principais cabos submarinos de fibra óptica (20 rotas de backbone)",
           "infraPipelinesFull": "Oleodutos/gasodutos (Nord Stream, TAPI, etc.)",
-          "infraDatacentersFull": "Clusters de computação de IA >=10.000 GPUs apenas",
           "transportShipping": "Posições de navio ao vivo de transpondedores de navio",
           "transportDelays": "Atrasos em aeroportos e paradas em terra (FAA)",
           "naturalEventsFull": "Terremotos (USGS) + tempestades, incêndios, vulcões, inundações (NASA EONET)",
@@ -778,7 +775,7 @@
           "no2Activity": "Direção da atividade de NO2 do Sentinel-5P para 167 países e 32 polos industriais: a janela mais recente de 56 dias comparada com as mesmas datas de anos anteriores, após uma banda morta de 10%. Contém dados Copernicus Sentinel modificados.",
           "reservoirLevels": "Nível da superfície da água de reservatórios e lagos estratégicos pelo lidar de satélite ICESat-2 da NASA, comparado com o nível habitual do mês. A NASA publica cada passagem cerca de dois meses após a medição.",
           "techAILabs": "Laboratórios de pesquisa em IA corporativos, universitários, governamentais e sem fins lucrativos",
-          "allDataCenters": "Todos os data centers para os quais temos localização, não apenas sites de IA: mapa dos voluntários do OpenStreetMap mais o dataset PNNL 2026 (localizações e potência de TI de 451 Research pela S&P Global). Pontos maiores indicam maior potência de TI, quando reportado pela 451 Research. A cobertura varia por país"
+          "dataCenters": "Todos os data centers para os quais temos localização. Círculos roxos são campuses de IA do Epoch AI e CNAS; pontos azuis vêm do mapa de voluntários do OpenStreetMap e do dataset PNNL 2026 (localizações e potência de TI da 451 Research by S&P Global). Círculos maiores indicam mais potência de TI; um campus de IA sem potência reportada é dimensionado pela contagem de GPUs. A cobertura é desigual por país"
         },
         "notes": {
           "timeAffects": "Afeta: terremotos, clima, protestos, interrupções"
@@ -3425,15 +3422,6 @@
       "sector": "SETOR",
       "attribution": "Dados: clusters de GPU Epoch AI",
       "chips": "fichas",
-      "cluster": {
-        "title": "{{count}} Centros de dados",
-        "totalChips": "TOTAL DE FICHAS",
-        "totalPower": "POTÊNCIA TOTAL",
-        "operational": "OPERACIONAL",
-        "planned": "PLANEJADO",
-        "moreDataCenters": "+ {{count}} mais data centers",
-        "sampledSites": "Mostrando uma lista de amostra de sites {{count}}."
-      },
       "sectors": {
         "private": "Privado",
         "public": "Público",
@@ -3442,11 +3430,8 @@
       "attributionSovereign": "Dados: Índice de IA Soberana CNAS",
       "attributionBoth": "Dados: clusters de GPU Epoch AI, Índice de IA Soberana CNAS",
       "attributionFrontier": "Dados: Epoch AI Frontier Data Centers",
-      "attributionFrontierClusters": "Dados: Epoch AI Frontier Data Centers, clusters de GPU Epoch AI",
       "attributionFrontierSovereign": "Dados: Epoch AI Frontier Data Centers, Índice de IA Soberana CNAS",
-      "attributionAll": "Dados: Epoch AI Frontier Data Centers, clusters de GPU Epoch AI, Índice de IA Soberana CNAS",
-      "h100Equivalent": "EQUIVALENTES H100 (EST.)",
-      "h100EquivalentShort": "H100e"
+      "h100Equivalent": "EQUIVALENTES H100 (EST.)"
     },
     "startupHub": {
       "tiers": {

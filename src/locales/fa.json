@@ -1416,7 +1416,7 @@
         "techHQs": "دفاتر مرکزی فناوری",
         "accelerators": "شتاب‌دهنده‌ها",
         "cloudRegions": "مناطق ابری",
-        "aiDataCenters": "مراکز داده AI",
+        "aiDataCenters": "مراکز داده",
         "underseaCables": "کابل‌های زیردریایی",
         "internetOutages": "اختلالات اینترنت",
         "cyberThreats": "تهدیدهای سایبری",
@@ -1477,8 +1477,7 @@
         "fuelShortages": "کمبود سوخت",
         "liveTankers": "موقعیت‌های زنده کشتی‌های نفتکش",
         "hormuzBypass": "مسیر جایگزین هرمز STS",
-        "aiLabs": "آزمایشگاه‌های تحقیقاتی هوش مصنوعی",
-        "allDataCenters": "مراکز داده"
+        "aiLabs": "آزمایشگاه‌های تحقیقاتی هوش مصنوعی"
       },
       "tooltip": {
         "earthquake": "زمین‌لرزه",
@@ -1491,7 +1490,6 @@
         "protestsCount": "{{count}} اعتراض",
         "techHQsCount": "{{count}} دفتر مرکزی فناوری",
         "techEventsCount": "{{count}} رویداد فناوری",
-        "dataCentersCount": "{{count}} مرکز داده",
         "underseaCable": "کابل زیردریایی",
         "pipeline": "خط لوله",
         "conflictZone": "منطقه درگیری",
@@ -1622,7 +1620,7 @@
           "techHQs": "دفاتر مرکزی شرکت‌های بزرگ فناوری",
           "techAccelerators": "مکان‌های Y Combinator، Techstars و 500 Startups",
           "infraCables": "کابل‌های اصلی فیبر نوری زیردریایی (ستون فقرات اینترنت)",
-          "infraDatacenters": "خوشه‌های محاسباتی AI با 10,000 GPU یا بیشتر",
+          "infraDatacenters": "مراکز هوش مصنوعی با حداقل ۱۰,۰۰۰ GPU، نمایش‌داده‌شده به‌صورت دایره‌های بنفش با اندازه متناسب با توان مصرفی. نقشه WebGL همچنین تمام مراکز داده دیگری را نشان می‌دهد که موقعیت‌شان را داریم",
           "infraOutages": "خاموشی‌های اینترنت و اختلال خدمات",
           "naturalEventsTech": "زمین‌لرزه‌ها، طوفان‌ها، آتش‌سوزی‌ها (ممکن است بر مراکز داده اثر بگذارند)",
           "weatherAlerts": "هشدارهای رسمی آب‌وهوای شدید از خدمات هواشناسی ملی (NWS, ECCC, WMO SWIC)",
@@ -1651,7 +1649,6 @@
           "militaryActivity": "ردیابی زنده هواپیماها و شناورهای نظامی",
           "infraCablesFull": "کابل‌های اصلی فیبر نوری زیردریایی (۲۰ مسیر اصلی)",
           "infraPipelinesFull": "خطوط لوله نفت/گاز (Nord Stream، TAPI و غیره)",
-          "infraDatacentersFull": "فقط خوشه‌های محاسباتی AI با 10,000 GPU یا بیشتر",
           "transportShipping": "موقعیت‌های زنده کشتی‌ها از ترانسپاندرهای کشتی",
           "transportDelays": "تأخیرهای فرودگاهی، توقف‌های زمینی و بسته شدن‌های NOTAM",
           "naturalEventsFull": "زمین‌لرزه‌ها (USGS) + طوفان‌ها، آتش‌سوزی‌ها، آتشفشان‌ها، سیل‌ها (NASA EONET)",
@@ -1677,7 +1674,7 @@
           "no2Activity": "جهت فعالیت NO2 از Sentinel-5P برای ۱۶۷ کشور و ۳۲ خوشه صنعتی: آخرین پنجره ۵۶ روزه در برابر همان تاریخ‌ها در سال‌های گذشته، پس از باند مرده ۱۰٪. شامل داده‌های اصلاح‌شده Copernicus Sentinel است.",
           "reservoirLevels": "تراز سطح آب مخازن و دریاچه‌های راهبردی از لیدار ماهواره‌ای ICESat-2 ناسا، در مقایسه با تراز معمول همان ماه. ناسا هر گذر را حدود دو ماه پس از اندازه‌گیری منتشر می‌کند.",
           "techAILabs": "آزمایشگاه‌های تحقیقاتی هوش مصنوعی شرکتی، دانشگاهی، دولتی و غیرانتفاعی",
-          "allDataCenters": "تمام مراکز داده‌ای که موقعیت آن‌ها را داریم، نه فقط سایت‌های هوش مصنوعی: نقشه داوطلبان OpenStreetMap به‌علاوه مجموعه‌داده PNNL 2026 (موقعیت‌ها و توان IT از 451 Research توسط S&P Global). نقاط بزرگ‌تر نشان‌دهنده توان IT بیشتر است، جایی که 451 Research آن را گزارش کرده است. پوشش‌دهی در سراسر کشورها نامتساوی است"
+          "dataCenters": "تمام مراکز داده‌ای که موقعیت‌شان را داریم. دایره‌های بنفش مربوط به مراکز هوش مصنوعی از Epoch AI و CNAS هستند؛ نقاط آبی از نقشه داوطلبان OpenStreetMap و مجموعه‌داده PNNL 2026 می‌آیند (موقعیت‌ها و توان IT از 451 Research توسط S&P Global). دایره‌های بزرگ‌تر نشان‌دهنده توان IT بیشتر هستند؛ مرکز هوش مصنوعی بدون گزارش توان از تعداد GPU تعیین اندازه می‌شود. پوشش‌دهی براساس کشور نامتوازن است"
         },
         "notes": {
           "timeAffects": "اثر بر: زمین‌لرزه‌ها، آب‌وهوا، اعتراضات، قطعی‌ها"
@@ -3894,15 +3891,6 @@
       "sector": "بخش",
       "attribution": "داده: Epoch AI GPU Clusters",
       "chips": "تراشه",
-      "cluster": {
-        "title": "{{count}} مرکز داده",
-        "totalChips": "کل تراشه‌ها",
-        "totalPower": "کل توان",
-        "operational": "عملیاتی",
-        "planned": "برنامه‌ریزی‌شده",
-        "moreDataCenters": "+ {{count}} مرکز داده دیگر",
-        "sampledSites": "نمایش فهرستی نمونه از {{count}} سایت."
-      },
       "sectors": {
         "private": "خصوصی",
         "public": "دولتی",
@@ -3911,11 +3899,8 @@
       "attributionSovereign": "داده‌ها: CNAS Sovereign AI Index",
       "attributionBoth": "داده: Epoch AI GPU Clusters، CNAS Sovereign AI Index",
       "attributionFrontier": "داده: مراکز داده Epoch AI Frontier",
-      "attributionFrontierClusters": "داده: مراکز داده Epoch AI Frontier، Epoch AI GPU Clusters",
       "attributionFrontierSovereign": "داده: مراکز داده Epoch AI Frontier، CNAS Sovereign AI Index",
-      "attributionAll": "داده: مراکز داده Epoch AI Frontier، Epoch AI GPU Clusters، CNAS Sovereign AI Index",
-      "h100Equivalent": "معادل H100 (تخمینی)",
-      "h100EquivalentShort": "H100e"
+      "h100Equivalent": "معادل H100 (تخمینی)"
     },
     "startupHub": {
       "tiers": {

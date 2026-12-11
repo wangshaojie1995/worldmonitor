@@ -40,8 +40,6 @@ export const DECK_POINT_LAYER_CATEGORY: Readonly<Record<string, keyof MapLayers>
   'storage-facilities-layer': 'storageFacilities',
   'fuel-shortages-layer': 'fuelShortages',
   'datacenters-layer': 'datacenters',
-  'datacenter-clusters-layer': 'datacenters',
-  'all-data-centers-layer': 'allDataCenters',
   'military-flights-layer': 'military',
   'military-flight-clusters-layer': 'military',
   'military-vessels-layer': 'military',
@@ -87,10 +85,10 @@ export const DECK_POINT_LAYER_CATEGORY: Readonly<Record<string, keyof MapLayers>
 
 /**
  * Layers named in hover tooltips (via DECK_POINT_LAYER_CATEGORY) that never draw a badge on
- * the map: the Data Centers dots number about 11,600, and a glyph on each would
- * bury the basemap and cost an extra 11,600 GPU instances.
+ * the map: the Data Centers circles number about 12,000 and their size already carries the
+ * meaning, so a glyph on each would bury the basemap and cost another 12,000 GPU instances.
  */
-export const CATEGORY_GLYPH_SUPPRESSED_LAYER_IDS: ReadonlySet<string> = new Set(['all-data-centers-layer']);
+export const CATEGORY_GLYPH_SUPPRESSED_LAYER_IDS: ReadonlySet<string> = new Set(['datacenters-layer']);
 
 /**
  * Point-marker layers DeckGLMap builds that deliberately get no glyph, with

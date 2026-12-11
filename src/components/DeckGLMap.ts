@@ -41,7 +41,6 @@ import type {
   MapProtestCluster,
   MapTechHQCluster,
   MapTechEventCluster,
-  MapDatacenterCluster,
   CyberThreat,
   CableHealthRecord,
   MilitaryBaseEnriched,
@@ -183,7 +182,7 @@ import {
   projectChinaCorridorOverlay,
   type ChinaCorridorOverlayProjection,
 } from './map/china-corridor-overlay';
-import { dataCenterDotRadius, orderForDrawing } from './map/data-center-dot-style';
+import { aiDataCenterDotRadius, aiDataCenterSizingMW, dataCenterDotRadius, dataCenterZoomBand, orderForDrawing } from './map/data-center-dot-style';
 import {
   updateHotspotEscalation,
   getHotspotEscalation,
@@ -392,7 +391,6 @@ const LAYER_ZOOM_THRESHOLDS: Partial<Record<keyof MapLayers, { minZoom: number; 
   conflicts: { minZoom: 1, showLabels: 3 },
   economic: { minZoom: 3 },
   natural: { minZoom: 1, showLabels: 2 },
-  datacenters: { minZoom: 5 },
   irradiators: { minZoom: 4 },
   spaceports: { minZoom: 3 },
   gulfInvestments: { minZoom: 2, showLabels: 5 },
@@ -475,7 +473,6 @@ let COLORS = getOverlayColors();
 // connect-src. MCP Apps hosts allow data: images but not data: fetches, so the
 // atlases are canvases, which deck.gl uploads without a request.
 const MARKER_SHAPES = {
-  square: 'M5 2H27A3 3 0 0 1 30 5V27A3 3 0 0 1 27 30H5A3 3 0 0 1 2 27V5A3 3 0 0 1 5 2Z',
   triangleUp: 'M16 2L30 28H2Z',
   hexagon: 'M16 2L28 9V23L16 30L4 23V9Z',
   plane: 'M16 2 L17.5 10 L17 12 L27 17 L27 19 L17 16 L17 24 L20 26.5 L20 28 L16 27 L12 28 L12 26.5 L15 24 L15 16 L5 19 L5 17 L15 12 L14.5 10 Z',
@@ -508,7 +505,47 @@ function markerIcon(shape: keyof typeof MARKER_SHAPES): IconLayerProps['iconAtla
 
 const BASES_ICON_MAPPING = { triangleUp: { x: 0, y: 0, width: 32, height: 32, mask: true } };
 const NUCLEAR_ICON_MAPPING = { hexagon: { x: 0, y: 0, width: 32, height: 32, mask: true } };
-const DATACENTER_ICON_MAPPING = { square: { x: 0, y: 0, width: 32, height: 32, mask: true } };
+/** Data Centers marks: a plain disc for mapped sites and a rimmed disc for AI campuses, both tinted per mark. */
+const DATA_CENTER_MARK_PX = 64;
+const DATA_CENTER_MARK_MAPPING = {
+  site: { x: 0, y: 0, width: DATA_CENTER_MARK_PX, height: DATA_CENTER_MARK_PX, mask: true },
+  ai: { x: DATA_CENTER_MARK_PX, y: 0, width: DATA_CENTER_MARK_PX, height: DATA_CENTER_MARK_PX, mask: true },
+};
+let dataCenterMarkCanvas: HTMLCanvasElement | null = null;
+function dataCenterMarkAtlas(): IconLayerProps['iconAtlas'] {
+  if (!dataCenterMarkCanvas) {
+    const size = DATA_CENTER_MARK_PX;
+    const r = size / 2;
+    dataCenterMarkCanvas = document.createElement('canvas');
+    dataCenterMarkCanvas.width = size * 2;
+    dataCenterMarkCanvas.height = size;
+    const ctx = dataCenterMarkCanvas.getContext('2d');
+    if (ctx) {
+      ctx.fillStyle = 'white';
+      ctx.beginPath();
+      ctx.arc(r, r, r - 1, 0, Math.PI * 2);
+      ctx.fill();
+      // AI campus: a translucent fill inside an opaque rim, so overlapping campuses stay readable.
+      ctx.globalAlpha = 0.5;
+      ctx.beginPath();
+      ctx.arc(size + r, r, r - 1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(size + r, r, r - 3.5, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+  return canvasAtlas(dataCenterMarkCanvas);
+}
+
+type DataCenterMark = AIDataCenter | DataCenterPoint;
+/** AI campus rows carry a build status; the OpenStreetMap and 451 Research rows carry a source instead. */
+function isAiDataCenterMark(d: DataCenterMark): d is AIDataCenter {
+  return 'status' in d;
+}
 const AIRCRAFT_ICON_MAPPING = { plane: { x: 0, y: 0, width: 32, height: 32, mask: true } };
 
 const CONFLICT_COUNTRY_ISO: Record<string, string[]> = {
@@ -1054,12 +1091,9 @@ export class DeckGLMap {
   private protestSC: Supercluster | null = null;
   private techHQSC: Supercluster | null = null;
   private techEventSC: Supercluster | null = null;
-  private datacenterSC: Supercluster | null = null;
-  private datacenterSCSource: AIDataCenter[] = [];
   private protestClusters: MapProtestCluster[] = [];
   private techHQClusters: MapTechHQCluster[] = [];
   private techEventClusters: MapTechEventCluster[] = [];
-  private datacenterClusters: MapDatacenterCluster[] = [];
   private lastSCZoom = -1;
   private lastSCBoundsKey = '';
   private lastSCMask = '';
@@ -1113,9 +1147,11 @@ export class DeckGLMap {
   // object) drives updateTriggers.getSize/getColor.
   private activeNuclearFacilities: NuclearFacility[] | null = null;
   private activeDatacenters: AIDataCenter[] | null = null;
-  // All data centers (OSM + PNNL): fetched on first enable, then a stable array so deck.gl skips attribute rebuilds.
-  private allDataCenters: DataCenterPoint[] = [];
-  private allDataCentersState: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
+  // OpenStreetMap + PNNL/451 sites: fetched at idle once the Data Centers layer is on.
+  private dataCenterSites: DataCenterPoint[] = [];
+  private dataCenterSitesState: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
+  // AI campuses and those sites in draw order; a stable array so deck.gl skips attribute rebuilds.
+  private dataCenterMarks: DataCenterMark[] | null = null;
   private datacenterStackOffsets: Map<string, [number, number]> | null = null;
   private debouncedRebuildLayers: (() => void) & { cancel(): void };
   private debouncedFetchBases: (() => void) & { cancel(): void };
@@ -1971,55 +2007,6 @@ export class DeckGLMap {
     this.lastSCZoom = -1;
   }
 
-  private rebuildDatacenterSupercluster(): void {
-    // Share the stable detail-layer array (#7777) so cluster leaf indexes
-    // resolve against the same records detail picking/tooltips identify.
-    const activeDCs = this.getActiveDatacenters();
-    this.datacenterSCSource = activeDCs;
-    const points = activeDCs.map((dc, i) => ({
-      type: 'Feature' as const,
-      geometry: { type: 'Point' as const, coordinates: [dc.lon, dc.lat] as [number, number] },
-      properties: {
-        index: i,
-        country: dc.country,
-        chipCount: dc.chipCount ?? 0,
-        // A cluster's total is a lower bound or an estimate when a member has no count or a bounded one.
-        chipUnknown: dc.chipCount == null ? 1 : 0,
-        chipLowerBound: dc.chipCount != null && dc.chipCountBasis === 'minimum' ? 1 : 0,
-        chipApproximate: dc.chipCount != null && (dc.chipCountBasis === 'maximum' || dc.chipCountBasis === 'estimated') ? 1 : 0,
-        powerMW: dc.powerMW ?? 0,
-        status: dc.status,
-      },
-    }));
-    this.datacenterSC = new Supercluster({
-      radius: 70,
-      maxZoom: 14,
-      map: (props: Record<string, unknown>) => ({
-        index: Number(props.index ?? 0),
-        country: String(props.country ?? ''),
-        totalChips: Number(props.chipCount ?? 0) || 0,
-        chipUnknownCount: Number(props.chipUnknown ?? 0),
-        chipLowerBoundCount: Number(props.chipLowerBound ?? 0),
-        chipApproximateCount: Number(props.chipApproximate ?? 0),
-        totalPowerMW: Number(props.powerMW ?? 0) || 0,
-        existingCount: props.status === 'existing' ? 1 : 0,
-        plannedCount: props.status === 'planned' ? 1 : 0,
-      }),
-      reduce: (acc: Record<string, unknown>, props: Record<string, unknown>) => {
-        acc.totalChips = Number(acc.totalChips ?? 0) + Number(props.totalChips ?? 0);
-        acc.chipUnknownCount = Number(acc.chipUnknownCount ?? 0) + Number(props.chipUnknownCount ?? 0);
-        acc.chipLowerBoundCount = Number(acc.chipLowerBoundCount ?? 0) + Number(props.chipLowerBoundCount ?? 0);
-        acc.chipApproximateCount = Number(acc.chipApproximateCount ?? 0) + Number(props.chipApproximateCount ?? 0);
-        acc.totalPowerMW = Number(acc.totalPowerMW ?? 0) + Number(props.totalPowerMW ?? 0);
-        acc.existingCount = Number(acc.existingCount ?? 0) + Number(props.existingCount ?? 0);
-        acc.plannedCount = Number(acc.plannedCount ?? 0) + Number(props.plannedCount ?? 0);
-        if (!acc.country && props.country) acc.country = props.country;
-      },
-    });
-    this.datacenterSC.load(points);
-    this.lastSCZoom = -1;
-  }
-
   private updateClusterData(): void {
     const zoom = Math.floor(this.maplibreMap?.getZoom() ?? 2);
     const bounds = this.maplibreMap?.getBounds();
@@ -2032,15 +2019,13 @@ export class DeckGLMap {
     const useProtests = layers.protests && this.protestSuperclusterSource.length > 0;
     const useTechHQ = SITE_VARIANT === 'tech' && layers.techHQs;
     const useTechEvents = SITE_VARIANT === 'tech' && layers.techEvents && this.techEvents.length > 0;
-    const useDatacenterClusters = layers.datacenters && zoom < 5;
-    const layerMask = `${Number(useProtests)}${Number(useTechHQ)}${Number(useTechEvents)}${Number(useDatacenterClusters)}`;
+    const layerMask = `${Number(useProtests)}${Number(useTechHQ)}${Number(useTechEvents)}`;
     if (zoom === this.lastSCZoom && boundsKey === this.lastSCBoundsKey && layerMask === this.lastSCMask) return;
     this.lastSCZoom = zoom;
     this.lastSCBoundsKey = boundsKey;
     this.lastSCMask = layerMask;
 
     if (useTechHQ && !this.techHQSC) this.rebuildTechHQSupercluster();
-    if (useDatacenterClusters && !this.datacenterSC) this.rebuildDatacenterSupercluster();
 
     if (useProtests && this.protestSC) {
       this.protestClusters = this.protestSC.getClusters(bbox, zoom).map(f => {
@@ -2173,54 +2158,6 @@ export class DeckGLMap {
       this.techEventClusters = [];
     }
 
-    if (useDatacenterClusters && this.datacenterSC) {
-      const activeDCs = this.datacenterSCSource;
-      this.datacenterClusters = this.datacenterSC.getClusters(bbox, zoom).map(f => {
-        const coords = f.geometry.coordinates as [number, number];
-        if (f.properties.cluster) {
-          const props = f.properties as Record<string, unknown>;
-          const clusterCount = Number(f.properties.point_count ?? 0);
-          const existingCount = Number(props.existingCount ?? 0);
-          const plannedCount = Number(props.plannedCount ?? 0);
-          const totalChips = Number(props.totalChips ?? 0);
-          const totalPowerMW = Number(props.totalPowerMW ?? 0);
-          return {
-            id: `dc-${f.properties.cluster_id}`,
-            _kind: 'group' as const,
-            _clusterId: f.properties.cluster_id!,
-            lat: coords[1], lon: coords[0],
-            count: clusterCount,
-            items: [] as AIDataCenter[],
-            region: String(props.country ?? ''),
-            country: String(props.country ?? ''),
-            totalChips,
-            chipUnknownCount: Number(props.chipUnknownCount ?? 0),
-            chipLowerBoundCount: Number(props.chipLowerBoundCount ?? 0),
-            chipApproximateCount: Number(props.chipApproximateCount ?? 0),
-            totalPowerMW,
-            majorityExisting: existingCount >= Math.max(1, clusterCount / 2),
-            existingCount,
-            plannedCount,
-            sampled: clusterCount > DeckGLMap.MAX_CLUSTER_LEAVES,
-          };
-        }
-        const item = activeDCs[f.properties.index]!;
-        return {
-          id: `dp-${f.properties.index}`, _kind: 'leaf' as const, lat: item.lat, lon: item.lon,
-          count: 1, items: [item], region: item.country, country: item.country,
-          totalChips: item.chipCount ?? 0, totalPowerMW: item.powerMW ?? 0,
-          chipUnknownCount: item.chipCount == null ? 1 : 0,
-          chipLowerBoundCount: item.chipCount != null && item.chipCountBasis === 'minimum' ? 1 : 0,
-          chipApproximateCount: item.chipCount != null && (item.chipCountBasis === 'maximum' || item.chipCountBasis === 'estimated') ? 1 : 0,
-          majorityExisting: item.status === 'existing',
-          existingCount: item.status === 'existing' ? 1 : 0,
-          plannedCount: item.status === 'planned' ? 1 : 0,
-          sampled: false,
-        };
-      });
-    } else {
-      this.datacenterClusters = [];
-    }
   }
 
 
@@ -2404,18 +2341,9 @@ export class DeckGLMap {
       layers.push(...this.createHotspotsLayers());
     }
 
-    // Datacenters layer - SQUARE icons at zoom >= 5, cluster dots at zoom < 5
+    // Data Centers: AI campuses and every mapped site, circles sized by IT power at every zoom
     const currentZoom = this.maplibreMap?.getZoom() || 2;
-    if (mapLayers.datacenters) {
-      if (currentZoom >= 5) {
-        layers.push(this.createDatacentersLayer());
-      } else {
-        layers.push(...this.createDatacenterClusterLayers());
-      }
-    }
-
-    // All data centers: small dots, all zooms, loaded the first time the layer is on
-    layers.push(...this.allDataCentersLayers(mapLayers.allDataCenters === true, currentZoom));
+    layers.push(...this.dataCentersLayers(mapLayers.datacenters === true, currentZoom));
 
     // Earthquakes layer
     if (mapLayers.natural && filteredEarthquakes.length > 0) {
@@ -2858,7 +2786,7 @@ export class DeckGLMap {
     const triggers = base.props.updateTriggers ?? {};
     const beforeId = (base.props as { beforeId?: string }).beforeId;
     const glyphCategory = owner.glyph;
-    // A marker layer that fans out shared points (datacenters, #12331) moves each badge with its marker.
+    // A marker layer that fans out shared points (as datacenters do, #12331) moves each badge with its marker.
     const baseOffset = (base.props as { getPixelOffset?: unknown }).getPixelOffset;
     const markerOffset: GlyphAccessor<[number, number]> = typeof baseOffset === 'function'
       ? baseOffset as GlyphAccessor<[number, number]>
@@ -3926,90 +3854,84 @@ export class DeckGLMap {
   }
 
 
-  private createDatacentersLayer(): IconLayer {
-    const highlightedDC = this.highlightedAssets.datacenter;
-    // Stable catalog array (#7777): same reference across unchanged renders
-    // so deck.gl skips instance-attribute rebuilds; the sorted-content
-    // signature below (never the in-place-mutated Set) invalidates the
-    // highlight-dependent attributes.
-    const data = this.getActiveDatacenters();
-    const highlightSignature = this.getSetSignature(highlightedDC);
-    const stackOffsets = this.getDatacenterStackOffsets();
-
-    // Datacenters: SQUARE icons - purple color, semi-transparent for layering
-    return new IconLayer({
-      id: 'datacenters-layer',
-      data,
-      getPosition: (d) => [d.lon, d.lat],
-      getPixelOffset: (d) => stackOffsets.get(d.id) ?? [0, 0],
-      getIcon: () => 'square',
-      iconAtlas: markerIcon('square'),
-      iconMapping: DATACENTER_ICON_MAPPING,
-      getSize: (d) => highlightedDC.has(d.id) ? 14 : 10,
-      getColor: (d) => {
-        if (highlightedDC.has(d.id)) {
-          return [255, 100, 100, 200] as [number, number, number, number];
-        }
-        if (d.status === 'planned') {
-          return [136, 68, 255, 100] as [number, number, number, number]; // Transparent for planned
-        }
-        return [136, 68, 255, 140] as [number, number, number, number]; // ~55% opacity
-      },
-      sizeScale: 1,
-      sizeMinPixels: 6,
-      sizeMaxPixels: 14,
-      pickable: true,
-      updateTriggers: { getSize: highlightSignature, getColor: highlightSignature },
-    });
-  }
-
-  /** The Data Centers layer for this frame. Turning the layer off after a failed load lets the next enable retry. */
-  private allDataCentersLayers(enabled: boolean, zoom: number): ScatterplotLayer<DataCenterPoint>[] {
+  /**
+   * The Data Centers layer for this frame. AI campuses draw at once; the OpenStreetMap and 451 Research
+   * sites join when their file arrives. Turning the layer off after a failed load lets the next enable retry.
+   */
+  private dataCentersLayers(enabled: boolean, zoom: number): IconLayer<DataCenterMark>[] {
     if (!enabled) {
-      if (this.allDataCentersState === 'failed') this.allDataCentersState = 'idle';
+      if (this.dataCenterSitesState === 'failed') this.dataCenterSitesState = 'idle';
       return [];
     }
     this.ensureAllDataCenters();
-    return this.allDataCenters.length > 0 ? [this.createAllDataCentersLayer(zoom)] : [];
+    return [this.createDatacentersLayer(zoom)];
   }
 
   private ensureAllDataCenters(): void {
-    if (this.allDataCentersState !== 'idle') return;
-    this.allDataCentersState = 'loading';
-    this.setLayerLoading('allDataCenters', true);
-    loadAllDataCenters().then((dataset) => {
-      this.allDataCenters = orderForDrawing(dataset.features);
-      this.allDataCentersState = 'ready';
-      this.setLayerReady('allDataCenters', dataset.features.length > 0);
-      this.render();
-    }).catch((err: unknown) => {
-      // Failed while still on: stay 'failed' so frames do not refetch in a loop. Failed after the user
-      // turned the layer off: go back to 'idle' so the next enable retries.
-      this.allDataCentersState = this.state.layers.allDataCenters === true ? 'failed' : 'idle';
-      this.setLayerReady('allDataCenters', false);
-      console.warn('[DeckGLMap] All data centers failed to load:', err);
-    });
+    if (this.dataCenterSitesState !== 'idle') return;
+    this.dataCenterSitesState = 'loading';
+    // About 200 KB gzipped: wait for an idle moment so the file never competes with the boot requests.
+    const start = () => {
+      loadAllDataCenters().then((dataset) => {
+        this.dataCenterSites = dataset.features;
+        this.dataCenterMarks = null;
+        this.dataCenterSitesState = 'ready';
+        this.render();
+      }).catch((err: unknown) => {
+        // Failed while still on: stay 'failed' so frames do not refetch in a loop. Failed after the user
+        // turned the layer off: go back to 'idle' so the next enable retries. The AI campuses keep drawing.
+        this.dataCenterSitesState = this.state.layers.datacenters === true ? 'failed' : 'idle';
+        console.warn('[DeckGLMap] Data center sites failed to load:', err);
+      });
+    };
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(start, { timeout: 3000 });
+    else setTimeout(start, 0);
   }
 
-  private createAllDataCentersLayer(zoom: number): ScatterplotLayer<DataCenterPoint> {
-    // Muted blue-grey dots (~11.6k), deliberately unlike the purple AI data center squares. Size follows
-    // 451 Research IT power where known (see data-center-dot-style). At world zoom dots stay small and
-    // translucent so a metro's dozens of sites read as a hub rather than one solid blanket.
-    const zoomBand = zoom < 3 ? 0 : zoom < 5 ? 1 : zoom < 7 ? 2 : 3;
-    const alpha = zoomBand === 0 ? 110 : zoomBand === 1 ? 140 : 170;
-    return new ScatterplotLayer<DataCenterPoint>({
-      id: 'all-data-centers-layer',
-      data: this.allDataCenters,
+  private getDataCenterMarks(): DataCenterMark[] {
+    // General sites first so an AI campus of equal power draws on top of the site it may duplicate.
+    this.dataCenterMarks ??= orderForDrawing<DataCenterMark>(
+      [...this.dataCenterSites, ...this.getActiveDatacenters()],
+      (d) => isAiDataCenterMark(d) ? aiDataCenterSizingMW(d) : d.itPowerMW,
+    );
+    return this.dataCenterMarks;
+  }
+
+  private createDatacentersLayer(zoom: number): IconLayer<DataCenterMark> {
+    const highlightedDC = this.highlightedAssets.datacenter;
+    // Stable mark array (#7777): same reference across unchanged renders so deck.gl skips
+    // instance-attribute rebuilds; the sorted-content signature below (never the in-place-mutated
+    // Set) invalidates the highlight-dependent attributes.
+    const data = this.getDataCenterMarks();
+    const highlightSignature = this.getSetSignature(highlightedDC);
+    const stackOffsets = this.getDatacenterStackOffsets();
+    // Mapped sites are muted blue-grey and translucent at world zoom, so a metro's dozens of sites read
+    // as a hub rather than one solid blanket; AI campuses are purple with a rim.
+    const zoomBand = dataCenterZoomBand(zoom);
+    const siteAlpha = zoomBand === 0 ? 110 : zoomBand === 1 ? 140 : 170;
+    return new IconLayer<DataCenterMark>({
+      id: 'datacenters-layer',
+      data,
       getPosition: (d) => [d.lon, d.lat],
-      getRadius: (d) => dataCenterDotRadius(d.itPowerMW, zoom),
-      radiusUnits: 'pixels',
-      getFillColor: [96, 160, 190, alpha],
-      stroked: zoomBand === 3,
-      getLineColor: [20, 30, 40, 160],
-      getLineWidth: 1,
-      lineWidthUnits: 'pixels',
+      getPixelOffset: (d) => (isAiDataCenterMark(d) ? stackOffsets.get(d.id) : undefined) ?? [0, 0],
+      getIcon: (d) => isAiDataCenterMark(d) ? 'ai' : 'site',
+      iconAtlas: dataCenterMarkAtlas(),
+      iconMapping: DATA_CENTER_MARK_MAPPING,
+      // IconLayer sizes are diameters in pixels.
+      getSize: (d) => 2 * (isAiDataCenterMark(d)
+        ? aiDataCenterDotRadius(d, zoom) * (highlightedDC.has(d.id) ? 1.3 : 1)
+        : dataCenterDotRadius(d.itPowerMW, zoom)),
+      sizeUnits: 'pixels',
+      getColor: (d) => {
+        if (!isAiDataCenterMark(d)) return [96, 160, 190, siteAlpha];
+        if (highlightedDC.has(d.id)) return [255, 100, 100, 240];
+        return d.status === 'planned' ? [136, 68, 255, 150] : [136, 68, 255, 235];
+      },
       pickable: true,
-      updateTriggers: { getRadius: zoomBand, getFillColor: alpha },
+      updateTriggers: {
+        getSize: `${zoomBand}:${highlightSignature}`,
+        getColor: `${siteAlpha}:${highlightSignature}`,
+      },
     });
   }
 
@@ -5194,48 +5116,6 @@ export class DeckGLMap {
     return layers;
   }
 
-  private createDatacenterClusterLayers(): Layer[] {
-    this.updateClusterData();
-    const layers: Layer[] = [];
-
-    layers.push(new ScatterplotLayer<MapDatacenterCluster>({
-      id: 'datacenter-clusters-layer',
-      data: this.datacenterClusters,
-      getPosition: d => [d.lon, d.lat],
-      getRadius: d => 15000 + d.count * 2000,
-      radiusMinPixels: 6,
-      radiusMaxPixels: 20,
-      getFillColor: d => {
-        if (d.majorityExisting) return [160, 80, 255, 135] as [number, number, number, number];
-        return [80, 160, 255, 135] as [number, number, number, number];
-      },
-      pickable: true,
-      updateTriggers: { getRadius: this.lastSCZoom },
-    }));
-
-    const multiClusters = this.datacenterClusters.filter(c => c.count > 1);
-    if (multiClusters.length > 0) {
-      layers.push(new TextLayer<MapDatacenterCluster>({
-        id: 'datacenter-clusters-badge',
-        data: multiClusters,
-        getText: d => String(d.count),
-        getPosition: d => [d.lon, d.lat],
-        background: true,
-        getBackgroundColor: [0, 0, 0, 180],
-        backgroundPadding: [4, 2, 4, 2],
-        getColor: [255, 255, 255, 255],
-        getSize: 12,
-        getPixelOffset: [0, -14],
-        pickable: false,
-        fontFamily: 'system-ui, sans-serif',
-        fontWeight: 700,
-      }));
-    }
-
-    layers.push(this.createEmptyGhost('datacenter-clusters-layer'));
-    return layers;
-  }
-
   private createHotspotsLayers(): Layer[] {
     const zoom = this.maplibreMap?.getZoom() || 2;
     const zoomScale = Math.min(1, (zoom - 1) / 3);
@@ -5847,12 +5727,6 @@ export class DeckGLMap {
           return { html: `<div class="deckgl-tooltip"><strong>${text(ev?.title || '')}</strong><br/>${text(ev?.location || '')}</div>` };
         }
         return { html: `<div class="deckgl-tooltip"><strong>${text(t('components.deckgl.tooltip.techEventsCount', { count: numericLabel(obj.count) }))}</strong><br/>${text(obj.location)}</div>` };
-      case 'datacenter-clusters-layer':
-        if (obj.count === 1) {
-          const dc = obj.items?.[0];
-          return { html: `<div class="deckgl-tooltip"><strong>${text(dc?.name || '')}</strong><br/>${text(dc?.owner || '')}</div>` };
-        }
-        return { html: `<div class="deckgl-tooltip"><strong>${text(t('components.deckgl.tooltip.dataCentersCount', { count: numericLabel(obj.count) }))}</strong><br/>${country(obj.country)}</div>` };
       case 'bases-layer':
         return { html: `<div class="deckgl-tooltip"><strong>${text(obj.name)}</strong><br/>${country(obj.country)}${obj.kind ? ` · ${text(obj.kind)}` : ''}</div>` };
       case 'bases-cluster-layer':
@@ -5860,9 +5734,8 @@ export class DeckGLMap {
       case 'nuclear-layer':
         return { html: `<div class="deckgl-tooltip"><strong>${text(obj.name)}</strong><br/>${text(lookupLabel('popups.nuclear.types', obj.type) ?? obj.type)}</div>` };
       case 'datacenters-layer':
-        return { html: `<div class="deckgl-tooltip"><strong>${text(obj.name)}</strong><br/>${text(obj.owner)}</div>` };
-      case 'all-data-centers-layer':
       {
+        if (isAiDataCenterMark(obj)) return { html: `<div class="deckgl-tooltip"><strong>${text(obj.name)}</strong><br/>${text(obj.owner)}</div>` };
         const is451 = obj.source === '451';
         const second = is451 ? text(obj.country) : (obj.operator && obj.operator !== obj.name ? text(obj.operator) : '');
         const title = obj.name || t(is451 ? 'popups.allDataCenter.title' : 'popups.allDataCenter.unnamed');
@@ -6378,44 +6251,6 @@ export class DeckGLMap {
       }
       return;
     }
-    if (layerId === 'datacenter-clusters-layer') {
-      const cluster = info.object as MapDatacenterCluster;
-      if (cluster.items.length === 0 && cluster._clusterId != null && this.datacenterSC) {
-        try {
-          const leaves = this.datacenterSC.getLeaves(cluster._clusterId, DeckGLMap.MAX_CLUSTER_LEAVES);
-          cluster.items = leaves.map(l => this.datacenterSCSource[l.properties.index]).filter((x): x is AIDataCenter => !!x);
-          cluster.sampled = cluster.items.length < cluster.count;
-        } catch (e) {
-          console.warn('[DeckGLMap] stale datacenter cluster', cluster._clusterId, e);
-          return;
-        }
-      }
-      if (cluster.count === 1 && cluster.items[0]) {
-        this.popup.show({ type: 'datacenter', data: cluster.items[0], x: info.x, y: info.y });
-      } else {
-        this.popup.show({
-          type: 'datacenterCluster',
-          data: {
-            items: cluster.items,
-            region: cluster.region || cluster.country,
-            country: cluster.country,
-            count: cluster.count,
-            totalChips: cluster.totalChips,
-            chipUnknownCount: cluster.chipUnknownCount,
-            chipLowerBoundCount: cluster.chipLowerBoundCount,
-            chipApproximateCount: cluster.chipApproximateCount,
-            totalPowerMW: cluster.totalPowerMW,
-            existingCount: cluster.existingCount,
-            plannedCount: cluster.plannedCount,
-            sampled: cluster.sampled,
-          },
-          x: info.x,
-          y: info.y,
-        });
-      }
-      return;
-    }
-
     if (layerId === 'webcam-layer') {
       this.handleWebcamLayerClick(info);
       return;
@@ -6441,7 +6276,6 @@ export class DeckGLMap {
       'irradiators-layer': 'irradiator',
       'radiation-watch-layer': 'radiation',
       'datacenters-layer': 'datacenter',
-      'all-data-centers-layer': 'allDataCenter',
       'cables-layer': 'cable',
       'pipelines-layer': 'pipeline',
       'earthquakes-layer': 'earthquake',
@@ -6490,6 +6324,7 @@ export class DeckGLMap {
 
     let popupType = layerToPopupType[layerId];
     if (!popupType) return;
+    if (layerId === 'datacenters-layer' && !isAiDataCenterMark(info.object)) popupType = 'allDataCenter';
     // Only a satellite detection opens a fire popup, and only with Orbital Watch on (#10713).
     if (popupType === 'fireDetection' && !fireDetectionPopupData(info.object)) return;
 
@@ -7005,7 +6840,7 @@ export class DeckGLMap {
     ])}
         ${helpSection('infrastructure', [
       helpItem(label('underseaCables'), 'infraCables'),
-      helpItem(label('aiDataCenters'), 'infraDatacenters'),
+      helpItem(label('aiDataCenters'), 'dataCenters'),
       helpItem(label('internetOutages'), 'infraOutages'),
       helpItem(label('cyberThreats'), 'techCyberThreats'),
     ])}
@@ -7074,8 +6909,7 @@ export class DeckGLMap {
       helpItem(label('underseaCables'), 'infraCablesFull'),
       helpItem(label('pipelines'), 'infraPipelinesFull'),
       helpItem(label('internetOutages'), 'infraOutages'),
-      helpItem(label('aiDataCenters'), 'infraDatacentersFull'),
-      helpItem(label('allDataCenters'), 'allDataCenters'),
+      helpItem(label('aiDataCenters'), 'dataCenters'),
       helpItem(label('cyberThreats'), 'infraCyberThreats'),
     ])}
         ${helpSection('transport', [
@@ -10002,6 +9836,7 @@ export class DeckGLMap {
     this.layerCache.clear();
     this.activeNuclearFacilities = null;
     this.activeDatacenters = null;
+    this.dataCenterMarks = null;
     this.datacenterStackOffsets = null;
 
     this.distanceControl?.destroy();

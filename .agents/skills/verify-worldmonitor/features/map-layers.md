@@ -60,4 +60,4 @@ Preconditions:
 - `limit-reached` on a chip is the SVG renderer's 9-layer cap (`MAX_SVG_LAYERS`), not a premium gate. Turning one layer off frees a slot.
 - Turning a layer on starts real data work (AIS opens a stream, flights flip the airline panel to live). Leave the layer set as you found it.
 - Pick another layer with `WM_VERIFY_LAYER=<key>`. Valid keys on this checkout: `conflicts, hotspots, sanctions, protests, bases, nuclear, irradiators, military, cables, pipelines, outages, datacenters, ais, flights, gpsJamming, natural, weather, economic, waterways`.
-- `allDataCenters` (Data Centers, ~11,600 dots) is deck.gl only and loads `/data/data-centers.json` on first enable; it never appears in the SVG renderer's layer list. Its dots are in `all-data-centers-layer`.
+- `datacenters` (Data Centers) draws every mark as a circle sized by IT power in `datacenters-layer`. The SVG map and globe draw only the AI campuses; the WebGL map also draws the ~11,600 OpenStreetMap and 451 Research sites, read from `/data/data-centers.json` at idle once the layer is on. Drive it with `steps/data-centers.mjs`.

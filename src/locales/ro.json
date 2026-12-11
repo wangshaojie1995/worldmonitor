@@ -1272,7 +1272,7 @@
         "techHQs": "Sedii centrale tech",
         "accelerators": "Acceleratoare",
         "cloudRegions": "Regiunile cloud",
-        "aiDataCenters": "Centre de date AI",
+        "aiDataCenters": "Centre de date",
         "underseaCables": "Cabluri submarine",
         "internetOutages": "Întreruperea internetului",
         "cyberThreats": "Amenințări cibernetice",
@@ -1333,8 +1333,7 @@
         "fuelShortages": "Lipsuri de combustibil",
         "liveTankers": "Poziții live ale navelor-cisternă",
         "hormuzBypass": "Ocolire Ormuz STS",
-        "aiLabs": "Laboratoare de Cercetare AI",
-        "allDataCenters": "Centre de date"
+        "aiLabs": "Laboratoare de Cercetare AI"
       },
       "tooltip": {
         "earthquake": "Cutremur",
@@ -1347,7 +1346,6 @@
         "protestsCount": "{{count}} proteste",
         "techHQsCount": "{{count}} sediul tehnic",
         "techEventsCount": "{{count}} evenimente tehnice",
-        "dataCentersCount": "{{count}} centre de date",
         "underseaCable": "Cablu submarin",
         "pipeline": "Conducta",
         "conflictZone": "Zona de conflict",
@@ -1484,7 +1482,7 @@
           "techHQs": "Sedii centrale ale companiilor tech",
           "techAccelerators": "Y Combinator, Techstars, 500 de locații Startup-uri",
           "infraCables": "Cabluri majore submarine de fibră optică (backbone internet)",
-          "infraDatacenters": "Clustere de calcul AI >=10.000 de GPU",
+          "infraDatacenters": "Centre de date AI cu cel puțin 10.000 GPU-uri, afișate ca cercuri violet dimensionate după putere. Harta WebGL arată și toate celelalte centre de date pentru care avem locații",
           "infraOutages": "Întreruperea internetului și întreruperile serviciului",
           "naturalEventsTech": "Cutremururi, furtuni, incendii (pot afecta centrele de date)",
           "weatherAlerts": "Alerte oficiale de vreme severă de la serviciile meteorologice naționale (NWS, ECCC, WMO SWIC)",
@@ -1513,7 +1511,6 @@
           "militaryActivity": "Urmărirea aeronavelor militare și a navelor în timp real",
           "infraCablesFull": "Cabluri majore submarine de fibră optică (20 de rute principale)",
           "infraPipelinesFull": "Conducte de petrol/gaze (Nord Stream, TAPI etc.)",
-          "infraDatacentersFull": "Numai clustere de calcul AI >=10.000 de GPU",
           "transportShipping": "Pozițiile live ale navelor din transponderi de nave",
           "transportDelays": "Întârzieri la aeroport și opriri la sol (FAA)",
           "naturalEventsFull": "Cutremurele (USGS) + furtuni, incendii, vulcani, inundații (NASA EONET)",
@@ -1539,7 +1536,7 @@
           "no2Activity": "Direcția activității NO2 din Sentinel-5P pentru 167 de țări și 32 de clustere industriale: cea mai recentă fereastră de 56 de zile față de aceleași date din anii anteriori, după o bandă moartă de 10%. Conține date Copernicus Sentinel modificate.",
           "reservoirLevels": "Nivelul suprafeței apei în lacuri de acumulare și lacuri strategice, din lidarul satelitar NASA ICESat-2, față de nivelul obișnuit al lunii. NASA publică fiecare trecere la aproximativ două luni după măsurare.",
           "techAILabs": "Laboratoare de cercetare AI din sector corporativ, universități, guvern și organizații non-profit",
-          "allDataCenters": "Fiecare centru de date pentru care avem o locație, nu doar site-urile AI: harta OpenStreetMap din voluntari plus dataset-ul PNNL 2026 (locații și putere IT din 451 Research de S&P Global). Punctele mai mari înseamnă mai multă putere IT, acolo unde 451 Research o raportează. Raportarea este neuniformă pe țări"
+          "dataCenters": "Fiecare centru de date pentru care avem o locație. Cercurile violet sunt campusuri AI din Epoch AI și CNAS; punctele albastre provin din harta OpenStreetMap a voluntarilor și setul de date PNNL 2026 (locații și putere IT din 451 Research de S&P Global). Cercurile mai mari indică mai multă putere IT; un campus AI fără putere raportată este dimensionat după numărul de GPU-uri. Acoperirea diferă după țară"
         },
         "notes": {
           "timeAffects": "Afectează: cutremure, vreme, proteste, întreruperi"
@@ -3854,15 +3851,6 @@
       "sector": "SECTOR",
       "attribution": "Date: Epoch AI GPU Clusters",
       "chips": "chipsuri",
-      "cluster": {
-        "title": "{{count}} Centre de date",
-        "totalChips": "TOTAL CHIPURI",
-        "totalPower": "PUTERE TOTALĂ",
-        "operational": "OPERAȚIONAL",
-        "planned": "PLANIFICAT",
-        "moreDataCenters": "+ {{count}} mai multe centre de date",
-        "sampledSites": "Se afișează o listă eșantionată de site-uri {{count}}."
-      },
       "sectors": {
         "private": "Privat",
         "public": "Public",
@@ -3871,11 +3859,8 @@
       "attributionSovereign": "Date: CNAS Sovereign AI Index",
       "attributionBoth": "Date: Epoch AI GPU Clusters, CNAS Sovereign AI Index",
       "attributionFrontier": "Date: Epoch AI Frontier Data Centers",
-      "attributionFrontierClusters": "Date: Epoch AI Frontier Data Centers, Epoch AI GPU Clusters",
       "attributionFrontierSovereign": "Date: Epoch AI Frontier Data Centers, CNAS Sovereign AI Index",
-      "attributionAll": "Date: Epoch AI Frontier Data Centers, Epoch AI GPU Clusters, CNAS Sovereign AI Index",
-      "h100Equivalent": "ECHIVALENTE H100 (EST.)",
-      "h100EquivalentShort": "H100e"
+      "h100Equivalent": "ECHIVALENTE H100 (EST.)"
     },
     "startupHub": {
       "tiers": {

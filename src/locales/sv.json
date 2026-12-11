@@ -503,7 +503,7 @@
         "techHQs": "Tekniska huvudkontor",
         "accelerators": "Acceleratorer",
         "cloudRegions": "Molnregioner",
-        "aiDataCenters": "AI-datacenter",
+        "aiDataCenters": "Datacenter",
         "underseaCables": "Undervattenskablar",
         "internetOutages": "Internetavbrott",
         "cyberThreats": "Cyberhot",
@@ -564,8 +564,7 @@
         "fuelShortages": "Bränslebrister",
         "liveTankers": "Livepositioner för tankfartyg",
         "hormuzBypass": "Hormuz-omledning STS",
-        "aiLabs": "AI-forskningslaboratorier",
-        "allDataCenters": "Datacenter"
+        "aiLabs": "AI-forskningslaboratorier"
       },
       "layersTitle": "Lager",
       "layerSearch": "Sök lager...",
@@ -585,7 +584,6 @@
         "protestsCount": "{{count}} protester",
         "techHQsCount": "{{count}} tekniska huvudkontor",
         "techEventsCount": "{{count}} tekniska händelser",
-        "dataCentersCount": "{{count}} datacenter",
         "underseaCable": "Undervattenskabel",
         "pipeline": "Rörledning",
         "conflictZone": "Konfliktzon",
@@ -716,7 +714,7 @@
           "techHQs": "Huvudkontor för stora teknikföretag",
           "techAccelerators": "Y Combinator, Techstars, 500 startups-platser",
           "infraCables": "Större undervattens fiberoptiska kablar (internetstomme)",
-          "infraDatacenters": "AI-beräkningskluster >=10 000 GPU:er",
+          "infraDatacenters": "AI-campus med minst 10 000 GPU:er, visade som lila cirklar skalerade efter strömförsörjning. WebGL-kartan visar även alla andra datacenter som vi har platsdata för",
           "infraOutages": "Internetavbrott och serviceavbrott",
           "naturalEventsTech": "Jordbävningar, stormar, bränder (kan påverka datacenter)",
           "weatherAlerts": "Officiella varningar för svåra väderförhållanden från nationella vädertjänster (NWS, ECCC, WMO SWIC)",
@@ -745,7 +743,6 @@
           "militaryActivity": "Live spårning av militära flygplan och fartyg",
           "infraCablesFull": "Större undervattens fiberoptiska kablar (20 stamnätsvägar)",
           "infraPipelinesFull": "Olje-/gasledningar (Nord Stream, TAPI, etc.)",
-          "infraDatacentersFull": "Endast AI-beräkningskluster >=10 000 GPU:er",
           "transportShipping": "Direkta fartygspositioner från fartygstransponder",
           "transportDelays": "Flygplatsförseningar och markstopp (FAA)",
           "naturalEventsFull": "Jordbävningar (USGS) + stormar, bränder, vulkaner, översvämningar (NASA EONET)",
@@ -771,7 +768,7 @@
           "no2Activity": "Riktning för NO2-aktivitet från Sentinel-5P för 167 länder och 32 industrikluster: det senaste 56-dagarsfönstret mot samma datum tidigare år, efter ett dödband på 10 %. Innehåller modifierade Copernicus Sentinel-data.",
           "reservoirLevels": "Vattenytans nivå i strategiska magasin och sjöar från NASA:s satellitlidar ICESat-2, jämfört med den vanliga nivån för månaden. NASA publicerar varje passage ungefär två månader efter mätningen.",
           "techAILabs": "AI-forskningslaboratorier inom näringslivet, universitet, regering och ideella organisationer",
-          "allDataCenters": "Alla datacenter vi har en plats för, inte bara AI-webbplatser: OpenStreetMap-volontärers karta plus PNNL 2026-datasetet (platser och IT-effekt från 451 Research av S&P Global). Större prickar betyder mer IT-effekt, där 451 Research rapporterar det. Rapporteringen varierar mellan länder"
+          "dataCenters": "Alla datacenter som vi har platsdata för. Lila cirklar är AI-campus från Epoch AI och CNAS; blå punkter kommer från OpenStreetMap-volontärers karta och PNNL 2026-datasetet (platser och IT-strömförsörjning från 451 Research by S&P Global). Större cirklar motsvarar större IT-strömförsörjning; ett AI-campus utan rapporterad strömförsörjning skaleras utifrån dess GPU-antal. Rapporteringen varierar per land"
         },
         "notes": {
           "timeAffects": "Påverkar: Jordbävningar, väder, protester, avbrott"
@@ -3398,15 +3395,6 @@
       "sector": "SEKTOR",
       "attribution": "Data: Epoch AI GPU-kluster",
       "chips": "pommes frites",
-      "cluster": {
-        "title": "{{count}} Datacenter",
-        "totalChips": "TOTALA CHIPS",
-        "totalPower": "TOTAL KRAFT",
-        "operational": "OPERATIV",
-        "planned": "PLANERAD",
-        "moreDataCenters": "+ {{count}} datacenter till",
-        "sampledSites": "Visar ett urval av {{count}} webbplatser."
-      },
       "sectors": {
         "private": "Privat",
         "public": "Offentlig",
@@ -3415,11 +3403,8 @@
       "attributionSovereign": "Data: CNAS Sovereign AI Index",
       "attributionBoth": "Data: Epoch AI GPU-kluster, CNAS Sovereign AI Index",
       "attributionFrontier": "Data: Epoch AI Frontier Data Centers",
-      "attributionFrontierClusters": "Data: Epoch AI Frontier Data Centers, Epoch AI GPU-kluster",
       "attributionFrontierSovereign": "Data: Epoch AI Frontier Data Centers, CNAS Sovereign AI Index",
-      "attributionAll": "Data: Epoch AI Frontier Data Centers, Epoch AI GPU-kluster, CNAS Sovereign AI Index",
-      "h100Equivalent": "H100-MOTSVARIGHETER (UPPSK.)",
-      "h100EquivalentShort": "H100e"
+      "h100Equivalent": "H100-MOTSVARIGHETER (UPPSK.)"
     },
     "startupHub": {
       "tiers": {

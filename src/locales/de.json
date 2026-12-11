@@ -1113,7 +1113,7 @@
         "techHQs": "Tech-Zentralen",
         "accelerators": "Accelerators",
         "cloudRegions": "Cloud-Regionen",
-        "aiDataCenters": "KI-Rechenzentren",
+        "aiDataCenters": "Rechenzentren",
         "underseaCables": "Unterseekabel",
         "internetOutages": "Internet-Störungen",
         "cyberThreats": "Cyber-Bedrohungen",
@@ -1174,8 +1174,7 @@
         "fuelShortages": "Treibstoffmangel",
         "liveTankers": "Live-Tankerpositionen",
         "hormuzBypass": "Hormus-Umgehung STS",
-        "aiLabs": "AI-Forschungslabore",
-        "allDataCenters": "Rechenzentren"
+        "aiLabs": "AI-Forschungslabore"
       },
       "layersTitle": "Ebenen",
       "layerSearch": "Ebenen suchen...",
@@ -1195,7 +1194,6 @@
         "protestsCount": "{{count}} Proteste",
         "techHQsCount": "{{count}} Tech-Zentralen",
         "techEventsCount": "{{count}} Tech-Events",
-        "dataCentersCount": "{{count}} Rechenzentren",
         "underseaCable": "Unterseekabel",
         "pipeline": "Pipeline",
         "conflictZone": "Konfliktzone",
@@ -1326,7 +1324,7 @@
           "techHQs": "Hauptsitze großer Technologieunternehmen",
           "techAccelerators": "Y Combinator, Techstars, 500 Startup-Standorte",
           "infraCables": "Wichtige Unterwasser-Glasfaserkabel (Internet-Backbone)",
-          "infraDatacenters": "KI-Rechencluster >=10.000 GPUs",
+          "infraDatacenters": "AI-Campus mit mindestens 10.000 GPUs als violette Kreise, skaliert nach Leistung. Die WebGL-Karte zeigt auch alle anderen Rechenzentren, für die wir Standortdaten haben",
           "infraOutages": "Internetausfälle und Dienstunterbrechungen",
           "naturalEventsTech": "Erdbeben, Stürme, Brände (kann Rechenzentren beeinträchtigen)",
           "weatherAlerts": "Offizielle Unwetterwarnungen nationaler Wetterdienste (NWS, ECCC, WMO SWIC)",
@@ -1355,7 +1353,6 @@
           "militaryActivity": "Live-Verfolgung von Militärflugzeugen und Schiffen",
           "infraCablesFull": "Wichtige Unterwasser-Glasfaserkabel (20 Backbone-Strecken)",
           "infraPipelinesFull": "Öl-/Gaspipelines (Nord Stream, TAPI usw.)",
-          "infraDatacentersFull": "Nur KI-Rechencluster >=10.000 GPUs",
           "transportShipping": "Live-Schiffspositionen von Schiffstranspondern",
           "transportDelays": "Verspätungen am Flughafen und Bodenstopps (FAA)",
           "naturalEventsFull": "Erdbeben (USGS) + Stürme, Brände, Vulkane, Überschwemmungen (NASA EONET)",
@@ -1381,7 +1378,7 @@
           "no2Activity": "NO2-Aktivitätsrichtung aus Sentinel-5P für 167 Länder und 32 Industriecluster: das jüngste 56-Tage-Fenster gegenüber denselben Daten der Vorjahre, nach einem Totband von 10 %. Enthält modifizierte Copernicus-Sentinel-Daten.",
           "reservoirLevels": "Wasserspiegel strategischer Stauseen und Seen aus dem NASA-Satellitenlidar ICESat-2, verglichen mit dem üblichen Stand für den Monat. Die NASA veröffentlicht jeden Überflug etwa zwei Monate nach der Messung.",
           "techAILabs": "Unternehmens-, Universitäts-, Regierungs- und gemeinnützige AI-Forschungslabore",
-          "allDataCenters": "Alle Rechenzentren, für die wir einen Standort haben – nicht nur KI-Standorte: OpenStreetMap-Freiwillige plus PNNL 2026 Datensatz (Standorte und IT-Leistung von 451 Research von S&P Global). Größere Punkte bedeuten höhere IT-Leistung, wo 451 Research diese meldet. Die Abdeckung ist nach Land ungleich verteilt."
+          "dataCenters": "Alle Rechenzentren, für die wir Standortdaten haben. Violette Kreise sind AI-Campus von Epoch AI und CNAS; blaue Punkte stammen von OpenStreetMap-Freiwilligen und dem PNNL-2026-Datensatz (Standorte und IT-Leistung von 451 Research by S&P Global). Größere Kreise bedeuten höhere IT-Leistung; ein AI-Campus ohne gemeldete Leistung wird nach seiner GPU-Anzahl skaliert. Die Erfassung ist nach Land ungleichmäßig"
         },
         "notes": {
           "timeAffects": "Betrifft: Erdbeben, Wetter, Proteste, Ausfälle"
@@ -3817,15 +3814,6 @@
       "sector": "SEKTOR",
       "attribution": "Daten: Epoch AI GPU-Cluster",
       "chips": "Chips",
-      "cluster": {
-        "title": "{{count}} Rechenzentren",
-        "totalChips": "GESAMT-CHIPS",
-        "totalPower": "GESAMTLEISTUNG",
-        "operational": "BETRIEBSFÄHIG",
-        "planned": "GEPLANT",
-        "moreDataCenters": "+ {{count}} weitere Rechenzentren",
-        "sampledSites": "Stichprobenartige Anzeige von {{count}} Standorten."
-      },
       "sectors": {
         "private": "Privat",
         "public": "Öffentlich",
@@ -3834,11 +3822,8 @@
       "attributionSovereign": "Daten: CNAS Sovereign AI Index",
       "attributionBoth": "Daten: Epoch AI GPU-Cluster, CNAS Sovereign AI Index",
       "attributionFrontier": "Daten: Epoch AI Frontier Data Centers",
-      "attributionFrontierClusters": "Daten: Epoch AI Frontier Data Centers, Epoch AI GPU-Cluster",
       "attributionFrontierSovereign": "Daten: Epoch AI Frontier Data Centers, CNAS Sovereign AI Index",
-      "attributionAll": "Daten: Epoch AI Frontier Data Centers, Epoch AI GPU-Cluster, CNAS Sovereign AI Index",
-      "h100Equivalent": "H100-ÄQUIVALENTE (GESCHÄTZT)",
-      "h100EquivalentShort": "H100e"
+      "h100Equivalent": "H100-ÄQUIVALENTE (GESCHÄTZT)"
     },
     "startupHub": {
       "tiers": {

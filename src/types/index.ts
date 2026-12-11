@@ -729,9 +729,8 @@ export interface MapLayers {
   waterways: boolean;
   outages: boolean;
   cyberThreats: boolean;
+  /** AI campuses (Epoch AI, CNAS) plus every OpenStreetMap and 451 Research site; the general sites draw on the WebGL map only. */
   datacenters: boolean;
-  /** Every data centre mapped in OpenStreetMap (ODbL), lazy-loaded from a static extract. Separate from the curated AI data centers. */
-  allDataCenters?: boolean;
   protests: boolean;
   flights: boolean;
   military: boolean;
@@ -1674,29 +1673,6 @@ export interface MapTechEventCluster {
   country: string;
   soonestDaysUntil: number;
   soonCount?: number;
-  sampled?: boolean;
-}
-
-export interface MapDatacenterCluster {
-  id: string;
-  /** Explicit leaf/group discriminant set at Supercluster flatten time (see DeckGLMap). */
-  _kind: 'leaf' | 'group';
-  _clusterId?: number;
-  lat: number;
-  lon: number;
-  count: number;
-  items: AIDataCenter[];
-  region: string;
-  country: string;
-  totalChips: number;
-  /** Members with no chip count, with a lower bound, and with an upper bound or estimate, so the total keeps its qualifier. */
-  chipUnknownCount?: number;
-  chipLowerBoundCount?: number;
-  chipApproximateCount?: number;
-  totalPowerMW: number;
-  majorityExisting: boolean;
-  existingCount?: number;
-  plannedCount?: number;
   sampled?: boolean;
 }
 

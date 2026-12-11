@@ -1204,7 +1204,7 @@
         "techHQs": "Sièges tech",
         "accelerators": "Accélérateurs",
         "cloudRegions": "Régions cloud",
-        "aiDataCenters": "Centres de données IA",
+        "aiDataCenters": "Centres de données",
         "underseaCables": "Câbles sous-marins",
         "internetOutages": "Pannes Internet",
         "cyberThreats": "Menaces cyber",
@@ -1265,8 +1265,7 @@
         "fuelShortages": "Pénuries de carburant",
         "liveTankers": "Positions des pétroliers en direct",
         "hormuzBypass": "Contournement d’Ormuz STS",
-        "aiLabs": "Laboratoires de recherche en IA",
-        "allDataCenters": "Centres de données"
+        "aiLabs": "Laboratoires de recherche en IA"
       },
       "tooltip": {
         "earthquake": "Tremblement de terre",
@@ -1279,7 +1278,6 @@
         "protestsCount": "{{count}} protestations",
         "techHQsCount": "{{count}} QG techniques",
         "techEventsCount": "{{count}} événements techniques",
-        "dataCentersCount": "{{count}} centres de données",
         "underseaCable": "Câble sous-marin",
         "pipeline": "Oléoduc",
         "conflictZone": "Zone de conflit",
@@ -1416,7 +1414,7 @@
           "techHQs": "Sièges de grandes entreprises technologiques",
           "techAccelerators": "Y Combinator, Techstars, 500 emplacements de startups",
           "infraCables": "Principaux câbles à fibres optiques sous-marins (backbone Internet)",
-          "infraDatacenters": "Clusters de calcul IA >=10 000 GPU",
+          "infraDatacenters": "Campuses IA avec au moins 10 000 GPU, affichés en cercles violets dimensionnés par puissance. La carte WebGL affiche également tous les autres centres de données dont nous avons une localisation",
           "infraOutages": "Pannes d'Internet et interruptions de service",
           "naturalEventsTech": "Tremblements de terre, tempêtes, incendies (peuvent affecter les centres de données)",
           "weatherAlerts": "Alertes officielles de temps violent émises par les services météorologiques nationaux (NWS, ECCC, WMO SWIC)",
@@ -1445,7 +1443,6 @@
           "militaryActivity": "Suivi en direct d'avions et de navires militaires",
           "infraCablesFull": "Principaux câbles à fibres optiques sous-marins (20 routes dorsales)",
           "infraPipelinesFull": "Oléoducs/gazoducs (Nord Stream, TAPI, etc.)",
-          "infraDatacentersFull": "Clusters de calcul IA >=10 000 GPU uniquement",
           "transportShipping": "Positions en direct des navires à partir de transpondeurs de navires",
           "transportDelays": "Retards à l'aéroport et arrêts au sol (FAA)",
           "naturalEventsFull": "Tremblements de terre (USGS) + tempêtes, incendies, volcans, inondations (NASA EONET)",
@@ -1471,7 +1468,7 @@
           "no2Activity": "Direction de l’activité NO2 de Sentinel-5P pour 167 pays et 32 pôles industriels : la dernière fenêtre de 56 jours comparée aux mêmes dates des années précédentes, après une bande morte de 10 %. Contient des données Copernicus Sentinel modifiées.",
           "reservoirLevels": "Niveau de la surface de l’eau des réservoirs et lacs stratégiques mesuré par le lidar satellite ICESat-2 de la NASA, comparé au niveau habituel du mois. La NASA publie chaque passage environ deux mois après la mesure.",
           "techAILabs": "Laboratoires de recherche en IA des secteurs privé, universitaire, gouvernemental et à but non lucratif",
-          "allDataCenters": "Tous les centres de données localisés dans nos données, pas seulement les sites IA : carte des bénévoles d'OpenStreetMap plus le dataset PNNL 2026 (emplacements et puissance IT de 451 Research par S&P Global). Les points plus grands indiquent une plus grande puissance IT, selon les rapports de 451 Research. La couverture est inégale selon les pays"
+          "dataCenters": "Tous les centres de données dont nous avons une localisation. Les cercles violets sont des campuses IA provenant d'Epoch AI et de CNAS ; les points bleus proviennent de la carte des bénévoles d'OpenStreetMap et du dataset PNNL 2026 (localisations et puissance informatique tirées de 451 Research par S&P Global). Les cercles plus grands indiquent une puissance informatique plus importante ; un campus IA sans puissance signalée est dimensionné selon son nombre de GPU. La couverture varie selon les pays"
         },
         "notes": {
           "timeAffects": "Affecte : tremblements de terre, conditions météorologiques, manifestations, pannes"
@@ -3846,15 +3843,6 @@
       "sector": "SECTEUR",
       "attribution": "Données : clusters GPU Epoch AI",
       "chips": "puces",
-      "cluster": {
-        "title": "{{count}} Centres de données",
-        "totalChips": "TOTAL DES PUCES",
-        "totalPower": "PUISSANCE TOTALE",
-        "operational": "OPÉRATIONNEL",
-        "planned": "PRÉVU",
-        "moreDataCenters": "+ {{count}} centres de données supplémentaires",
-        "sampledSites": "Affichage d'une liste échantillonnée de {{count}} sites."
-      },
       "sectors": {
         "private": "Privé",
         "public": "Public",
@@ -3863,11 +3851,8 @@
       "attributionSovereign": "Données : CNAS Sovereign AI Index",
       "attributionBoth": "Données : clusters GPU Epoch AI, CNAS Sovereign AI Index",
       "attributionFrontier": "Données : Epoch AI Frontier Data Centers",
-      "attributionFrontierClusters": "Données : Epoch AI Frontier Data Centers, clusters GPU Epoch AI",
       "attributionFrontierSovereign": "Données : Epoch AI Frontier Data Centers, CNAS Sovereign AI Index",
-      "attributionAll": "Données : Epoch AI Frontier Data Centers, clusters GPU Epoch AI, CNAS Sovereign AI Index",
-      "h100Equivalent": "ÉQUIVALENTS H100 (EST.)",
-      "h100EquivalentShort": "H100e"
+      "h100Equivalent": "ÉQUIVALENTS H100 (EST.)"
     },
     "startupHub": {
       "tiers": {

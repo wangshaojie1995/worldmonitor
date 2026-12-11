@@ -1213,7 +1213,7 @@
         "techHQs": "مقرات شركات التقنية",
         "accelerators": "المسرّعات",
         "cloudRegions": "مناطق السحابة",
-        "aiDataCenters": "مراكز بيانات AI",
+        "aiDataCenters": "مراكز البيانات",
         "underseaCables": "الكابلات البحرية",
         "internetOutages": "انقطاعات الإنترنت",
         "cyberThreats": "التهديدات السيبرانية",
@@ -1274,8 +1274,7 @@
         "fuelShortages": "نقص الوقود",
         "liveTankers": "مواقع ناقلات النفط مباشرة",
         "hormuzBypass": "التفاف هرمز ونقل STS",
-        "aiLabs": "مختبرات أبحاث الذكاء الاصطناعي",
-        "allDataCenters": "مراكز البيانات"
+        "aiLabs": "مختبرات أبحاث الذكاء الاصطناعي"
       },
       "tooltip": {
         "earthquake": "زلزال",
@@ -1288,7 +1287,6 @@
         "protestsCount": "{{count}} احتجاج",
         "techHQsCount": "{{count}} مقر تقني",
         "techEventsCount": "{{count}} فعالية تقنية",
-        "dataCentersCount": "{{count}} مركز بيانات",
         "underseaCable": "كابل بحري",
         "pipeline": "خط أنابيب",
         "conflictZone": "منطقة نزاع",
@@ -1443,7 +1441,7 @@
           "techHQs": "مقرات شركات التقنية الكبرى",
           "techAccelerators": "مواقع Y Combinator و Techstars و 500 Startups",
           "infraCables": "كابلات ألياف ضوئية بحرية رئيسية (العمود الفقري للإنترنت)",
-          "infraDatacenters": "مجموعات حوسبة AI بـ 10,000+ GPU",
+          "infraDatacenters": "حرم ذكاء اصطناعي بما لا يقل عن 10,000 وحدة معالجة رسومات، معروضة كدوائر بنفسجية حسب حجم الطاقة الكهربائية. تعرض خريطة WebGL أيضاً كل مركز بيانات آخر لدينا موقع له",
           "infraOutages": "انقطاعات الإنترنت وتعطل الخدمات",
           "naturalEventsTech": "زلازل وعواصف وحرائق (قد تؤثر على مراكز البيانات)",
           "weatherAlerts": "تنبيهات رسمية للطقس الشديد من خدمات الأرصاد الجوية الوطنية (NWS, ECCC, WMO SWIC)",
@@ -1472,7 +1470,6 @@
           "militaryActivity": "تتبع مباشر للطائرات والسفن العسكرية",
           "infraCablesFull": "كابلات ألياف ضوئية بحرية رئيسية (20 مساراً أساسياً)",
           "infraPipelinesFull": "أنابيب نفط/غاز (Nord Stream، TAPI، إلخ.)",
-          "infraDatacentersFull": "مجموعات حوسبة AI بـ 10,000+ GPU فقط",
           "transportShipping": "مواقع السفن المباشرة من أجهزة إرسال السفن",
           "transportDelays": "تأخيرات المطارات والتوقفات الأرضية (FAA)",
           "naturalEventsFull": "زلازل (USGS) + عواصف وحرائق وبراكين وفيضانات (NASA EONET)",
@@ -1498,7 +1495,7 @@
           "no2Activity": "اتجاه نشاط NO2 من Sentinel-5P لـ 167 دولة و32 تجمعًا صناعيًا: أحدث نافذة مدتها 56 يومًا مقارنة بالتواريخ نفسها في السنوات السابقة، بعد نطاق ميت بنسبة 10%. يحتوي على بيانات Copernicus Sentinel معدّلة.",
           "reservoirLevels": "منسوب سطح المياه في الخزانات والبحيرات الاستراتيجية من ليدار القمر الصناعي ICESat-2 التابع لناسا، مقارنةً بالمنسوب المعتاد لهذا الشهر. تنشر ناسا كل مرور بعد نحو شهرين من قياسه.",
           "techAILabs": "مختبرات أبحاث الذكاء الاصطناعي الخاصة والجامعية والحكومية وغير الربحية",
-          "allDataCenters": "كل مركز بيانات لدينا موقع له، وليس فقط مواقع الذكاء الاصطناعي: خريطة متطوعي OpenStreetMap بالإضافة إلى مجموعة بيانات PNNL 2026 (المواقع والقدرة الكهربائية لتكنولوجيا المعلومات من 451 Research بواسطة S&P Global). النقاط الأكبر تعني قدرة كهربائية أعلى لتكنولوجيا المعلومات، حيث تُبلغ عنها 451 Research. التغطية غير متساوية حسب البلد"
+          "dataCenters": "كل مركز بيانات لدينا موقع له. الدوائر البنفسجية هي حرم الذكاء الاصطناعي من Epoch AI وCNAS؛ النقاط الزرقاء مأخوذة من خريطة متطوعي OpenStreetMap ومجموعة بيانات PNNL 2026 (المواقع وقوة تكنولوجيا المعلومات من 451 Research بواسطة S&P Global). الدوائر الأكبر تعني قوة أعلى لتكنولوجيا المعلومات؛ حرم الذكاء الاصطناعي الذي لم تُبلّغ عن قوته يُحدَّد حجمه من عدد وحدات معالجة الرسومات. التغطية الإخبارية غير متساوية حسب الدولة"
         },
         "notes": {
           "timeAffects": "يؤثر على: الزلازل، الطقس، الاحتجاجات، الانقطاعات"
@@ -3933,15 +3930,6 @@
       "sector": "القطاع",
       "attribution": "البيانات: Epoch AI GPU Clusters",
       "chips": "شرائح",
-      "cluster": {
-        "title": "{{count}} مركز بيانات",
-        "totalChips": "إجمالي الشرائح",
-        "totalPower": "إجمالي الطاقة",
-        "operational": "تشغيلي",
-        "planned": "مخطط",
-        "moreDataCenters": "+ {{count}} مركز بيانات إضافي",
-        "sampledSites": "عرض قائمة عيّنة من {{count}} موقع."
-      },
       "sectors": {
         "private": "خاص",
         "public": "عام",
@@ -3950,11 +3938,8 @@
       "attributionSovereign": "البيانات: CNAS Sovereign AI Index",
       "attributionBoth": "البيانات: Epoch AI GPU Clusters، CNAS Sovereign AI Index",
       "attributionFrontier": "البيانات: Epoch AI Frontier Data Centers",
-      "attributionFrontierClusters": "البيانات: Epoch AI Frontier Data Centers، Epoch AI GPU Clusters",
       "attributionFrontierSovereign": "البيانات: Epoch AI Frontier Data Centers، CNAS Sovereign AI Index",
-      "attributionAll": "البيانات: Epoch AI Frontier Data Centers، Epoch AI GPU Clusters، CNAS Sovereign AI Index",
-      "h100Equivalent": "معادلات H100 (تقديري)",
-      "h100EquivalentShort": "H100e"
+      "h100Equivalent": "معادلات H100 (تقديري)"
     },
     "startupHub": {
       "tiers": {
