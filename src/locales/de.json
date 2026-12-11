@@ -1381,7 +1381,7 @@
           "reservoirLevels": "Wasserspiegel strategischer Stauseen und Seen aus dem NASA-Satellitenlidar ICESat-2, verglichen mit dem üblichen Stand für den Monat. Die NASA veröffentlicht jeden Überflug etwa zwei Monate nach der Messung.",
           "techAILabs": "Unternehmens-, Universitäts-, Regierungs- und gemeinnützige AI-Forschungslabore",
           "cyberIncidents": "Organisationen und Länder, bei denen in den letzten 7 Tagen Angriffe gemeldet wurden, positioniert im Land des Opfers. Ein Sprachmodell extrahiert das Opfer aus Nachrichten-Schlagzeilen und deren Zusammenfassungen; jeder Marker verlinkt auf seine Quellen.",
-          "dataCenters": "Alle Rechenzentren, für die wir Standortdaten haben. Violette Kreise sind AI-Campus von Epoch AI und CNAS; blaue Punkte stammen von OpenStreetMap-Freiwilligen und dem PNNL-2026-Datensatz (Standorte und IT-Leistung von 451 Research by S&P Global). Größere Kreise bedeuten höhere IT-Leistung; ein AI-Campus ohne gemeldete Leistung wird nach seiner GPU-Anzahl skaliert. Die Erfassung ist nach Land ungleichmäßig"
+          "dataCenters": "Alle Rechenzentren, für die wir einen Standort haben. Lila Kreise sind KI-Campus von Epoch AI und CNAS; blaue Punkte stammen von OpenStreetMap-Freiwilligen und dem PNNL 2026-Datensatz (Standorte und IT-Leistung von 451 Research by S&P Global). Größere Kreise bedeuten mehr Leistung (IT-Leistung für kartierte Standorte, Anlagenleistung für KI-Campus); ein KI-Campus ohne gemeldete Leistung wird nach seiner GPU-Anzahl dimensioniert. Die Abdeckung ist nach Land ungleichmäßig."
         },
         "notes": {
           "timeAffects": "Betrifft: Erdbeben, Wetter, Proteste, Ausfälle"

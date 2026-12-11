@@ -1377,7 +1377,7 @@
           "reservoirLevels": "Livello della superficie dell’acqua di bacini e laghi strategici dal lidar satellitare ICESat-2 della NASA, rispetto al livello abituale del mese. La NASA pubblica ogni passaggio circa due mesi dopo la misurazione.",
           "techAILabs": "Laboratori di ricerca AI aziendali, universitari, governativi e no-profit",
           "cyberIncidents": "Organizzazioni e paesi segnalati come vittime di attacchi negli ultimi 7 giorni, posizionati nel paese della vittima. Un modello linguistico legge la vittima dai titoli delle notizie e dai loro riassunti; ogni marcatore collegato alle sue fonti.",
-          "dataCenters": "Ogni data center di cui abbiamo una localizzazione. I cerchi viola sono campus AI da Epoch AI e CNAS; i punti blu provengono dalla mappa OpenStreetMap dei volontari e dal dataset PNNL 2026 (localizzazioni e potenza IT da 451 Research di S&P Global). Cerchi più grandi indicano maggiore potenza IT; un campus AI senza potenza riportata è dimensionato in base al numero di GPU. La copertura è disuniforme per paese"
+          "dataCenters": "Ogni data center per il quale abbiamo una localizzazione. I cerchi viola sono campus AI da Epoch AI e CNAS; i punti blu provengono dalla mappa dei volontari di OpenStreetMap e dal dataset PNNL 2026 (localizzazioni e potenza IT da 451 Research di S&P Global). I cerchi più grandi indicano maggiore potenza (potenza IT per i siti mappati, potenza della struttura per i campus AI); un campus AI senza potenza dichiarata è dimensionato in base al suo conteggio GPU. La copertura è difforme per paese"
         },
         "notes": {
           "timeAffects": "Effetti: terremoti, condizioni meteorologiche, proteste, interruzioni"

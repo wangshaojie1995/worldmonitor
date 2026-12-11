@@ -1677,7 +1677,7 @@
           "reservoirLevels": "Kiwango cha uso wa maji katika mabwawa na maziwa ya kimkakati kutoka lidar ya setilaiti ya NASA ICESat-2, ikilinganishwa na kiwango cha kawaida cha mwezi. NASA huchapisha kila upitaji takriban miezi miwili baada ya kupimwa.",
           "techAILabs": "Vituo vya utafiti wa AI vya korporeti, chuo kikuu, serikali na mashirika yasiyo ya faida",
           "cyberIncidents": "Shirikisho na nchi zilizoshuhudiwa kukamatia kwa sababu ya shambulio katika siku 7 zilizopita, zilizowekwa katika nchi ya kihalifu. Muundo wa lugha unasoma kihalifu kutoka kwa manukuu ya habari na muhtasari wake; kila alama ina uhusiano na vyanzo vyake.",
-          "dataCenters": "Kila kituo cha data tulichokuwa na mahali pake. Duara la zambarau ni vituo vya AI kutoka Epoch AI na CNAS; nukta za bluu zinatoka kwa ramani ya OpenStreetMap na mkusanyiko wa PNNL 2026 (mahali na umeme wa IT kutoka 451 Research na S&P Global). Duara kubwa zaidi linamaanisha umeme zaidi wa IT; kituo cha AI kisicho na umeme uliyoripotiwa hupimwa kutokana na hesabu yake ya GPU. Kufunika kunabadilika kwa nchi"
+          "dataCenters": "Kila kituo cha data tulichoko na mahali pa kupatikana. Miduara ya zambarau ni vituo vya AI kutoka Epoch AI na CNAS; nukta za bluu zinatoka kwa kiwanja cha OpenStreetMap na seti ya PNNL 2026 (maeneo na nguvu ya IT kutoka 451 Research kwa S&P Global). Miduara mikubwa inamaanisha nguvu zaidi (nguvu ya IT kwa tovuti zilizochorwa, nguvu ya kituo kwa vituo vya AI); kituo cha AI bila nguvu iliyobainika inasizwa kutoka kwa hesabu yake ya GPU. Ripoti ya habari haijasambaa kwa usawa kwa nchi"
         },
         "notes": {
           "timeAffects": "Athari: Matetemeko ya Ardhi, Hali ya Hewa, Maandamano, Kukatika"

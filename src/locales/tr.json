@@ -1529,7 +1529,7 @@
           "reservoirLevels": "Stratejik baraj gölleri ve göllerin su yüzeyi seviyesi, NASA ICESat-2 uydu lidarından, ayın olağan seviyesiyle karşılaştırmalı. NASA her geçişi ölçümden yaklaşık iki ay sonra yayımlar.",
           "techAILabs": "Kurumsal, üniversite, devlet ve kar amacı gütmeyen AI araştırma laboratuvarları",
           "cyberIncidents": "Son 7 gün içinde saldırıya uğradığı bildirilen kuruluşlar ve ülkeler, mağdurun ülkesine yerleştirilmiş. Bir dil modeli haber başlıklarından ve özetlerinden mağduru okur; her işaretçi kaynaklarına bağlantı verir.",
-          "dataCenters": "Konumunu bildiğimiz her veri merkezi. Mor daireler Epoch AI ve CNAS'tan gelen yapay zeka kampüsleridir; mavi noktalar OpenStreetMap gönüllülerinin haritası ve PNNL 2026 veri seti (451 Research by S&P Global konumları ve BT gücü) kaynağındandır. Daha büyük daireler daha fazla BT gücü anlamına gelir; bildirilen gücü olmayan bir yapay zeka kampüsü GPU sayısından boyutlandırılmıştır. Ülkelere göre kapsama eşitsizdir"
+          "dataCenters": "Konumunu bildiğimiz her veri merkezi. Mor daireler Epoch AI ve CNAS'tan AI kampüsleridir; mavi noktalar OpenStreetMap gönüllülerinin haritasından ve PNNL 2026 veri setinden gelir (konumlar ve BT gücü S&P Global'ın 451 Research'ünden). Daha büyük daireler daha fazla güç anlamına gelir (eşlenen siteler için BT gücü, AI kampüsleri için tesis gücü); bildirilen gücü olmayan bir AI kampüsü GPU sayısından boyutlandırılır. Ülkeye göre haber kapsama eşitsizdir"
         },
         "notes": {
           "timeAffects": "Etkiler: Depremler, Hava Durumu, Protestolar, Kesintiler"

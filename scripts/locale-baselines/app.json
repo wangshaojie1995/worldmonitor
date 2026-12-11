@@ -417,7 +417,7 @@
   "components.deckgl.layerHelp.descriptions.climateAnomalies": "Temperature and precipitation anomalies",
   "components.deckgl.layerHelp.descriptions.countriesOverlay": "Country name overlays",
   "components.deckgl.layerHelp.descriptions.cyberIncidents": "Organizations and countries reported attacked in the last 7 days, placed on the victim's country. A language model reads the victim from news headlines and their summaries; each marker links its sources.",
-  "components.deckgl.layerHelp.descriptions.dataCenters": "Every data center we have a location for. Purple circles are AI campuses from Epoch AI and CNAS; blue dots come from OpenStreetMap volunteers' map and the PNNL 2026 dataset (locations and IT power from 451 Research by S&P Global). Larger circles mean more IT power; an AI campus with no reported power is sized from its GPU count. Coverage is uneven by country",
+  "components.deckgl.layerHelp.descriptions.dataCenters": "Every data center we have a location for. Purple circles are AI campuses from Epoch AI and CNAS; blue dots come from OpenStreetMap volunteers' map and the PNNL 2026 dataset (locations and IT power from 451 Research by S&P Global). Larger circles mean more power (IT power for mapped sites, facility power for AI campuses); an AI campus with no reported power is sized from its GPU count. Coverage is uneven by country",
   "components.deckgl.layerHelp.descriptions.dayNight": "Real-time solar terminator showing day and night zones",
   "components.deckgl.layerHelp.descriptions.economicCenters": "Stock exchanges & central banks",
   "components.deckgl.layerHelp.descriptions.financeCables": "Major undersea fiber routes tied to market infrastructure",

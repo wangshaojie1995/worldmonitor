@@ -771,7 +771,7 @@
           "reservoirLevels": "Waterniveau van strategische stuwmeren en meren volgens de satellietlidar ICESat-2 van NASA, vergeleken met het gebruikelijke niveau voor de maand. NASA publiceert elke overkomst ongeveer twee maanden na de meting.",
           "techAILabs": "AI-onderzoekslaboratoria van bedrijven, universiteiten, overheid en non-profitorganisaties",
           "cyberIncidents": "Organisaties en landen die in de afgelopen 7 dagen als aangevallen zijn gerapporteerd, geplaatst op het land van het slachtoffer. Een taalmodel leest het slachtoffer uit nieuwskoppen en samenvattingen; elke markering linkt naar zijn bronnen.",
-          "dataCenters": "Elk datacentrum waarvoor wij een locatie hebben. Paarse cirkels zijn AI-campussen van Epoch AI en CNAS; blauwe stippen komen van OpenStreetMap-vrijwilligers en de PNNL 2026-gegevensset (locaties en IT-vermogen van 451 Research door S&P Global). Grotere cirkels betekenen meer IT-vermogen; een AI-campus zonder vermogen vermeld wordt omvang bepaald naar GPU-aantal. Dekking is per land ongelijk verdeeld"
+          "dataCenters": "Elk datacentrum waarvoor we een locatie hebben. Paarse cirkels zijn AI-campussen van Epoch AI en CNAS; blauwe punten komen van OpenStreetMap-vrijwilligers en de PNNL 2026-dataset (locaties en IT-vermogen van 451 Research by S&P Global). Grotere cirkels duiden op meer vermogen (IT-vermogen voor in kaart gebrachte locaties, vermogen van de faciliteit voor AI-campussen); een AI-campus zonder gerapporteerd vermogen wordt bepaald op basis van het aantal GPU's. De dekking verschilt per land."
         },
         "notes": {
           "timeAffects": "Beïnvloedt: aardbevingen, weer, protesten, stroomstoringen"

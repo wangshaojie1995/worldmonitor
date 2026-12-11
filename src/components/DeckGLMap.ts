@@ -3924,11 +3924,20 @@ export class DeckGLMap {
    */
   private dataCentersLayers(enabled: boolean, zoom: number): IconLayer<DataCenterMark>[] {
     if (!enabled) {
-      if (this.dataCenterSitesState === 'failed') this.dataCenterSitesState = 'idle';
+      this.resetFailedDataCenterLoadIfOff();
       return [];
     }
     this.ensureAllDataCenters();
     return [this.createDatacentersLayer(zoom)];
+  }
+
+  /**
+   * A failed load of the mapped sites retries on the next enable. The layer-setting paths call this,
+   * because an off/on pair can land before the next frame and render() would never see the layer off.
+   * A load in flight or a finished one is kept.
+   */
+  private resetFailedDataCenterLoadIfOff(): void {
+    if (!this.state.layers.datacenters && this.dataCenterSitesState === 'failed') this.dataCenterSitesState = 'idle';
   }
 
   private ensureAllDataCenters(): void {
@@ -6794,6 +6803,7 @@ export class DeckGLMap {
             }
           }
           this.state.layers[layer] = enabled;
+          this.resetFailedDataCenterLoadIfOff();
           if (layer === 'military' && !enabled) this.clearFlightTrails();
           if (layer === 'flights') this.manageAircraftTimer(enabled);
           if (layer === 'bases' && enabled) this.debouncedFetchBases();
@@ -7484,6 +7494,7 @@ export class DeckGLMap {
     const prevCyber = this.state.layers.cyberThreats;
     const prevBases = this.state.layers.bases;
     this.state.layers = normalizeExclusiveChoropleths(next, this.state.layers);
+    this.resetFailedDataCenterLoadIfOff();
     if (!this.state.layers.military) this.clearFlightTrails();
     this.manageAircraftTimer(this.state.layers.flights);
     if (this.state.layers.bases && !prevBases) this.debouncedFetchBases();
@@ -9200,6 +9211,7 @@ export class DeckGLMap {
       this.onLayerChange?.('resilienceScore', false, 'programmatic');
     }
     this.state.layers[layer] = !this.state.layers[layer];
+    this.resetFailedDataCenterLoadIfOff();
     if (layer === 'military' && !this.state.layers[layer]) this.clearFlightTrails();
     const toggle = this.container.querySelector(`.layer-toggle[data-layer="${layer}"] input`) as HTMLInputElement;
     if (toggle) toggle.checked = this.state.layers[layer];

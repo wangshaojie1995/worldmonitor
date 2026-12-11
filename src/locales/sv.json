@@ -771,7 +771,7 @@
           "reservoirLevels": "Vattenytans nivå i strategiska magasin och sjöar från NASA:s satellitlidar ICESat-2, jämfört med den vanliga nivån för månaden. NASA publicerar varje passage ungefär två månader efter mätningen.",
           "techAILabs": "AI-forskningslaboratorier inom näringslivet, universitet, regering och ideella organisationer",
           "cyberIncidents": "Organisationer och länder som rapporterades vara attackerade under de senaste 7 dagarna, placerade i offrets land. En språkmodell läser offret från nyhetsrubriker och sammanfattningar; varje markör länkar till sina källor.",
-          "dataCenters": "Alla datacenter som vi har platsdata för. Lila cirklar är AI-campus från Epoch AI och CNAS; blå punkter kommer från OpenStreetMap-volontärers karta och PNNL 2026-datasetet (platser och IT-strömförsörjning från 451 Research by S&P Global). Större cirklar motsvarar större IT-strömförsörjning; ett AI-campus utan rapporterad strömförsörjning skaleras utifrån dess GPU-antal. Rapporteringen varierar per land"
+          "dataCenters": "Alla datacenter som vi har platser för. Lila cirklar är AI-campus från Epoch AI och CNAS; blå prickar kommer från OpenStreetMap-frivilligar och PNNL 2026-datasetet (platser och IT-effekt från 451 Research av S&P Global). Större cirklar betyder högre effekt (IT-effekt för kartlagda platser, anläggningseffekt för AI-campus); ett AI-campus utan rapporterad effekt är storleksskalat enligt sitt GPU-antal. Täckningen varierar mellan länder."
         },
         "notes": {
           "timeAffects": "Påverkar: Jordbävningar, väder, protester, avbrott"

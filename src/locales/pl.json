@@ -1330,7 +1330,7 @@
           "reservoirLevels": "Poziom lustra wody w strategicznych zbiornikach i jeziorach z satelitarnego lidaru NASA ICESat-2 w porównaniu ze zwykłym poziomem dla danego miesiąca. NASA publikuje każdy przelot około dwóch miesięcy po pomiarze.",
           "techAILabs": "Korporacyjne, uniwersyteckie, rządowe i pozarządowe laboratoria badań AI",
           "cyberIncidents": "Organizacje i kraje zgłoszone jako zaatakowane w ciągu ostatnich 7 dni, umieszczone w kraju ofiary. Model języka odczytuje ofiarę z nagłówków wiadomości i ich streszczeń; każdy znacznik łączy się z jego źródłami.",
-          "dataCenters": "Każde centrum danych, dla którego mamy lokalizację. Fioletowe koła to kampusy AI z Epoch AI i CNAS; niebieskie punkty pochodzą z mapy OpenStreetMap autorstwa wolontariuszy i zbioru danych PNNL 2026 (lokalizacje i moc IT z 451 Research by S&P Global). Większe koła oznaczają większą moc IT; kampus AI bez zgłoszonej mocy jest rozmiarem na podstawie liczby GPU. Zasięg jest nierównomierny w poszczególnych krajach"
+          "dataCenters": "Każde centrum danych, dla którego mamy lokalizację. Fioletowe koła to kampusy AI z Epoch AI i CNAS; niebieskie kropki pochodzą z mapy wolontariuszy OpenStreetMap i zbioru danych PNNL 2026 (lokalizacje i moc IT z 451 Research by S&P Global). Większe koła oznaczają większą moc (moc IT dla zmapowanych miejsc, moc obiektu dla kampusów AI); kampus AI bez podanej mocy jest skalowany na podstawie liczby GPU. Raportowanie jest nierównomierne w zależności od kraju"
         },
         "notes": {
           "timeAffects": "Wpływ na: Trzęsienia ziemi, Pogoda, Protesty, Przestoje"

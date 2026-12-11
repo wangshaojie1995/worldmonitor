@@ -1471,7 +1471,7 @@ export class GlobeMap {
       el.title = `${d.name} · ${countryLabel(d.country)}`;
     } else if (d._kind === 'datacenter') {
       const fill = d.planned ? 'rgba(136,68,255,0.15)' : 'rgba(136,68,255,0.45)';
-      setTrustedHtml(el, trustedHtml(GlobeMap.wrapHit(`<div style="width:${d.sizePx}px;height:${d.sizePx}px;box-sizing:border-box;border-radius:50%;background:${fill};border:1.5px ${d.planned ? 'dashed' : 'solid'} #8844ff;"></div>`), "legacy direct innerHTML migration"));
+      setTrustedHtml(el, trustedHtml(GlobeMap.wrapHit(`<div style="width:${d.sizePx}px;height:${d.sizePx}px;flex-shrink:0;box-sizing:border-box;border-radius:50%;background:${fill};border:1.5px ${d.planned ? 'dashed' : 'solid'} #8844ff;"></div>`), "legacy direct innerHTML migration"));
       el.title = `${d.name} (${d.owner})`;
       if (d._offset) el.style.translate = `${d._offset[0]}px ${d._offset[1]}px`;
     } else if (d._kind === 'waterway') {

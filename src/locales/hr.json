@@ -1691,7 +1691,7 @@
           "reservoirLevels": "Razina vodene površine strateških akumulacija i jezera iz satelitskog lidara NASA ICESat-2, u usporedbi s uobičajenom razinom za mjesec. NASA objavljuje svaki prelet otprilike dva mjeseca nakon mjerenja.",
           "techAILabs": "Korporativni, sveučilišni, vladini i neprofitni AI laboratoriji za istraživanje",
           "cyberIncidents": "Organizacije i zemlje koje su izvijestile o napadima u zadnjih 7 dana, smještene na zemlju žrtve. Jezični model čita žrtvu iz naslova vijesti i njihovih sažetaka; svaki marker povezuje svoje izvore.",
-          "dataCenters": "Svi podatkovni centri za koje imamo lokaciju. Ljubičasti krugovi su AI kampusi iz Epoch AI i CNAS; plave točke dolaze iz mape OpenStreetMap volontera i PNNL 2026 skupa podataka (lokacije i IT snaga iz 451 Research by S&P Global). Veći krugovi označavaju veću IT snagu; AI kampus bez prijavljene snage se skalira prema broju GPU-a. Pokrivenost se razlikuje po državama"
+          "dataCenters": "Svaki data centar za koji imamo lokaciju. Ljubičasti krugovi su AI kampusi iz Epoch AI i CNAS; plavi točkasti dolaze od volontera OpenStreetMap mape i PNNL 2026 dataseta (lokacije i IT snaga iz 451 Research od S&P Global). Veći krugovi znače veću snagu (IT snaga za mapirane lokacije, snaga objekta za AI kampuse); AI kampus bez prijavljene snage je dimenzioniran prema broju GPU-a. Pokrivanje je neravnomjerno po zemljama"
         },
         "notes": {
           "timeAffects": "Utječe na: Zemljotresi, Vrijeme, Protesti, Prekidi"

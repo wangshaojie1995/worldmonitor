@@ -1537,7 +1537,7 @@
           "reservoirLevels": "Výška vodní hladiny strategických nádrží a jezer ze satelitního lidaru NASA ICESat-2 ve srovnání s obvyklou hladinou pro daný měsíc. NASA zveřejňuje každý přelet asi dva měsíce po měření.",
           "techAILabs": "Podniková, univerzitní, státní a nezisková AI výzkumná centra",
           "cyberIncidents": "Organizace a státy, o kterých bylo hlášeno, že byly napadeny v poslední den, umístěné v zemi oběti. Jazykový model čte oběť z titulků zpráv a jejich shrnutí; každý značka propojuje své zdroje.",
-          "dataCenters": "Všechna datová centra, jejichž polohu máme. Fialové kruhy jsou AI kampusy z Epoch AI a CNAS; modré body pocházejí z mapy OpenStreetMap dobrovolníků a datasetu PNNL 2026 (polohy a IT výkon z 451 Research od S&P Global). Větší kruhy znamenají vyšší IT výkon; AI kampus bez hlášeného výkonu je dimenzován podle počtu GPU. Pokrytí se liší podle země"
+          "dataCenters": "Každé datové centrum, jehož polohu máme. Fialové kruhy jsou AI kampusy od Epoch AI a CNAS; modré body pocházejí z map dobrovolníků OpenStreetMap a datové sady PNNL 2026 (polohy a IT výkon z 451 Research od S&P Global). Větší kruhy znamenají vyšší výkon (IT výkon pro mapované lokality, výkon zařízení pro AI kampusy); AI kampus bez hlášeného výkonu je dimenzován podle počtu GPU. Pokrytí se liší podle země"
         },
         "notes": {
           "timeAffects": "Ovlivňuje: Zemětřesení, Počasí, Protesty, Výpadky"

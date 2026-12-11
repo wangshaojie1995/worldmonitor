@@ -39,6 +39,19 @@ export default async function ({ page, base, shot, log }) {
   await seedProfile(page, { variant: tech ? 'tech' : 'full' });
 
   if (tech) {
+    // Stamp the map's mount in the browser's own clock, so it compares with the request's resource
+    // timing; Node only sees the mount when waitForMap next polls, which can be after the request.
+    await page.addInitScript(() => {
+      // The dashboard makes far more than the default 250 resource-timing entries.
+      performance.setResourceTimingBufferSize(20_000);
+      const stamp = () => {
+        const el = document.getElementById('mapContainer');
+        if (el && /\b(deckgl|globe|svg)-mode\b/.test(el.className) && !el.hasAttribute('aria-busy')) {
+          window.__wmMapMountedAt ??= performance.now();
+        }
+      };
+      new MutationObserver(stamp).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-busy'] });
+    });
     // No layers param: the tech variant's own defaults turn Data Centers on.
     await page.goto(`${base}/dashboard`, { waitUntil: 'domcontentloaded' });
     await waitForBoot(page);
@@ -47,9 +60,15 @@ export default async function ({ page, base, shot, log }) {
     const mapAt = Date.now() - t0;
     await page.waitForResponse((r) => r.url().includes('/data/data-centers.json') && r.ok(), { timeout: 30_000 }).catch(() => {});
     log('tech boot', { renderer, bootedAt, mapAt, extractRequestedAt, extractRequests });
+    const browserTimes = await page.evaluate(() => ({
+      mountedAt: window.__wmMapMountedAt ?? null,
+      requestedAt: performance.getEntriesByType('resource').find((e) => e.name.includes('/data/data-centers.json'))?.startTime ?? null,
+    }));
+    log('browser clock', browserTimes);
     if (renderer === 'deckgl') {
-      assert.ok(extractRequestedAt != null, 'the tech default map loads the extract');
-      assert.ok(extractRequestedAt >= mapAt, 'the extract is requested only after the map has mounted');
+      assert.ok(extractRequestedAt != null && browserTimes.requestedAt != null, 'the tech default map loads the extract');
+      assert.ok(browserTimes.mountedAt != null, 'the map mount was stamped');
+      assert.ok(browserTimes.requestedAt >= browserTimes.mountedAt, 'the extract is requested only after the map has mounted');
     } else {
       assert.equal(extractRequests, 0, 'the SVG map never reads the extract');
     }

@@ -1519,7 +1519,7 @@
           "reservoirLevels": "来自 NASA ICESat-2 卫星激光雷达的战略水库和湖泊水面水位，与该月的常年水位对比。NASA 在每次过境测量后约两个月发布数据。",
           "techAILabs": "企业、大学、政府和非营利 AI 研究实验室",
           "cyberIncidents": "过去7天内报告遭攻击的组织和国家，标记位置为受害方所在国。语言模型从新闻标题及其摘要中识别受害方；每个标记都链接到相关信源。",
-          "dataCenters": "我们掌握位置信息的每个数据中心。紫色圆圈来自Epoch AI和CNAS的AI园区；蓝色圆点来自OpenStreetMap志愿者地图和PNNL 2026数据集（451 Research by S&P Global提供的位置和IT电力数据）。圆圈越大表示IT电力越高；未报告电力的AI园区按GPU数量调整大小。各国覆盖程度不均"
+          "dataCenters": "我们掌握位置信息的所有数据中心。紫色圆圈来自Epoch AI和CNAS的AI园区；蓝色点来自OpenStreetMap志愿者地图和PNNL 2026数据集（位置和IT功率数据来自S&P Global旗下的451 Research）。圆圈越大表示功率越大（已绘制地点的IT功率，AI园区的设施功率）；未报告功率的AI园区按GPU数量调整大小。各国覆盖程度不均"
         },
         "notes": {
           "timeAffects": "影响范围：地震、天气、抗议、中断"

@@ -1539,7 +1539,7 @@
           "reservoirLevels": "Nivelul suprafeței apei în lacuri de acumulare și lacuri strategice, din lidarul satelitar NASA ICESat-2, față de nivelul obișnuit al lunii. NASA publică fiecare trecere la aproximativ două luni după măsurare.",
           "techAILabs": "Laboratoare de cercetare AI din sector corporativ, universități, guvern și organizații non-profit",
           "cyberIncidents": "Organizații și țări raportate ca fiind atacate în ultimele 7 zile, plasate în țara victimei. Un model de limbaj citește victima din titlurile știrilor și rezumatele acestora; fiecare marcaj are legări către sursele sale.",
-          "dataCenters": "Fiecare centru de date pentru care avem o locație. Cercurile violet sunt campusuri AI din Epoch AI și CNAS; punctele albastre provin din harta OpenStreetMap a voluntarilor și setul de date PNNL 2026 (locații și putere IT din 451 Research de S&P Global). Cercurile mai mari indică mai multă putere IT; un campus AI fără putere raportată este dimensionat după numărul de GPU-uri. Acoperirea diferă după țară"
+          "dataCenters": "Fiecare centru de date pentru care avem o locație. Cercurile violet sunt campusuri AI din Epoch AI și CNAS; punctele albastre provin din harta voluntarilor OpenStreetMap și din setul de date PNNL 2026 (locații și putere IT din 451 Research de S&P Global). Cercurile mai mari indică mai multă putere (putere IT pentru siturile mapate, putere de facility pentru campusuri AI); un campus AI fără putere raportată este dimensionat după numărul de GPU-uri. Acoperirea de știri este inegală pe țări"
         },
         "notes": {
           "timeAffects": "Afectează: cutremure, vreme, proteste, întreruperi"

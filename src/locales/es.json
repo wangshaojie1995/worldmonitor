@@ -1377,7 +1377,7 @@
           "reservoirLevels": "Nivel de la superficie del agua en embalses y lagos estratégicos según el lidar satelital ICESat-2 de la NASA, frente al nivel habitual del mes. La NASA publica cada pasada unos dos meses después de medirla.",
           "techAILabs": "Laboratorios de investigación en IA de empresas, universidades, gobiernos y organizaciones sin fines de lucro",
           "cyberIncidents": "Organizaciones y países reportados como atacados en los últimos 7 días, ubicados en el país de la víctima. Un modelo de lenguaje lee la víctima de los titulares de noticias y sus resúmenes; cada marcador vincula sus fuentes.",
-          "dataCenters": "Todos los centros de datos de los que tenemos ubicación. Los círculos morados son campuses de IA de Epoch AI y CNAS; los puntos azules provienen del mapa de voluntarios de OpenStreetMap y del conjunto de datos PNNL 2026 (ubicaciones y potencia IT de 451 Research por S&P Global). Los círculos más grandes indican mayor potencia IT; un campus de IA sin potencia reportada se dimensiona a partir de su conteo de GPUs. La cobertura varía según el país"
+          "dataCenters": "Todos los centros de datos de los que tenemos ubicación. Los círculos púrpuras son campus de IA de Epoch AI y CNAS; los puntos azules provienen del mapa de voluntarios de OpenStreetMap y del conjunto de datos PNNL 2026 (ubicaciones y potencia informática de 451 Research por S&P Global). Los círculos más grandes indican mayor potencia (potencia informática en sitios mapeados, potencia de instalación en campus de IA); un campus de IA sin potencia reportada se dimensiona por su conteo de GPU. La cobertura es desigual por país"
         },
         "notes": {
           "timeAffects": "Afecta: terremotos, clima, protestas, apagones"

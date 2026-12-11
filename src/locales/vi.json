@@ -1519,7 +1519,7 @@
           "reservoirLevels": "Mực mặt nước của các hồ chứa và hồ chiến lược từ lidar vệ tinh ICESat-2 của NASA, so với mực nước thường lệ của tháng. NASA công bố mỗi lượt quét khoảng hai tháng sau khi đo.",
           "techAILabs": "Phòng lab AI của công ty, đại học, chính phủ và tổ chức phi lợi nhuận",
           "cyberIncidents": "Các tổ chức và quốc gia báo cáo bị tấn công trong 7 ngày qua, được đặt tại quốc gia của nạn nhân. Một mô hình ngôn ngữ đọc nạn nhân từ các tiêu đề tin tức và tóm tắt của chúng; mỗi điểm đánh dấu liên kết đến các nguồn của nó.",
-          "dataCenters": "Mọi trung tâm dữ liệu mà chúng tôi có vị trí. Các vòng tròn màu tím là các khu học tập AI từ Epoch AI và CNAS; các chấm xanh lam đến từ bản đồ của các tình nguyện viên OpenStreetMap và bộ dữ liệu PNNL 2026 (vị trí và công suất IT từ 451 Research của S&P Global). Các vòng tròn lớn hơn biểu thị công suất IT lớn hơn; một khu học tập AI không có báo cáo công suất được xếp theo số lượng GPU của nó. Mức độ phủ sóng không đều giữa các quốc gia"
+          "dataCenters": "Mọi trung tâm dữ liệu mà chúng tôi có vị trí. Các vòng tròn màu tím là các khuôn viên AI từ Epoch AI và CNAS; các chấm xanh đến từ bản đồ của các tình nguyện viên OpenStreetMap và bộ dữ liệu PNNL 2026 (vị trí và công suất IT từ 451 Research của S&P Global). Các vòng tròn lớn hơn có nghĩa là công suất lớn hơn (công suất IT cho các trang được ánh xạ, công suất cơ sở cho các khuôn viên AI); một khuôn viên AI không có công suất báo cáo được xác định kích thước từ số lượng GPU của nó. Độ phủ không đều theo quốc gia"
         },
         "notes": {
           "timeAffects": "Ảnh hưởng: Động đất, Thời tiết, Biểu tình, Gián đoạn"
