@@ -4,6 +4,10 @@ All notable changes to World Monitor are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **Data Centers map layer** (off by default, free for everyone, WebGL map only): about 11,600 data centers beyond the curated AI sites. Dots come from OpenStreetMap volunteers' map (ODbL, © OpenStreetMap contributors) merged with the PNNL Global Data Center Environmental Footprint dataset, whose locations and IT power are from 451 Research by S&P Global (CC BY 4.0, reprinted with permission of S&P Global). Dot size follows IT power where 451 Research reports it. A popup shows the name and operator when mapped, IT power when the dataset has it, a link to the OpenStreetMap object, and the credit for each source. Coverage is uneven by country. The 660 KB data file loads only when the layer is first switched on.
+
 ### Changed
 
 - **The energy shock scenario is now a PRO feature**: `GET /api/intelligence/v1/compute-energy-shock` and the Shock Scenario widget in the country Energy section require a PRO plan. The scenario is the model the PRO country cost shock reports from, and it was readable without a plan. Calls without PRO access return `401` or `403`.

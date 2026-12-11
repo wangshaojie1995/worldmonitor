@@ -183,6 +183,7 @@ export const DASHBOARD_LAYER_LABELS: Readonly<Record<string, readonly string[]>>
   "aiLabs": ["AI Research Labs"],
   "aircraftEmergencies": ["Aircraft Emergencies"],
   "ais": ["Ship Traffic"],
+  "allDataCenters": ["Data Centers"],
   "bases": ["Military Bases"],
   "cables": ["Undersea Cables"],
   "canadaAlerts": ["Canada Alerts"],

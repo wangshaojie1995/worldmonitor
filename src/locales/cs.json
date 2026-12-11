@@ -1325,7 +1325,8 @@
         "fuelShortages": "Nedostatek paliva",
         "liveTankers": "Pozice tankerů v reálném čase",
         "hormuzBypass": "Obchvat Hormuzu (STS)",
-        "aiLabs": "AI výzkumná centra"
+        "aiLabs": "AI výzkumná centra",
+        "allDataCenters": "Datová centra"
       },
       "tooltip": {
         "earthquake": "Zemětřesení",
@@ -1535,7 +1536,8 @@
           "notamAirspace": "Dočasná omezení letů a omezený, nebezpečný a zakázaný vzdušný prostor z NOTAMů FAA, která jsou právě v platnosti nebo začínají do 24 hodin",
           "no2Activity": "Směr aktivity NO2 ze Sentinel-5P pro 167 zemí a 32 průmyslových klastrů: poslední 56denní okno oproti stejným datům v předchozích letech, po 10% mrtvém pásmu. Obsahuje upravená data Copernicus Sentinel.",
           "reservoirLevels": "Výška vodní hladiny strategických nádrží a jezer ze satelitního lidaru NASA ICESat-2 ve srovnání s obvyklou hladinou pro daný měsíc. NASA zveřejňuje každý přelet asi dva měsíce po měření.",
-          "techAILabs": "Podniková, univerzitní, státní a nezisková AI výzkumná centra"
+          "techAILabs": "Podniková, univerzitní, státní a nezisková AI výzkumná centra",
+          "allDataCenters": "Každé datové centrum, jehož umístění máme, nejen zařízení pro AI: mapa od dobrovolníků OpenStreetMap a dataset PNNL 2026 (umístění a IT výkon z 451 Research od S&P Global). Větší tečky znamenají větší IT výkon, kde jej 451 Research hlásí. Pokrytí se liší podle země"
         },
         "notes": {
           "timeAffects": "Ovlivňuje: Zemětřesení, Počasí, Protesty, Výpadky"
@@ -4586,6 +4588,18 @@
       "parent": "MATEŘSKÁ ORGANIZACE",
       "focusAreas": "OBLASTI ZAMĚŘENÍ",
       "labsCount": "{{count}} LABORATOŘE"
+    },
+    "allDataCenter": {
+      "title": "Datové centrum",
+      "unnamed": "Nepojmenované datové centrum",
+      "operator": "OPERÁTOR",
+      "country": "ZEMĚ",
+      "itPower": "IT VÝKON",
+      "powerSource": "451 Research",
+      "noteOsm": "Zmapováno dobrovolníky OpenStreetMap. Pokrytí se liší podle zemí a uvedení zde nic neříká o tom, co se v něm provozuje.",
+      "note451": "Lokace z databáze výzkumu; nemá název. Pokrytí se liší podle zemí.",
+      "viewOnOsm": "Zobrazit na OpenStreetMap",
+      "dataset": "PNNL Global Data Center Environmental Footprint dataset (CC BY 4.0)"
     }
   },
   "signals": {

@@ -1477,7 +1477,8 @@
         "fuelShortages": "Upungufu wa Mafuta",
         "liveTankers": "Mahali Meli za Mafuta Zilipo Sasa",
         "hormuzBypass": "Njia Mbadala ya Hormuz STS",
-        "aiLabs": "Maabara za Utafiti wa AI"
+        "aiLabs": "Maabara za Utafiti wa AI",
+        "allDataCenters": "Vituo vya Data"
       },
       "tooltip": {
         "earthquake": "Tetemeko la ardhi",
@@ -1675,7 +1676,8 @@
           "notamAirspace": "Vikwazo vya kuruka kwa muda na anga yenye vikwazo, hatari na iliyokatazwa kutoka kwa NOTAMs za FAA, inayotumika sasa au kuanza ndani ya saa 24",
           "no2Activity": "Mwelekeo wa shughuli za NO2 kutoka Sentinel-5P kwa nchi 167 na makundi 32 ya viwanda: dirisha la hivi karibuni la siku 56 ikilinganishwa na tarehe zile zile za miaka iliyopita, baada ya ukanda usiohesabiwa wa 10%. Ina data iliyorekebishwa ya Copernicus Sentinel.",
           "reservoirLevels": "Kiwango cha uso wa maji katika mabwawa na maziwa ya kimkakati kutoka lidar ya setilaiti ya NASA ICESat-2, ikilinganishwa na kiwango cha kawaida cha mwezi. NASA huchapisha kila upitaji takriban miezi miwili baada ya kupimwa.",
-          "techAILabs": "Vituo vya utafiti wa AI vya korporeti, chuo kikuu, serikali na mashirika yasiyo ya faida"
+          "techAILabs": "Vituo vya utafiti wa AI vya korporeti, chuo kikuu, serikali na mashirika yasiyo ya faida",
+          "allDataCenters": "Kila kituo cha data ambacho tuna mahali pake, si tu maeneo ya AI: ramani ya wajitolea wa OpenStreetMap pamoja na dataset ya PNNL 2026 (maeneo na nguvu ya IT kutoka kwa 451 Research na S&P Global). Dots kubwa zaidi maana ni nguvu ya IT kubwa, ambapo 451 Research inairipoti. Upatikanaji wa data haulingani kati ya nchi"
         },
         "notes": {
           "timeAffects": "Athari: Matetemeko ya Ardhi, Hali ya Hewa, Maandamano, Kukatika"
@@ -4595,6 +4597,18 @@
       "parent": "TAASISI MAMA",
       "focusAreas": "MAENEO YA MTAZAMO",
       "labsCount": "MAABARA {{count}}"
+    },
+    "allDataCenter": {
+      "title": "Kituo cha data",
+      "unnamed": "Kituo cha data kisicho na jina",
+      "operator": "MWENDESHAJI",
+      "country": "NCHI",
+      "itPower": "NGUVU YA IT",
+      "powerSource": "451 Research",
+      "noteOsm": "Imechorwa na wajitolea wa OpenStreetMap. Upatikanaji wa data haulingani kati ya nchi, na uorodheshaji hapa haumaanishi kile kinachofanya kazi ndani.",
+      "note451": "Mahali kutoka kwa dataset ya utafiti; haina jina. Upatikanaji wa data haulingani kati ya nchi.",
+      "viewOnOsm": "Angalia kwenye OpenStreetMap",
+      "dataset": "Hifadhidata ya PNNL Global Data Center Environmental Footprint (CC BY 4.0)"
     }
   },
   "signals": {

@@ -1325,7 +1325,8 @@
         "fuelShortages": "燃料短缺",
         "liveTankers": "油轮实时位置",
         "hormuzBypass": "霍尔木兹绕行与过驳",
-        "aiLabs": "AI 研究实验室"
+        "aiLabs": "AI 研究实验室",
+        "allDataCenters": "数据中心"
       },
       "tooltip": {
         "earthquake": "地震",
@@ -1517,7 +1518,8 @@
           "notamAirspace": "FAA NOTAM 中的临时飞行限制和受限、危险及禁飞空域，当前生效或将在 24 小时内生效",
           "no2Activity": "Sentinel-5P NO2 活动方向，覆盖 167 个国家和 32 个工业集群：最新 56 天窗口与往年同期日期对比，经 10% 死区处理。包含经修改的 Copernicus Sentinel 数据。",
           "reservoirLevels": "来自 NASA ICESat-2 卫星激光雷达的战略水库和湖泊水面水位，与该月的常年水位对比。NASA 在每次过境测量后约两个月发布数据。",
-          "techAILabs": "企业、大学、政府和非营利 AI 研究实验室"
+          "techAILabs": "企业、大学、政府和非营利 AI 研究实验室",
+          "allDataCenters": "我们掌握位置信息的所有数据中心，不仅限于AI设施：OpenStreetMap志愿者地图加上PNNL 2026数据集（位置和IT电力数据来自S&P Global旗下的451 Research）。点的大小代表IT电力规模，以451 Research报告的数据为准。各国覆盖情况不均匀"
         },
         "notes": {
           "timeAffects": "影响范围：地震、天气、抗议、中断"
@@ -4496,6 +4498,18 @@
       "parent": "所属机构",
       "focusAreas": "关注领域",
       "labsCount": "{{count}} 个实验室"
+    },
+    "allDataCenter": {
+      "title": "数据中心",
+      "unnamed": "未命名数据中心",
+      "operator": "运营商",
+      "country": "国家/地区",
+      "itPower": "IT功率",
+      "powerSource": "451 Research",
+      "noteOsm": "由OpenStreetMap志愿者绘制。各国覆盖范围不均，此处的列表不表示内部运行的内容。",
+      "note451": "来自研究数据集的位置；无名称。各国覆盖范围不均。",
+      "viewOnOsm": "在OpenStreetMap上查看",
+      "dataset": "PNNL全球数据中心环境足迹数据集（CC BY 4.0）"
     }
   },
   "signals": {

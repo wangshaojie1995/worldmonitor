@@ -1325,7 +1325,8 @@
         "fuelShortages": "燃料不足",
         "liveTankers": "タンカーのライブ位置情報",
         "hormuzBypass": "ホルムズ迂回・瀬取り",
-        "aiLabs": "AI研究ラボ"
+        "aiLabs": "AI研究ラボ",
+        "allDataCenters": "データセンター"
       },
       "tooltip": {
         "earthquake": "地震",
@@ -1517,7 +1518,8 @@
           "notamAirspace": "FAA NOTAMの一時的飛行制限および制限空域、危険空域、禁止空域。現在有効、または24時間以内に開始予定",
           "no2Activity": "Sentinel-5P の NO2 活動の方向（167 か国と 32 の工業クラスター）: 直近 56 日間のウィンドウを過去数年の同じ日付と比較し、10% のデッドバンドを適用。改変された Copernicus Sentinel データを含みます。",
           "reservoirLevels": "NASAの衛星ライダーICESat-2による戦略的な貯水池と湖の水面水位を、その月の平年水位と比較して表示します。NASAは各観測パスを測定の約2か月後に公開します。",
-          "techAILabs": "企業、大学、政府、非営利団体のAI研究ラボ"
+          "techAILabs": "企業、大学、政府、非営利団体のAI研究ラボ",
+          "allDataCenters": "位置情報がある全てのデータセンター（AIサイトのみではなく）：OpenStreetMapボランティアのマップ + PNNL 2026データセット（451 Researchから取得した位置情報と IT電力。S&P Global提供）。ドットが大きいほどIT電力が大きい（451 Researchが報告している場合）。収録範囲は国によって差があります"
         },
         "notes": {
           "timeAffects": "影響: 地震、気象、抗議活動、障害"
@@ -4496,6 +4498,18 @@
       "parent": "親組織",
       "focusAreas": "重点分野",
       "labsCount": "{{count}} ラボ"
+    },
+    "allDataCenter": {
+      "title": "データセンター",
+      "unnamed": "名前のないデータセンター",
+      "operator": "運営企業",
+      "country": "国",
+      "itPower": "IT電力",
+      "powerSource": "451 Research",
+      "noteOsm": "OpenStreetMapボランティアにより把握。国別のカバレッジは不均等であり、ここへの掲載は施設内での運用内容を示すものではありません。",
+      "note451": "研究用データセットからの位置情報。名前はありません。国別のカバレッジは不均等です。",
+      "viewOnOsm": "OpenStreetMapで表示",
+      "dataset": "PNNL Global Data Center Environmental Footprint dataset (CC BY 4.0)"
     }
   },
   "signals": {

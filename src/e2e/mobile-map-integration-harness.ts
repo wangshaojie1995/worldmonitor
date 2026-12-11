@@ -151,6 +151,7 @@ const layers = {
   outages: false,
   cyberThreats: false,
   datacenters: false,
+  allDataCenters: false,
   protests: false,
   flights: false,
   military: false,

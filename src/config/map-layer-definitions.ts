@@ -71,6 +71,10 @@ export const LAYER_REGISTRY: Record<keyof MapLayers, LayerDefinition> = {
   cables:                   def('cables',                   '&#128268;', 'underseaCables',           'Undersea Cables'),
   pipelines:                def('pipelines',                '&#128738;', 'pipelines',                'Pipelines'),
   datacenters:              def('datacenters',              '&#128421;', 'aiDataCenters',            'AI Data Centers'),
+  // ~11,600 OSM + PNNL points drawn as one GPU scatter layer. The SVG and globe renderers paint DOM markers,
+  // which would breach their overlay marker budget (#7112), so this layer is deck-only. Free tier only: the 451
+  // Research data in it is licensed on that condition, so never give it a `premium` flag.
+  allDataCenters:           def('allDataCenters',           '&#128190;', 'allDataCenters',           'Data Centers', ['deck']),
   military:                 def('military',                 '&#9992;',   'militaryActivity',         'Military Activity'),
   aircraftEmergencies:       def('aircraftEmergencies',       '&#9888;',   'aircraftEmergencies',      'Aircraft Emergencies', ['svg', 'deck']),
   ais:                      def('ais',                      '&#128674;', 'shipTraffic',              'Ship Traffic'),
@@ -178,7 +182,7 @@ const VARIANT_LAYER_ORDER: Record<MapVariant, Array<keyof MapLayers>> = {
   full: [
     'iranAttacks', 'hotspots', 'conflicts',
     'bases', 'nuclear', 'irradiators', 'radiationWatch', 'spaceports',
-    'cables', 'pipelines', 'storageFacilities', 'fuelShortages', 'datacenters', 'military',
+    'cables', 'pipelines', 'storageFacilities', 'fuelShortages', 'datacenters', 'allDataCenters', 'military',
     'ais', 'tradeRoutes', 'flights', 'aircraftEmergencies', 'protests',
     'ucdpEvents', 'displacement', 'climate', 'weather', 'canadaRoads', 'canadaAlerts',
     'outages', 'cyberThreats', 'natural', 'fires',
@@ -188,7 +192,7 @@ const VARIANT_LAYER_ORDER: Record<MapVariant, Array<keyof MapLayers>> = {
   ],
   tech: [
     'startupHubs', 'techHQs', 'accelerators', 'cloudRegions', 'aiLabs',
-    'datacenters', 'cables', 'outages', 'cyberThreats',
+    'datacenters', 'allDataCenters', 'cables', 'outages', 'cyberThreats',
     'techEvents', 'resilienceScore', 'natural', 'fires', 'dayNight',
   ],
   finance: [
@@ -508,6 +512,11 @@ export const LAYER_SYNONYMS: Record<string, Array<keyof MapLayers>> = {
   bank: ['centralBanks', 'financialCenters'],
   stock: ['stockExchanges'],
   trade: ['tradeRoutes', 'waterways'],
+  osm: ['allDataCenters'],
+  openstreetmap: ['allDataCenters'],
+  pnnl: ['allDataCenters'],
+  datacenter: ['datacenters', 'allDataCenters'],
+  datacentre: ['datacenters', 'allDataCenters'],
   cloud: ['cloudRegions', 'datacenters'],
   ai: ['datacenters', 'aiLabs'],
   startup: ['startupHubs', 'accelerators'],

@@ -1477,7 +1477,8 @@
         "fuelShortages": "Üzemanyaghiány",
         "liveTankers": "Tankerek élő pozíciói",
         "hormuzBypass": "Hormuzi elkerülő STS",
-        "aiLabs": "AI kutatólaboratóriumok"
+        "aiLabs": "AI kutatólaboratóriumok",
+        "allDataCenters": "Adatközpontok"
       },
       "tooltip": {
         "earthquake": "Földrengés",
@@ -1675,7 +1676,8 @@
           "notamAirspace": "Ideiglenes repüléskorlátozások, valamint korlátozott, veszélyes és tiltott légtér az FAA NOTAM-jaiból, amely jelenleg érvényes vagy 24 órán belül kezdődik",
           "no2Activity": "Sentinel-5P NO2-aktivitás iránya 167 országra és 32 ipari klaszterre: a legutóbbi 56 napos ablak az előző évek azonos dátumaihoz képest, 10%-os holtsáv után. Módosított Copernicus Sentinel adatokat tartalmaz.",
           "reservoirLevels": "Stratégiai víztározók és tavak vízfelszínének szintje a NASA ICESat-2 műholdas lidarja alapján, a hónapra jellemző szinthez viszonyítva. A NASA minden áthaladást nagyjából két hónappal a mérés után tesz közzé.",
-          "techAILabs": "Vállalati, egyetemi, kormányzati és nonprofit AI kutatólaboratóriumok"
+          "techAILabs": "Vállalati, egyetemi, kormányzati és nonprofit AI kutatólaboratóriumok",
+          "allDataCenters": "Minden olyan adatközpont, amelynek helye ismert, nem csak AI-webhelyek: az OpenStreetMap önkéntesek térképe és a PNNL 2026 adatkészlet (helyek és IT energiaellátás a 451 Research S&P Global adataiból). A nagyobb pontok nagyobb IT energiaellátást jelölnek, ahol a 451 Research erről beszámol. Az országok közötti lefedettség egyenetlen"
         },
         "notes": {
           "timeAffects": "Érintett: Földrengések, Időjárás, Tüntetések, Leállások"
@@ -4595,6 +4597,18 @@
       "parent": "ANYASZERVEZET",
       "focusAreas": "FÓKUSZTERÜLETEK",
       "labsCount": "{{count}} LABOR"
+    },
+    "allDataCenter": {
+      "title": "Adatközpont",
+      "unnamed": "Névtelen adatközpont",
+      "operator": "OPERÁTOR",
+      "country": "ORSZÁG",
+      "itPower": "IT-TELJESÍTMÉNY",
+      "powerSource": "451 Research",
+      "noteOsm": "Az OpenStreetMap önkéntesei által feltérképezve. Az országonkénti lefedettség egyenlőtlen, és egy itt szereplő bejegyzés nem jelzi, hogy mit üzemeltet bent.",
+      "note451": "A hely egy kutatási adatkészletből származik; nincsen neve. Az országonkénti lefedettség egyenlőtlen.",
+      "viewOnOsm": "Megtekintés az OpenStreetMap oldalon",
+      "dataset": "PNNL Global Data Center Environmental Footprint adatkészlet (CC BY 4.0)"
     }
   },
   "signals": {

@@ -1164,7 +1164,8 @@
         "fuelShortages": "Escasez de combustible",
         "liveTankers": "Posiciones de buques tanque en vivo",
         "hormuzBypass": "Desvío de Ormuz STS",
-        "aiLabs": "Laboratorios de Investigación en IA"
+        "aiLabs": "Laboratorios de Investigación en IA",
+        "allDataCenters": "Centros de Datos"
       },
       "layersTitle": "capas",
       "layerSearch": "Buscar capas...",
@@ -1375,7 +1376,8 @@
           "notamAirspace": "Restricciones de vuelo temporales y espacio aéreo restringido, de peligro y prohibido de NOTAMs de la FAA, en vigencia ahora o comenzando dentro de 24 horas",
           "no2Activity": "Dirección de la actividad de NO2 de Sentinel-5P para 167 países y 32 clústeres industriales: la última ventana de 56 días frente a las mismas fechas de años anteriores, tras una banda muerta del 10 %. Contiene datos modificados de Copernicus Sentinel.",
           "reservoirLevels": "Nivel de la superficie del agua en embalses y lagos estratégicos según el lidar satelital ICESat-2 de la NASA, frente al nivel habitual del mes. La NASA publica cada pasada unos dos meses después de medirla.",
-          "techAILabs": "Laboratorios de investigación en IA de empresas, universidades, gobiernos y organizaciones sin fines de lucro"
+          "techAILabs": "Laboratorios de investigación en IA de empresas, universidades, gobiernos y organizaciones sin fines de lucro",
+          "allDataCenters": "Todos los centros de datos con ubicación registrada, no solo sitios de IA: mapa de voluntarios de OpenStreetMap más el dataset PNNL 2026 (ubicaciones y potencia eléctrica de TI de 451 Research por S&P Global). Los puntos más grandes indican mayor potencia eléctrica de TI, donde 451 Research lo reporta. La cobertura varía según el país"
         },
         "notes": {
           "timeAffects": "Afecta: terremotos, clima, protestas, apagones"
@@ -4556,6 +4558,18 @@
       "parent": "ENTIDAD MATRIZ",
       "focusAreas": "ÁREAS DE ENFOQUE",
       "labsCount": "{{count}} LABORATORIOS"
+    },
+    "allDataCenter": {
+      "title": "Centro de datos",
+      "unnamed": "Centro de datos sin nombre",
+      "operator": "OPERADOR",
+      "country": "PAÍS",
+      "itPower": "POTENCIA IT",
+      "powerSource": "451 Research",
+      "noteOsm": "Mapeado por voluntarios de OpenStreetMap. La cobertura es desigual por país, y una entrada aquí no indica qué se ejecuta dentro.",
+      "note451": "Ubicación de un dataset de investigación; no tiene nombre. La cobertura es desigual por país.",
+      "viewOnOsm": "Ver en OpenStreetMap",
+      "dataset": "Dataset PNNL Global Data Center Environmental Footprint (CC BY 4.0)"
     }
   },
   "signals": {

@@ -1127,7 +1127,7 @@
       "noFlowData": "Nema dostupnih podataka o tokovima trgovine",
       "noBarriers": "Nisu izvještene trgovinske barijere",
       "apiKeyMissing": "Potreban ključ API Svjetske trgovinske organizacije — dodajte ga u Postavke",
-      "upstreamUnavailable": "Podaci Svjetske trgovinske organizacije privremeno недostupni — prikazuje keširane podatke",
+      "upstreamUnavailable": "Podaci Svjetske trgovinske organizacije privremeno nedostupni — prikazuju se keširane podatke",
       "mfnAppliedRate": "Opća carinska stopa bez preferencijalnog tretmana",
       "baselineMfnTariff": "Opća temeljna carinska stopa",
       "effectiveTariffRateLabel": "Efektivna carinska stopa",
@@ -1485,7 +1485,8 @@
         "fuelShortages": "Nestašice goriva",
         "liveTankers": "Pozicije tankera uživo",
         "hormuzBypass": "Obilazak Hormuza STS",
-        "aiLabs": "AI laboratoriji za istraživanje"
+        "aiLabs": "AI laboratoriji za istraživanje",
+        "allDataCenters": "Podatkovni centri"
       },
       "tooltip": {
         "earthquake": "Zemljotres",
@@ -1689,7 +1690,8 @@
           "notamAirspace": "Privremena ograničenja letenja i ograničeni, opasni i zabranjeni zračni prostor prema FAA NOTAM-ima, koji su trenutno na snazi ili počinju u roku od 24 sata",
           "no2Activity": "Smjer NO2 aktivnosti iz Sentinel-5P za 167 zemalja i 32 industrijska klastera: najnoviji 56-dnevni prozor u odnosu na iste datume prethodnih godina, nakon mrtve zone od 10 %. Sadrži izmijenjene podatke Copernicus Sentinel.",
           "reservoirLevels": "Razina vodene površine strateških akumulacija i jezera iz satelitskog lidara NASA ICESat-2, u usporedbi s uobičajenom razinom za mjesec. NASA objavljuje svaki prelet otprilike dva mjeseca nakon mjerenja.",
-          "techAILabs": "Korporativni, sveučilišni, vladini i neprofitni AI laboratoriji za istraživanje"
+          "techAILabs": "Korporativni, sveučilišni, vladini i neprofitni AI laboratoriji za istraživanje",
+          "allDataCenters": "Svaki podatkovni centar za koji imamo lokaciju, ne samo AI mjesta: karta volontera OpenStreetMap-a plus PNNL 2026 dataset (lokacije i IT snaga iz 451 Research od S&P Global). Veće točke označavaju više IT snage gdje 451 Research to izvještava. Pokrivanje je neravnomjerno po državama"
         },
         "notes": {
           "timeAffects": "Utječe na: Zemljotresi, Vrijeme, Protesti, Prekidi"
@@ -2284,8 +2286,8 @@
     "etfFlows": {
       "previousColumns": "Prethodni stupci",
       "moreColumns": "Više stupaca",
-      "unavailable": "podaci o fondovima namijenjenim razmjeni privremeno недostupни",
-      "rateLimited": "podaci o fondovima namijenjenim razmjeni privremeno недostupni (ograničena brzina) — ponovni pokušaj uskoro",
+      "unavailable": "podaci o fondovima namijenjenim razmjeni privremeno nedostupni",
+      "rateLimited": "podaci o fondovima namijenjenim razmjeni privremeno nedostupni (ograničena brzina) — ponovni pokušaj uskoro",
       "netFlow": "Neto tok",
       "estFlow": "Proc. tok",
       "totalVol": "Ukupni vol",
@@ -4635,6 +4637,18 @@
       "parent": "MATIČNA ORGANIZACIJA",
       "focusAreas": "PODRUČJA FOKUSA",
       "labsCount": "{{count}} LABORATORIJA"
+    },
+    "allDataCenter": {
+      "title": "Podatkovni centar",
+      "unnamed": "Neimenovani podatkovni centar",
+      "operator": "OPERATOR",
+      "country": "DRŽAVA",
+      "itPower": "IT SNAGA",
+      "powerSource": "451 Research",
+      "noteOsm": "Kartirali volonteri OpenStreetMapa. Pokrivenost je neujednačena po državama, a navođenje ovdje ne govori što radi unutra.",
+      "note451": "Lokacija iz istraživačkog skupa podataka; nema imena. Pokrivenost je neujednačena po državama.",
+      "viewOnOsm": "Prikazi na OpenStreetMap-u",
+      "dataset": "PNNL Global Data Center Environmental Footprint dataset (CC BY 4.0)"
     }
   },
   "signals": {

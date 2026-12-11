@@ -1325,7 +1325,8 @@
         "fuelShortages": "Thiếu hụt nhiên liệu",
         "liveTankers": "Vị trí tàu chở dầu trực tiếp",
         "hormuzBypass": "Vượt tuyến Hormuz STS",
-        "aiLabs": "Phòng lab AI"
+        "aiLabs": "Phòng lab AI",
+        "allDataCenters": "Các Trung tâm Dữ liệu"
       },
       "tooltip": {
         "earthquake": "Động đất",
@@ -1517,7 +1518,8 @@
           "notamAirspace": "Hạn chế bay tạm thời và không phận bị hạn chế, nguy hiểm và bị cấm từ NOTAM của FAA, có hiệu lực ngay bây giờ hoặc bắt đầu trong vòng 24 giờ",
           "no2Activity": "Hướng hoạt động NO2 từ Sentinel-5P cho 167 quốc gia và 32 cụm công nghiệp: cửa sổ 56 ngày gần nhất so với cùng các ngày trong những năm trước, sau dải chết 10%. Chứa dữ liệu Copernicus Sentinel đã sửa đổi.",
           "reservoirLevels": "Mực mặt nước của các hồ chứa và hồ chiến lược từ lidar vệ tinh ICESat-2 của NASA, so với mực nước thường lệ của tháng. NASA công bố mỗi lượt quét khoảng hai tháng sau khi đo.",
-          "techAILabs": "Phòng lab AI của công ty, đại học, chính phủ và tổ chức phi lợi nhuận"
+          "techAILabs": "Phòng lab AI của công ty, đại học, chính phủ và tổ chức phi lợi nhuận",
+          "allDataCenters": "Tất cả các trung tâm dữ liệu có vị trí được ghi lại, không chỉ các trang AI: bản đồ của các tình nguyện viên OpenStreetMap cộng với dataset PNNL 2026 (vị trí và công suất IT từ 451 Research của S&P Global). Các chấm lớn hơn biểu thị công suất IT lớn hơn, nơi 451 Research báo cáo. Phạm vi báo cáo không đều theo quốc gia"
         },
         "notes": {
           "timeAffects": "Ảnh hưởng: Động đất, Thời tiết, Biểu tình, Gián đoạn"
@@ -4496,6 +4498,18 @@
       "parent": "TỔ CHỨC MẸ",
       "focusAreas": "LĨNH VỰC TẬP TRUNG",
       "labsCount": "{{count}} PHÒNG LAB"
+    },
+    "allDataCenter": {
+      "title": "Trung tâm dữ liệu",
+      "unnamed": "Trung tâm dữ liệu không tên",
+      "operator": "NHÀ ĐIỀU HÀNH",
+      "country": "QUỐC GIA",
+      "itPower": "CÔNG SUẤT IT",
+      "powerSource": "451 Research",
+      "noteOsm": "Được lập bản đồ bởi các tình nguyện viên OpenStreetMap. Độ bao phủ không đều theo quốc gia, và một danh sách ở đây không cho biết những gì chạy bên trong.",
+      "note451": "Vị trí từ bộ dữ liệu nghiên cứu; nó không có tên. Độ bao phủ không đều theo quốc gia.",
+      "viewOnOsm": "Xem trên OpenStreetMap",
+      "dataset": "Bộ dữ liệu Dấu chân Môi trường Trung tâm Dữ liệu Toàn cầu PNNL (CC BY 4.0)"
     }
   },
   "signals": {

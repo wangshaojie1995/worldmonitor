@@ -730,6 +730,8 @@ export interface MapLayers {
   outages: boolean;
   cyberThreats: boolean;
   datacenters: boolean;
+  /** Every data centre mapped in OpenStreetMap (ODbL), lazy-loaded from a static extract. Separate from the curated AI data centers. */
+  allDataCenters?: boolean;
   protests: boolean;
   flights: boolean;
   military: boolean;

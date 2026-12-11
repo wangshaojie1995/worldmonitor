@@ -52,7 +52,7 @@ import type { AirportDelayAlert, PositionSample } from '@/services/aviation';
 import { fetchAircraftPositions } from '@/services/aviation';
 import { type IranEvent, getIranEventColor, getIranEventRadius } from '@/services/conflict';
 import { getMilitaryBaseColor } from '@/config/military-base-colors';
-import { DECK_POINT_LAYER_CATEGORY, categoryForDeckLayerId, categoryGlyphForLayer, categoryGlyphSizePx, glyphCategoryForDeckLayerId, markerPixelRadius } from '@/config/map-layer-glyphs';
+import { CATEGORY_GLYPH_SUPPRESSED_LAYER_IDS, DECK_POINT_LAYER_CATEGORY, categoryForDeckLayerId, categoryGlyphForLayer, categoryGlyphSizePx, glyphCategoryForDeckLayerId, markerPixelRadius } from '@/config/map-layer-glyphs';
 import { getCategoryGlyphAtlas, type CategoryGlyphAtlas } from './map-category-glyph-atlas';
 import { getMineralColor } from '@/config/mineral-colors';
 import { getWindColor } from '@/config/wind-colors';
@@ -74,6 +74,7 @@ import type { CanadaRoadRecord } from '@/services/canada-roads';
 import { isReportableCanadaRoad } from '@/services/canada-road-report';
 import type { CanadaAlert } from '@/services/canada-alerts';
 import { escapeHtml } from '@/utils/sanitize';
+import { loadAllDataCenters, type DataCenterPoint } from '@/services/all-data-centers';
 import { hasPlottableCoords } from '@/utils/plottable-coords';
 import { installLongPressContextMenu } from '@/utils/long-press';
 import { sharedPathCoverCounts } from '@/utils/shared-path-cover';
@@ -182,6 +183,7 @@ import {
   projectChinaCorridorOverlay,
   type ChinaCorridorOverlayProjection,
 } from './map/china-corridor-overlay';
+import { dataCenterDotRadius, orderForDrawing } from './map/data-center-dot-style';
 import {
   updateHotspotEscalation,
   getHotspotEscalation,
@@ -1111,6 +1113,9 @@ export class DeckGLMap {
   // object) drives updateTriggers.getSize/getColor.
   private activeNuclearFacilities: NuclearFacility[] | null = null;
   private activeDatacenters: AIDataCenter[] | null = null;
+  // All data centers (OSM + PNNL): fetched on first enable, then a stable array so deck.gl skips attribute rebuilds.
+  private allDataCenters: DataCenterPoint[] = [];
+  private allDataCentersState: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
   private datacenterStackOffsets: Map<string, [number, number]> | null = null;
   private debouncedRebuildLayers: (() => void) & { cancel(): void };
   private debouncedFetchBases: (() => void) & { cancel(): void };
@@ -2409,6 +2414,9 @@ export class DeckGLMap {
       }
     }
 
+    // All data centers: small dots, all zooms, loaded the first time the layer is on
+    layers.push(...this.allDataCentersLayers(mapLayers.allDataCenters === true, currentZoom));
+
     // Earthquakes layer
     if (mapLayers.natural && filteredEarthquakes.length > 0) {
       layers.push(this.createEarthquakesLayer(filteredEarthquakes));
@@ -2836,7 +2844,7 @@ export class DeckGLMap {
   }
 
   private createCategoryGlyphLayer(base: Layer, zoom: number, atlas: CategoryGlyphAtlas): Layer | null {
-    const owner = DECK_POINT_LAYER_CATEGORY[base.id] ? this.deckLayerOwner(base.id) : null;
+    const owner = DECK_POINT_LAYER_CATEGORY[base.id] && !CATEGORY_GLYPH_SUPPRESSED_LAYER_IDS.has(base.id) ? this.deckLayerOwner(base.id) : null;
     if (!owner || base.props.visible === false) return null;
     const { data, getPosition } = base.props as { data?: unknown; getPosition?: unknown };
     if (!Array.isArray(data) || typeof getPosition !== 'function') return null;
@@ -3952,6 +3960,56 @@ export class DeckGLMap {
       sizeMaxPixels: 14,
       pickable: true,
       updateTriggers: { getSize: highlightSignature, getColor: highlightSignature },
+    });
+  }
+
+  /** The Data Centers layer for this frame. Turning the layer off after a failed load lets the next enable retry. */
+  private allDataCentersLayers(enabled: boolean, zoom: number): ScatterplotLayer<DataCenterPoint>[] {
+    if (!enabled) {
+      if (this.allDataCentersState === 'failed') this.allDataCentersState = 'idle';
+      return [];
+    }
+    this.ensureAllDataCenters();
+    return this.allDataCenters.length > 0 ? [this.createAllDataCentersLayer(zoom)] : [];
+  }
+
+  private ensureAllDataCenters(): void {
+    if (this.allDataCentersState !== 'idle') return;
+    this.allDataCentersState = 'loading';
+    this.setLayerLoading('allDataCenters', true);
+    loadAllDataCenters().then((dataset) => {
+      this.allDataCenters = orderForDrawing(dataset.features);
+      this.allDataCentersState = 'ready';
+      this.setLayerReady('allDataCenters', dataset.features.length > 0);
+      this.render();
+    }).catch((err: unknown) => {
+      // Failed while still on: stay 'failed' so frames do not refetch in a loop. Failed after the user
+      // turned the layer off: go back to 'idle' so the next enable retries.
+      this.allDataCentersState = this.state.layers.allDataCenters === true ? 'failed' : 'idle';
+      this.setLayerReady('allDataCenters', false);
+      console.warn('[DeckGLMap] All data centers failed to load:', err);
+    });
+  }
+
+  private createAllDataCentersLayer(zoom: number): ScatterplotLayer<DataCenterPoint> {
+    // Muted blue-grey dots (~11.6k), deliberately unlike the purple AI data center squares. Size follows
+    // 451 Research IT power where known (see data-center-dot-style). At world zoom dots stay small and
+    // translucent so a metro's dozens of sites read as a hub rather than one solid blanket.
+    const zoomBand = zoom < 3 ? 0 : zoom < 5 ? 1 : zoom < 7 ? 2 : 3;
+    const alpha = zoomBand === 0 ? 110 : zoomBand === 1 ? 140 : 170;
+    return new ScatterplotLayer<DataCenterPoint>({
+      id: 'all-data-centers-layer',
+      data: this.allDataCenters,
+      getPosition: (d) => [d.lon, d.lat],
+      getRadius: (d) => dataCenterDotRadius(d.itPowerMW, zoom),
+      radiusUnits: 'pixels',
+      getFillColor: [96, 160, 190, alpha],
+      stroked: zoomBand === 3,
+      getLineColor: [20, 30, 40, 160],
+      getLineWidth: 1,
+      lineWidthUnits: 'pixels',
+      pickable: true,
+      updateTriggers: { getRadius: zoomBand, getFillColor: alpha },
     });
   }
 
@@ -5803,6 +5861,13 @@ export class DeckGLMap {
         return { html: `<div class="deckgl-tooltip"><strong>${text(obj.name)}</strong><br/>${text(lookupLabel('popups.nuclear.types', obj.type) ?? obj.type)}</div>` };
       case 'datacenters-layer':
         return { html: `<div class="deckgl-tooltip"><strong>${text(obj.name)}</strong><br/>${text(obj.owner)}</div>` };
+      case 'all-data-centers-layer':
+      {
+        const is451 = obj.source === '451';
+        const second = is451 ? text(obj.country) : (obj.operator && obj.operator !== obj.name ? text(obj.operator) : '');
+        const title = obj.name || t(is451 ? 'popups.allDataCenter.title' : 'popups.allDataCenter.unnamed');
+        return { html: `<div class="deckgl-tooltip"><strong>${text(title)}</strong>${second ? `<br/>${second}` : ''}${is451 ? `<br/>${text(t('popups.allDataCenter.powerSource'))}` : ''}</div>` };
+      }
       case 'cables-layer':
         return { html: `<div class="deckgl-tooltip"><strong>${text(obj.name)}</strong><br/>${t('components.deckgl.tooltip.underseaCable')}</div>` };
       case 'pipelines-layer': {
@@ -6376,6 +6441,7 @@ export class DeckGLMap {
       'irradiators-layer': 'irradiator',
       'radiation-watch-layer': 'radiation',
       'datacenters-layer': 'datacenter',
+      'all-data-centers-layer': 'allDataCenter',
       'cables-layer': 'cable',
       'pipelines-layer': 'pipeline',
       'earthquakes-layer': 'earthquake',
@@ -7009,6 +7075,7 @@ export class DeckGLMap {
       helpItem(label('pipelines'), 'infraPipelinesFull'),
       helpItem(label('internetOutages'), 'infraOutages'),
       helpItem(label('aiDataCenters'), 'infraDatacentersFull'),
+      helpItem(label('allDataCenters'), 'allDataCenters'),
       helpItem(label('cyberThreats'), 'infraCyberThreats'),
     ])}
         ${helpSection('transport', [

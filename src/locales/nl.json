@@ -564,7 +564,8 @@
         "fuelShortages": "Brandstoftekort",
         "liveTankers": "Live tankerposities",
         "hormuzBypass": "Hormuz-omleiding STS",
-        "aiLabs": "AI-onderzoekslaboratoria"
+        "aiLabs": "AI-onderzoekslaboratoria",
+        "allDataCenters": "Datacenters"
       },
       "layersTitle": "Lagen",
       "layerSearch": "Lagen zoeken...",
@@ -769,7 +770,8 @@
           "notamAirspace": "Tijdelijke vliegbeperkingen en beperkt, gevaar- en verboden luchtruim van FAA NOTAMs, nu van kracht of binnen 24 uur van start",
           "no2Activity": "Richting van de NO2-activiteit uit Sentinel-5P voor 167 landen en 32 industriële clusters: het laatste venster van 56 dagen tegenover dezelfde data in voorgaande jaren, na een dode band van 10%. Bevat gewijzigde Copernicus Sentinel-gegevens.",
           "reservoirLevels": "Waterniveau van strategische stuwmeren en meren volgens de satellietlidar ICESat-2 van NASA, vergeleken met het gebruikelijke niveau voor de maand. NASA publiceert elke overkomst ongeveer twee maanden na de meting.",
-          "techAILabs": "AI-onderzoekslaboratoria van bedrijven, universiteiten, overheid en non-profitorganisaties"
+          "techAILabs": "AI-onderzoekslaboratoria van bedrijven, universiteiten, overheid en non-profitorganisaties",
+          "allDataCenters": "Elk datacentrum waarvoor wij een locatie hebben, niet alleen AI-locaties: kaart van OpenStreetMap-vrijwilligers plus de PNNL 2026-dataset (locaties en IT-vermogen van 451 Research door S&P Global). Grotere punten duiden op meer IT-vermogen, waar 451 Research dat rapporteert. De dekking verschilt per land."
         },
         "notes": {
           "timeAffects": "Beïnvloedt: aardbevingen, weer, protesten, stroomstoringen"
@@ -4107,6 +4109,18 @@
       "parent": "MOEDERORGANISATIE",
       "focusAreas": "ONDERZOEKSGEBIEDEN",
       "labsCount": "{{count}} LABORATORIA"
+    },
+    "allDataCenter": {
+      "title": "Datacenter",
+      "unnamed": "Naamloos datacenter",
+      "operator": "EXPLOITANT",
+      "country": "LAND",
+      "itPower": "IT-VERMOGEN",
+      "powerSource": "451 Research",
+      "noteOsm": "In kaart gebracht door OpenStreetMap-vrijwilligers. De dekking verschilt per land, en een vermelding hier zegt niets over wat erin draait.",
+      "note451": "Locatie uit een onderzoeksdataset; deze heeft geen naam. De dekking verschilt per land.",
+      "viewOnOsm": "Bekijken op OpenStreetMap",
+      "dataset": "PNNL Global Data Center Environmental Footprint dataset (CC BY 4.0)"
     }
   },
   "signals": {

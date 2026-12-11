@@ -1164,7 +1164,8 @@
         "fuelShortages": "Carenze di carburante",
         "liveTankers": "Posizioni live delle petroliere",
         "hormuzBypass": "Aggiramento Hormuz STS",
-        "aiLabs": "Laboratori di Ricerca AI"
+        "aiLabs": "Laboratori di Ricerca AI",
+        "allDataCenters": "Data Center"
       },
       "layersTitle": "Livelli",
       "layerSearch": "Cerca livelli...",
@@ -1375,7 +1376,8 @@
           "notamAirspace": "Restrizioni di volo temporanee e spazio aereo ristretto, pericoloso e proibito dai NOTAM della FAA, in vigore ora o a partire entro 24 ore",
           "no2Activity": "Direzione dell’attività NO2 da Sentinel-5P per 167 paesi e 32 distretti industriali: l’ultima finestra di 56 giorni rispetto alle stesse date degli anni precedenti, dopo una banda morta del 10%. Contiene dati Copernicus Sentinel modificati.",
           "reservoirLevels": "Livello della superficie dell’acqua di bacini e laghi strategici dal lidar satellitare ICESat-2 della NASA, rispetto al livello abituale del mese. La NASA pubblica ogni passaggio circa due mesi dopo la misurazione.",
-          "techAILabs": "Laboratori di ricerca AI aziendali, universitari, governativi e no-profit"
+          "techAILabs": "Laboratori di ricerca AI aziendali, universitari, governativi e no-profit",
+          "allDataCenters": "Ogni data center per il quale abbiamo una localizzazione, non solo siti AI: mappa dei volontari di OpenStreetMap più il dataset PNNL 2026 (localizzazioni e potenza IT da 451 Research di S&P Global). I punti più grandi indicano maggiore potenza IT, dove 451 Research lo riporta. La copertura è irregolare per paese"
         },
         "notes": {
           "timeAffects": "Effetti: terremoti, condizioni meteorologiche, proteste, interruzioni"
@@ -4556,6 +4558,18 @@
       "parent": "ENTE GENITORE",
       "focusAreas": "AREE DI FOCUS",
       "labsCount": "{{count}} LABORATORI"
+    },
+    "allDataCenter": {
+      "title": "Data center",
+      "unnamed": "Data center senza nome",
+      "operator": "OPERATORE",
+      "country": "PAESE",
+      "itPower": "POTENZA IT",
+      "powerSource": "451 Research",
+      "noteOsm": "Mappato dai volontari di OpenStreetMap. La copertura è disomogenea per paese e una presenza qui non indica cosa contiene il data center.",
+      "note451": "Posizione da un dataset di ricerca; non ha un nome. La copertura è disomogenea per paese.",
+      "viewOnOsm": "Visualizza su OpenStreetMap",
+      "dataset": "PNNL Global Data Center Environmental Footprint dataset (CC BY 4.0)"
     }
   },
   "signals": {

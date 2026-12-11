@@ -1333,7 +1333,8 @@
         "fuelShortages": "Lipsuri de combustibil",
         "liveTankers": "Poziții live ale navelor-cisternă",
         "hormuzBypass": "Ocolire Ormuz STS",
-        "aiLabs": "Laboratoare de Cercetare AI"
+        "aiLabs": "Laboratoare de Cercetare AI",
+        "allDataCenters": "Centre de date"
       },
       "tooltip": {
         "earthquake": "Cutremur",
@@ -1537,7 +1538,8 @@
           "notamAirspace": "Restricții temporare de zbor și spațiu aerian restricționat, de pericol și interzis din NOTAM-urile FAA, în vigoare acum sau începând în următoarele 24 de ore",
           "no2Activity": "Direcția activității NO2 din Sentinel-5P pentru 167 de țări și 32 de clustere industriale: cea mai recentă fereastră de 56 de zile față de aceleași date din anii anteriori, după o bandă moartă de 10%. Conține date Copernicus Sentinel modificate.",
           "reservoirLevels": "Nivelul suprafeței apei în lacuri de acumulare și lacuri strategice, din lidarul satelitar NASA ICESat-2, față de nivelul obișnuit al lunii. NASA publică fiecare trecere la aproximativ două luni după măsurare.",
-          "techAILabs": "Laboratoare de cercetare AI din sector corporativ, universități, guvern și organizații non-profit"
+          "techAILabs": "Laboratoare de cercetare AI din sector corporativ, universități, guvern și organizații non-profit",
+          "allDataCenters": "Fiecare centru de date pentru care avem o locație, nu doar site-urile AI: harta OpenStreetMap din voluntari plus dataset-ul PNNL 2026 (locații și putere IT din 451 Research de S&P Global). Punctele mai mari înseamnă mai multă putere IT, acolo unde 451 Research o raportează. Raportarea este neuniformă pe țări"
         },
         "notes": {
           "timeAffects": "Afectează: cutremure, vreme, proteste, întreruperi"
@@ -4556,6 +4558,18 @@
       "parent": "ENTITATE MAMĂ",
       "focusAreas": "DOMENII DE FOCALIZARE",
       "labsCount": "{{count}} LABORATOARE"
+    },
+    "allDataCenter": {
+      "title": "Centru de date",
+      "unnamed": "Centru de date fără denumire",
+      "operator": "OPERATOR",
+      "country": "ȚARĂ",
+      "itPower": "PUTERE IT",
+      "powerSource": "451 Research",
+      "noteOsm": "Cartografiat de voluntarii OpenStreetMap. Acoperirea este inegală pe țări, iar prezența aici nu indică ce se execută în interior.",
+      "note451": "Locație dintr-un dataset de cercetare; nu are nume. Acoperirea este inegală pe țări.",
+      "viewOnOsm": "Vizualizare pe OpenStreetMap",
+      "dataset": "Datasetul PNNL Global Data Center Environmental Footprint (CC BY 4.0)"
     }
   },
   "signals": {

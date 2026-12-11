@@ -1325,7 +1325,8 @@
         "fuelShortages": "燃料短缺",
         "liveTankers": "油輪即時位置",
         "hormuzBypass": "霍爾木茲繞行與過駁",
-        "aiLabs": "AI 研究實驗室"
+        "aiLabs": "AI 研究實驗室",
+        "allDataCenters": "資料中心"
       },
       "tooltip": {
         "earthquake": "地震",
@@ -1517,7 +1518,8 @@
           "notamAirspace": "FAA NOTAM 中的臨時飛行限制和受限、危險及禁飛空域，當前生效或將在 24 小時內生效",
           "no2Activity": "Sentinel-5P NO2 活動方向，覆蓋 167 個國家和 32 個工業叢集：最新 56 天視窗與往年同期日期對比，經 10% 死區處理。包含經修改的 Copernicus Sentinel 資料。",
           "reservoirLevels": "來自 NASA ICESat-2 衛星光達的戰略水庫和湖泊水面水位，與該月的常年水位對比。NASA 在每次過境測量後約兩個月釋出資料。",
-          "techAILabs": "企業、大學、政府和非營利 AI 研究實驗室"
+          "techAILabs": "企業、大學、政府和非營利 AI 研究實驗室",
+          "allDataCenters": "我們掌握位置資訊的所有資料中心，不僅限於AI設施：OpenStreetMap志願者地圖加上PNNL 2026資料集（位置和IT電力資料來自S&P Global旗下的451 Research）。點的大小代表IT電力規模，以451 Research報告的資料為準。各國覆蓋情況不均勻"
         },
         "notes": {
           "timeAffects": "影響範圍：地震、天氣、抗議、中斷"
@@ -4496,6 +4498,18 @@
       "parent": "所屬機構",
       "focusAreas": "關注領域",
       "labsCount": "{{count}} 個實驗室"
+    },
+    "allDataCenter": {
+      "title": "資料中心",
+      "unnamed": "未命名資料中心",
+      "operator": "運營商",
+      "country": "國家/地區",
+      "itPower": "IT功率",
+      "powerSource": "451 Research",
+      "noteOsm": "由OpenStreetMap志願者繪製。各國覆蓋範圍不均，此處的列表不表示內部執行的內容。",
+      "note451": "來自研究資料集的位置；無名稱。各國覆蓋範圍不均。",
+      "viewOnOsm": "在OpenStreetMap上檢視",
+      "dataset": "PNNL全球資料中心環境足跡資料集（CC BY 4.0）"
     }
   },
   "signals": {

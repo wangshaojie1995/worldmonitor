@@ -484,7 +484,7 @@
         "elevated": "Förhöjd",
         "monitoring": "Övervakning",
         "pipeline": "Ledning",
-        "conflict": "Konfliktzон",
+        "conflict": "Konfliktzon",
         "diseaseAlert": "Sjukdomsvarning",
         "diseaseWarning": "Sjukdomsuppmaning",
         "diseaseWatch": "Sjukdomsövervakning",
@@ -564,7 +564,8 @@
         "fuelShortages": "Bränslebrister",
         "liveTankers": "Livepositioner för tankfartyg",
         "hormuzBypass": "Hormuz-omledning STS",
-        "aiLabs": "AI-forskningslaboratorier"
+        "aiLabs": "AI-forskningslaboratorier",
+        "allDataCenters": "Datacenter"
       },
       "layersTitle": "Lager",
       "layerSearch": "Sök lager...",
@@ -769,7 +770,8 @@
           "notamAirspace": "Tillfälliga flygbegränsningar och begränsat, farligt och förbjudet luftrum från FAA NOTAMs, gäller nu eller börjar inom 24 timmar",
           "no2Activity": "Riktning för NO2-aktivitet från Sentinel-5P för 167 länder och 32 industrikluster: det senaste 56-dagarsfönstret mot samma datum tidigare år, efter ett dödband på 10 %. Innehåller modifierade Copernicus Sentinel-data.",
           "reservoirLevels": "Vattenytans nivå i strategiska magasin och sjöar från NASA:s satellitlidar ICESat-2, jämfört med den vanliga nivån för månaden. NASA publicerar varje passage ungefär två månader efter mätningen.",
-          "techAILabs": "AI-forskningslaboratorier inom näringslivet, universitet, regering och ideella organisationer"
+          "techAILabs": "AI-forskningslaboratorier inom näringslivet, universitet, regering och ideella organisationer",
+          "allDataCenters": "Alla datacenter vi har en plats för, inte bara AI-webbplatser: OpenStreetMap-volontärers karta plus PNNL 2026-datasetet (platser och IT-effekt från 451 Research av S&P Global). Större prickar betyder mer IT-effekt, där 451 Research rapporterar det. Rapporteringen varierar mellan länder"
         },
         "notes": {
           "timeAffects": "Påverkar: Jordbävningar, väder, protester, avbrott"
@@ -4107,6 +4109,18 @@
       "parent": "MODERORGANISATION",
       "focusAreas": "FOKUSOMRÅDEN",
       "labsCount": "{{count}} LABB"
+    },
+    "allDataCenter": {
+      "title": "Datacenter",
+      "unnamed": "Namnlöst datacenter",
+      "operator": "OPERATÖR",
+      "country": "LAND",
+      "itPower": "IT-EFFEKT",
+      "powerSource": "451 Research",
+      "noteOsm": "Kartlagt av OpenStreetMap-frivilliga. Täckningen är ojämn per land, och en uppteckning här säger ingenting om vad som körs inuti.",
+      "note451": "Plats från en forskningsdatauppsättning; den har inget namn. Täckningen är ojämn per land.",
+      "viewOnOsm": "Visa på OpenStreetMap",
+      "dataset": "PNNL Global Data Center Environmental Footprint dataset (CC BY 4.0)"
     }
   },
   "signals": {

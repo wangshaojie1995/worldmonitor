@@ -3,7 +3,7 @@
  * the owning layer, the bottom legend lists only active status scales and hides
  * when none apply, and category glyph layers follow the built marker layers.
  */
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { IconLayer, ScatterplotLayer } from '@deck.gl/layers';
 
 import { DeckGLMap } from '@/components/DeckGLMap';
@@ -49,6 +49,23 @@ describe('categorized tooltip', () => {
     expect(box.firstElementChild?.className).toBe('deckgl-tooltip-category');
     expect(box.querySelector('.deckgl-tooltip-category')?.textContent).toContain('AI Data Centers');
     expect(box.querySelector('strong')?.textContent).toBe('Site A');
+  });
+
+  it('names the Data Centers layer on its dots, with country for a 451-only dot', () => {
+    const tip = (object: unknown) => {
+      const el = document.createElement('div');
+      el.innerHTML = host().getCategorizedTooltip({ layer: { id: 'all-data-centers-layer' }, object })!.html;
+      return el;
+    };
+    const osm = tip({ source: 'osm', id: 'w1', name: 'Rack <b>1</b>', operator: 'Acme', country: '' });
+    expect(osm.querySelector('.deckgl-tooltip-category')?.textContent).toContain('Data Centers');
+    expect(osm.querySelector('strong')?.textContent).toBe('Rack <b>1</b>');
+    expect(osm.querySelector('b')).toBeNull();
+    expect(osm.textContent).toContain('Acme');
+    const only451 = tip({ source: '451', id: 'p1', name: '', operator: '', country: 'Spain' });
+    expect(only451.querySelector('strong')?.textContent).toBe('Data center');
+    expect(only451.textContent).toContain('Spain');
+    expect(tip({ source: 'osm', id: 'n2', name: '', operator: '' }).querySelector('strong')?.textContent).toBe('Unnamed data center');
   });
 
   it('maps ghost pick layers to the same category', () => {
@@ -231,6 +248,11 @@ describe('category glyph layers', () => {
     expect(glyph.props.iconAtlas).toBeInstanceOf(HTMLCanvasElement);
   });
 
+  it('never badges the ~11.6k Data Centers dots, at any zoom', () => {
+    expect(glyphIds(6, [marker('all-data-centers-layer', 200)])).toEqual([]);
+    expect(glyphIds(6, [marker('datacenters-layer', 200)])).toEqual(['datacenters-layer-category-glyph']);
+  });
+
   it('drops dense layers at world zoom but keeps sparse ones', () => {
     expect(glyphIds(1.5, [marker('fires-layer', 5000), marker('bases-layer', 40)])).toEqual(['bases-layer-category-glyph']);
   });
@@ -261,5 +283,129 @@ describe('category glyph layers', () => {
     };
     expect(glyphFor({ cyberThreats: true, outages: false })).toEqual({ icon: 'cyberThreats', trigger: 'cyberThreats' });
     expect(glyphFor({ cyberThreats: true, outages: true })).toEqual({ icon: 'outages', trigger: 'outages' });
+  });
+});
+
+describe('Data Centers layer wiring', () => {
+  type LayerHost = Host & {
+    allDataCenters: unknown[];
+    allDataCentersState: string;
+    createAllDataCentersLayer(zoom: number): { id: string; props: Record<string, unknown> };
+    ensureAllDataCenters(): void;
+    allDataCentersLayers(enabled: boolean, zoom: number): unknown[];
+    state: { layers: Record<string, boolean | undefined> };
+    setLayerLoading(layer: string, loading: boolean): void;
+    setLayerReady(layer: string, ready: boolean): void;
+    render(): void;
+  };
+
+  it('draws small pickable dots with a stable data array, sized by zoom and IT power', () => {
+    const map = Object.create(DeckGLMap.prototype) as LayerHost;
+    const data = [{ id: 'n1', source: 'osm', lat: 1, lon: 2, name: '', operator: '', country: '', itPowerMW: null }];
+    map.allDataCenters = data;
+    const world = map.createAllDataCentersLayer(2);
+    const city = map.createAllDataCentersLayer(9);
+    expect(world.id).toBe('all-data-centers-layer');
+    expect(world.props.data).toBe(data);
+    expect(world.props.pickable).toBe(true);
+    expect(world.props.radiusUnits).toBe('pixels');
+    const radius = (layer: typeof world, mw: number | null) =>
+      (layer.props.getRadius as (d: { itPowerMW: number | null }) => number)({ itPowerMW: mw });
+    expect(radius(world, null)).toBeLessThan(radius(city, null));
+    expect(radius(world, null)).toBeLessThan(4);
+    // Size follows IT power: a 200 MW campus draws larger than a 2 MW hall at the same zoom.
+    expect(radius(city, 200)).toBeGreaterThan(radius(city, 2));
+  });
+
+  it('requests the data once while it loads or after it loaded', async () => {
+    const map = Object.create(DeckGLMap.prototype) as LayerHost;
+    map.allDataCenters = [];
+    map.allDataCentersState = 'idle';
+    map.setLayerLoading = () => {};
+    map.setLayerReady = () => {};
+    map.render = () => {};
+    const fetchMock = vi.fn(async (_url: string) => new Response(JSON.stringify({ features: [['n1', 1, 2, 'A', '', null]] }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { resetDataCentersForTest } = await import('@/services/all-data-centers');
+    resetDataCentersForTest();
+    expect(map.allDataCentersLayers(true, 2)).toEqual([]);
+    map.allDataCentersLayers(true, 2);
+    await vi.waitFor(() => expect(map.allDataCentersState).toBe('ready'));
+    expect(map.allDataCentersLayers(true, 2)).toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+    resetDataCentersForTest();
+  });
+
+  it('after a failed load, retries only once the layer is turned off and on again', async () => {
+    const map = Object.create(DeckGLMap.prototype) as LayerHost;
+    map.allDataCenters = [];
+    map.allDataCentersState = 'idle';
+    map.setLayerLoading = () => {};
+    map.setLayerReady = () => {};
+    map.render = () => {};
+    map.state = { layers: { allDataCenters: true } };
+    const fetchMock = vi.fn(async (_url: string) => new Response('down', { status: 503 }));
+    fetchMock.mockResolvedValueOnce(new Response('down', { status: 503 }));
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ features: [['n1', 1, 2, 'A', '', null]] }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { resetDataCentersForTest } = await import('@/services/all-data-centers');
+    resetDataCentersForTest();
+    map.allDataCentersLayers(true, 2);
+    await vi.waitFor(() => expect(map.allDataCentersState).toBe('failed'));
+    // Still on: no retry loop on every frame.
+    map.allDataCentersLayers(true, 2);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    // Off, then on: the next enable requests again and succeeds.
+    map.state.layers.allDataCenters = false;
+    expect(map.allDataCentersLayers(false, 2)).toEqual([]);
+    expect(map.allDataCentersState).toBe('idle');
+    map.state.layers.allDataCenters = true;
+    map.allDataCentersLayers(true, 2);
+    await vi.waitFor(() => expect(map.allDataCentersState).toBe('ready'));
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(map.allDataCentersLayers(true, 2)).toHaveLength(1);
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    resetDataCentersForTest();
+  });
+
+  it('retries on the next enable when a load fails after the layer was turned off', async () => {
+    const map = Object.create(DeckGLMap.prototype) as LayerHost;
+    map.allDataCenters = [];
+    map.allDataCentersState = 'idle';
+    map.state = { layers: { allDataCenters: true } };
+    map.setLayerLoading = () => {};
+    map.setLayerReady = () => {};
+    map.render = () => {};
+    let fail!: (r: Response) => void;
+    const fetchMock = vi.fn((_url: string) => new Promise<Response>((r) => { fail = r; }));
+    vi.stubGlobal('fetch', fetchMock);
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { resetDataCentersForTest } = await import('@/services/all-data-centers');
+    resetDataCentersForTest();
+    map.allDataCentersLayers(true, 2);
+    // Off while the request is in flight, then the request fails.
+    map.state.layers.allDataCenters = false;
+    map.allDataCentersLayers(false, 2);
+    fail(new Response('down', { status: 503 }));
+    await vi.waitFor(() => expect(map.allDataCentersState).toBe('idle'));
+    fetchMock.mockImplementation(async () => new Response(JSON.stringify({ features: [['n1', 1, 2, 'A', '', null]] }), { status: 200 }));
+    map.state.layers.allDataCenters = true;
+    map.allDataCentersLayers(true, 2);
+    await vi.waitFor(() => expect(map.allDataCentersState).toBe('ready'));
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    resetDataCentersForTest();
+  });
+
+  it('is deck-only, off by default and never premium', async () => {
+    const { LAYER_REGISTRY } = await import('@/config/map-layer-definitions');
+    const { DEFAULT_MAP_LAYERS } = await import('@/config/panels');
+    expect(LAYER_REGISTRY.allDataCenters.renderers).toEqual(['deck']);
+    expect(LAYER_REGISTRY.allDataCenters.premium).toBeUndefined();
+    expect(DEFAULT_MAP_LAYERS.allDataCenters).toBe(false);
   });
 });
